@@ -24,7 +24,11 @@ collections:
     delete: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
     summary: '{{date}} — {{title}}'
-    sortable_fields: ['date', 'title']
+    sortable_fields:
+      fields: ['date', 'title']
+      default:
+        field: date
+        direction: descending
     fields:
       - name: date
         label: Date
@@ -57,7 +61,11 @@ collections:
     delete: true
     slug: '{{year}}-{{month}}-{{day}}-{{fields.author}}'
     summary: '{{date}} — {{author}}: {{title}}'
-    sortable_fields: ['date', 'author', 'title']
+    sortable_fields:
+      fields: ['date', 'author', 'title']
+      default:
+        field: date
+        direction: descending
     fields:
       - name: date
         label: Date & Time
@@ -103,7 +111,11 @@ collections:
     delete: true
     slug: '{{fields.name}}'
     summary: '{{date}} — {{name}}'
-    sortable_fields: ['date', 'name']
+    sortable_fields:
+      fields: ['date', 'name']
+      default:
+        field: date
+        direction: descending
     fields:
       - name: name
         label: Name
@@ -203,7 +215,11 @@ collections:
     delete: true
     slug: '{{fields.title}}'
     summary: '{{date}} — {{title}}'
-    sortable_fields: ['date', 'title']
+    sortable_fields:
+      fields: ['date', 'title']
+      default:
+        field: date
+        direction: descending
     fields:
       - name: title
         label: Title
@@ -347,7 +363,11 @@ collections:
     delete: true
     slug: '{{fields.name}}-{{fields.lastname}}'
     summary: '{{name}} {{lastname}} ({{role}})'
-    sortable_fields: ['lastname', 'name', 'role']
+    sortable_fields:
+      fields: ['lastname', 'name', 'role']
+      default:
+        field: lastname
+        direction: ascending
     fields:
       - name: name
         label: First Name
