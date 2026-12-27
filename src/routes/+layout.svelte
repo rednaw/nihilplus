@@ -1,6 +1,7 @@
 <script lang="ts">
   import Navbar from '#lib/components/Navbar.svelte';
   import { assetPath, SITE_TITLE } from '#lib/site-config.ts';
+  import 'katex/dist/katex.min.css';
   import '#lib/styles/global.css';
   import type { Snippet } from 'svelte';
 

@@ -28,6 +28,11 @@ export interface BibDiagnostic {
   message: string;
 }
 
+export interface PublicationEntry extends BibEntry {
+  titleHtml: string;
+  abstractHtml: string;
+}
+
 const DIACRITIC_MAP: Record<string, Record<string, string>> = {
   '"': { a: 'ä', e: 'ë', i: 'ï', o: 'ö', u: 'ü', y: 'ÿ', A: 'Ä', E: 'Ë', I: 'Ï', O: 'Ö', U: 'Ü' },
   "'": { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý', c: 'ć', n: 'ń', s: 'ś', z: 'ź', A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú' },
@@ -38,8 +43,15 @@ const DIACRITIC_MAP: Record<string, Record<string, string>> = {
   v: { c: 'č', s: 'š', z: 'ž', C: 'Č', S: 'Š', Z: 'Ž' }
 };
 
+const MATH_SPAN_RE = /\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+(?<!\s)\$/g;
+
 export function decodeLatex(input: string): string {
-  let text = input.trim();
+  // Preserve $...$ and $$...$$ math segments verbatim so braces like \mathbf{BSML} survive
+  const mathSpans: string[] = [];
+  let text = input.trim().replace(MATH_SPAN_RE, (match) => {
+    const idx = mathSpans.push(match) - 1;
+    return `\uE000MATH${idx}\uE001`;
+  });
 
   // Special letters like \o{}, {\o}, \O{}, \aa, \ae, \ss
   text = text
@@ -75,7 +87,10 @@ export function decodeLatex(input: string): string {
   text = text.replace(/[{}]/g, '');
 
   // Collapse whitespace
-  return text.replace(/\s+/g, ' ').trim();
+  text = text.replace(/\s+/g, ' ').trim();
+
+  // Restore preserved math segments
+  return text.replace(/\uE000MATH(\d+)\uE001/g, (_m, idx: string) => mathSpans[Number(idx)]);
 }
 
 function normalizeName(raw: string): string {

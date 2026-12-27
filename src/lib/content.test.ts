@@ -118,6 +118,7 @@ describe('content collections', () => {
     const keys = new Set<string>();
     for (const pub of allPublications) {
       expect(keys.has(pub.key), `Duplicate publication key "${pub.key}"`).toBe(false);
+      expect(pub.titleHtml.length, `Publication "${pub.key}" missing titleHtml`).toBeGreaterThan(0);
       keys.add(pub.key);
     }
 

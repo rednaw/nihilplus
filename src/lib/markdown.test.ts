@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './markdown.ts';
+
+describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
+  it('renders inline LaTeX math without mangling underscores', () => {
+    const html = renderMarkdown('Consider $a_1 + a_2 = \\emptyset$ and $\\Diamond_i \\varphi$.');
+    expect(html).toContain('class="katex"');
+    expect(html).not.toContain('<em>');
+    expect(html).toContain('∅');
+  });
+
+  it('renders block and inline display math with KaTeX', () => {
+    const block = renderMarkdown('Intro\n\n$$\n\\Box \\varphi \\to \\Diamond \\varphi\n$$\n\nOutro');
+    expect(block).toContain('class="katex-display"');
+    expect(block).toContain('<p>Intro</p>');
+    expect(block).toContain('<p>Outro</p>');
+
+    const inlineDisplay = renderInlineMarkdown('Formula $$p \\lor q$$ here');
+    expect(inlineDisplay).toContain('class="katex-display"');
+  });
+
+  it('leaves currency, escaped dollar signs, and code spans untouched', () => {
+    const currency = renderMarkdown('Costs $5 and $10, or \\$x\\$.');
+    expect(currency).not.toContain('class="katex"');
+    expect(currency).toContain('$5 and $10');
+    expect(currency).toContain('$x$');
+
+    const code = renderMarkdown('Use `$a + b$` or:\n\n```\n$$x + y$$\n```');
+    expect(code).not.toContain('class="katex"');
+    expect(code).toContain('<code>$a + b$</code>');
+  });
+
+  it('rewrites relative asset URLs in block and inline markdown', () => {
+    expect(renderMarkdown('[Slides](assets/slides/talk.pdf)', '/base')).toContain(
+      'href="/base/assets/slides/talk.pdf"'
+    );
+    expect(renderInlineMarkdown('<img src="assets/images/pic.jpg">', '/base')).toContain(
+      'src="/base/assets/images/pic.jpg"'
+    );
+  });
+
+  it('throws an actionable error on invalid LaTeX math', () => {
+    expect(() => renderMarkdown('Broken $\\frac{1$ math')).toThrow(/Invalid LaTeX math/);
+  });
+});
+
+describe('renderMathInText', () => {
+  it('renders inline/display math and HTML-escapes surrounding text', () => {
+    const html = renderMathInText('On <BSML> & $\\mathbf{BSML}$: $5 vs $10 (\\$0) $$x^2$$');
+    expect(html).toContain('On &lt;BSML&gt; &amp; ');
+    expect(html).toContain('class="katex"');
+    expect(html).toContain('class="katex-display"');
+    expect(html).toContain('$5 vs $10 ($0)');
+  });
+});

@@ -1,43 +1,180 @@
-import { Marked } from 'marked';
+import katex from 'katex';
+import { Marked, type TokenizerAndRendererExtension } from 'marked';
 import { SITE_BASE } from './site-config.ts';
+
+function renderKatex(expr: string, displayMode: boolean): string {
+  try {
+    return katex.renderToString(expr, { displayMode, throwOnError: true });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    throw new Error(`Invalid LaTeX math "${expr}": ${message}`);
+  }
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Match an inline `$...$` span at the start of `src`, avoiding currency like `$5 and $10`. */
+function matchInlineMath(src: string): { raw: string; expr: string } | null {
+  if (!src.startsWith('$') || src.startsWith('$$')) return null;
+  if (src.length < 3 || /\s/.test(src[1])) return null;
+
+  for (let i = 1; i < src.length; i++) {
+    if (src[i] === '\\') {
+      i++;
+      continue;
+    }
+    if (src[i] === '\n' && src[i + 1] === '\n') return null;
+    if (src[i] === '$') {
+      if (src[i + 1] === '$') return null;
+      if (/\s/.test(src[i - 1])) return null;
+      if (i + 1 < src.length && /[0-9]/.test(src[i + 1])) return null;
+      const expr = src.slice(1, i);
+      if (!expr.trim()) return null;
+      return { raw: src.slice(0, i + 1), expr };
+    }
+  }
+  return null;
+}
+
+const blockMathExtension: TokenizerAndRendererExtension = {
+  name: 'blockMath',
+  level: 'block',
+  start(src) {
+    return src.indexOf('$$');
+  },
+  tokenizer(src) {
+    const match = src.match(/^\$\$(?:\r?\n)?([\s\S]+?)(?:\r?\n)?\$\$(?:[ \t]*(?:\r?\n|$))/);
+    if (!match) return undefined;
+    const expr = match[1].trim();
+    if (!expr) return undefined;
+    return { type: 'blockMath', raw: match[0], text: expr };
+  },
+  renderer(token) {
+    return `${renderKatex(token.text, true)}\n`;
+  }
+};
+
+const inlineDisplayMathExtension: TokenizerAndRendererExtension = {
+  name: 'inlineDisplayMath',
+  level: 'inline',
+  start(src) {
+    return src.indexOf('$$');
+  },
+  tokenizer(src) {
+    const match = src.match(/^\$\$([\s\S]+?)\$\$/);
+    if (!match) return undefined;
+    const expr = match[1].trim();
+    if (!expr) return undefined;
+    return { type: 'inlineDisplayMath', raw: match[0], text: expr };
+  },
+  renderer(token) {
+    return renderKatex(token.text, true);
+  }
+};
+
+const inlineMathExtension: TokenizerAndRendererExtension = {
+  name: 'inlineMath',
+  level: 'inline',
+  start(src) {
+    for (let i = 0; i < src.length; i++) {
+      if (src[i] === '$' && src[i - 1] !== '\\' && src[i + 1] !== '$') {
+        return i;
+      }
+    }
+    return undefined;
+  },
+  tokenizer(src) {
+    const matched = matchInlineMath(src);
+    if (!matched) return undefined;
+    return { type: 'inlineMath', raw: matched.raw, text: matched.expr };
+  },
+  renderer(token) {
+    return renderKatex(token.text, false);
+  }
+};
 
 const md = new Marked({
   gfm: true,
-  breaks: false
+  breaks: false,
+  extensions: [blockMathExtension, inlineDisplayMathExtension, inlineMathExtension]
 });
 
+function rewriteAssetUrls(html: string, base: string): string {
+  return html.replace(
+    /\b(href|src)=(["'])(?:\.?\/)?(assets\/[^"']+)\2/g,
+    (_m, attr: string, quote: string, rel: string) => {
+      const cleanRel = rel.replaceAll('\\', '/');
+      return `${attr}=${quote}${base}/${cleanRel}${quote}`;
+    }
+  );
+}
+
 /**
- * Render trusted local YAML markdown to HTML and rewrite relative `assets/...`
- * URLs (both Markdown links and inline HTML `<img>` tags) to respect SITE_BASE.
+ * Render trusted local Markdown + LaTeX math (`$...$` / `$$...$$`) to HTML
+ * and rewrite relative `assets/...` URLs to respect SITE_BASE.
  */
 export function renderMarkdown(source: string | null | undefined, base = SITE_BASE): string {
   if (!source || !source.trim()) return '';
 
   // Normalize trailing backslash hard line breaks (CommonMark) with optional spaces
   const normalized = source.replace(/\\\s*\n/g, '  \n');
-  let html = md.parse(normalized, { async: false }) as string;
-
-  // Rewrite relative asset references (e.g. `src="assets/..."` or `href="assets/..."`)
-  html = html.replace(
-    /\b(href|src)=(["'])(?:\.?\/)?(assets\/[^"']+)\2/g,
-    (_m, attr: string, quote: string, rel: string) => {
-      const cleanRel = rel.replaceAll('\\', '/');
-      return `${attr}=${quote}${base}/${cleanRel}${quote}`;
-    }
-  );
-
-  return html.trim();
+  const html = md.parse(normalized, { async: false }) as string;
+  return rewriteAssetUrls(html, base).trim();
 }
 
 export function renderInlineMarkdown(source: string | null | undefined, base = SITE_BASE): string {
   if (!source || !source.trim()) return '';
-  let html = md.parseInline(source.trim(), { async: false }) as string;
-  html = html.replace(
-    /\b(href|src)=(["'])(?:\.?\/)?(assets\/[^"']+)\2/g,
-    (_m, attr: string, quote: string, rel: string) => {
-      const cleanRel = rel.replaceAll('\\', '/');
-      return `${attr}=${quote}${base}/${cleanRel}${quote}`;
+  const html = md.parseInline(source.trim(), { async: false }) as string;
+  return rewriteAssetUrls(html, base).trim();
+}
+
+/**
+ * Render `$...$` and `$$...$$` math inside plain text (e.g. BibTeX titles),
+ * HTML-escaping surrounding text and turning `\$` into a literal `$`.
+ */
+export function renderMathInText(source: string | null | undefined): string {
+  if (!source) return '';
+  let out = '';
+  let i = 0;
+
+  while (i < source.length) {
+    if (source[i] === '\\' && source[i + 1] === '$') {
+      out += '$';
+      i += 2;
+      continue;
     }
-  );
-  return html.trim();
+
+    if (source.startsWith('$$', i)) {
+      const close = source.indexOf('$$', i + 2);
+      if (close !== -1) {
+        const expr = source.slice(i + 2, close).trim();
+        if (expr) {
+          out += renderKatex(expr, true);
+          i = close + 2;
+          continue;
+        }
+      }
+    }
+
+    if (source[i] === '$') {
+      const matched = matchInlineMath(source.slice(i));
+      if (matched) {
+        out += renderKatex(matched.expr, false);
+        i += matched.raw.length;
+        continue;
+      }
+    }
+
+    out += escapeHtml(source[i]);
+    i++;
+  }
+
+  return out;
 }

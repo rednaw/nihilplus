@@ -1,11 +1,11 @@
 declare module '*.md' {
-  import type { MarkdownDocument } from '#lib/frontmatter.ts';
-  const doc: MarkdownDocument;
+  import type { CompiledMarkdownDocument } from '#lib/frontmatter.ts';
+  const doc: CompiledMarkdownDocument;
   export default doc;
 }
 
 declare module '*.bib' {
-  import type { BibEntry } from '#lib/bibtex.ts';
-  const entries: BibEntry[];
+  import type { PublicationEntry } from '#lib/bibtex.ts';
+  const entries: PublicationEntry[];
   export default entries;
 }

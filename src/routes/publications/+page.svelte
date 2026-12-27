@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { formatAuthors, type BibEntry } from '#lib/bibtex.ts';
+  import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
   import { publicationsByYear } from '#lib/content.ts';
 
   let openAbstract = $state<Record<string, boolean>>({});
   let openBibtex = $state<Record<string, boolean>>({});
   let copiedKey = $state<string | null>(null);
 
-  function primaryUrl(entry: BibEntry): string {
+  function primaryUrl(entry: PublicationEntry): string {
     return entry.urlPaper || entry.urlLink || entry.doi;
   }
 
@@ -16,7 +16,7 @@
     return '';
   }
 
-  function formatDetails(entry: BibEntry): string {
+  function formatDetails(entry: PublicationEntry): string {
     const parts: string[] = [];
     const thesis = thesisLabel(entry.type);
     if (thesis) parts.push(thesis);
@@ -37,7 +37,7 @@
     return parts.join(', ');
   }
 
-  async function copyBibtex(entry: BibEntry) {
+  async function copyBibtex(entry: PublicationEntry) {
     try {
       await navigator.clipboard.writeText(entry.raw);
       copiedKey = entry.key;
@@ -76,10 +76,10 @@
             <div>
               {#if primaryUrl(entry)}
                 <a class="pub-title" href={primaryUrl(entry)} target="_blank" rel="noopener noreferrer">
-                  {entry.title}
+                  {@html entry.titleHtml}
                 </a>.
               {:else}
-                <span class="pub-title">{entry.title}</span>.
+                <span class="pub-title">{@html entry.titleHtml}</span>.
               {/if}
               {#if entry.authors.length > 0}
                 <span>{formatAuthors(entry.authors)}.</span>
@@ -137,8 +137,8 @@
               {/if}
             </div>
 
-            {#if entry.abstract && openAbstract[entry.key]}
-              <p class="pub-abstract">{entry.abstract}</p>
+            {#if entry.abstractHtml && openAbstract[entry.key]}
+              <div class="pub-abstract markdown-body">{@html entry.abstractHtml}</div>
             {/if}
 
             {#if openBibtex[entry.key]}

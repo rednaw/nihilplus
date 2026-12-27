@@ -4,9 +4,10 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { parseBibtexWithDiagnostics } from './src/lib/bibtex.ts';
 import { parseFrontmatter } from './src/lib/frontmatter.ts';
+import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './src/lib/markdown.ts';
 import { SITE_BASE } from './src/lib/site-config.ts';
 
-/** Turn `src/content/**\/*.md` imports into `{ data, body }` objects at build time. */
+/** Turn `src/content/**\/*.md` imports into pre-rendered `{ data, body, bodyHtml, ... }` at build time. */
 function contentMarkdownPlugin(): Plugin {
   return {
     name: 'content-markdown',
@@ -14,15 +15,22 @@ function contentMarkdownPlugin(): Plugin {
       const file = (id.split('\0').pop() ?? id).split('?')[0];
       if (!file.endsWith('.md') || !/[/\\]src[/\\]content[/\\]/.test(file)) return;
       const doc = parseFrontmatter(code, file);
+      const compiled = {
+        data: doc.data,
+        bodyHtml: renderMarkdown(doc.body),
+        titleHtml: typeof doc.data.title === 'string' ? renderInlineMarkdown(doc.data.title) : '',
+        locationHtml:
+          typeof doc.data.location === 'string' ? renderInlineMarkdown(doc.data.location) : ''
+      };
       return {
-        code: `export default ${JSON.stringify(doc)};`,
+        code: `export default ${JSON.stringify(compiled)};`,
         map: { mappings: '' }
       };
     }
   };
 }
 
-/** Turn `src/content/*.bib` imports into parsed publication arrays at build time. */
+/** Turn `src/content/*.bib` imports into parsed & math-rendered publication arrays at build time. */
 function bibtexDataPlugin(): Plugin {
   return {
     name: 'bibtex-data',
@@ -36,8 +44,20 @@ function bibtexDataPlugin(): Plugin {
           .join('\n');
         throw new Error(`Invalid BibTeX:\n${details}`);
       }
+      const compiled = entries.map((entry) => {
+        try {
+          return {
+            ...entry,
+            titleHtml: renderMathInText(entry.title),
+            abstractHtml: renderMarkdown(entry.abstract)
+          };
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          throw new Error(`${file} [${entry.key}]: ${message}`);
+        }
+      });
       return {
-        code: `export default ${JSON.stringify(entries)};`,
+        code: `export default ${JSON.stringify(compiled)};`,
         map: { mappings: '' }
       };
     }

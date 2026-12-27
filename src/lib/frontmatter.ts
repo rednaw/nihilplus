@@ -5,6 +5,13 @@ export interface MarkdownDocument {
   body: string;
 }
 
+export interface CompiledMarkdownDocument {
+  data: Record<string, unknown>;
+  bodyHtml: string;
+  titleHtml: string;
+  locationHtml: string;
+}
+
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/;
 const EMPTY_FRONTMATTER_RE = /^---\r?\n---(?:\r?\n([\s\S]*))?$/;
 

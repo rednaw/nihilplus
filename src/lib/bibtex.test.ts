@@ -8,10 +8,13 @@ import {
 } from './bibtex.ts';
 
 describe('decodeLatex', () => {
-  it('decodes accents, Danish o, and dashes', () => {
+  it('decodes accents, Danish o, and dashes while preserving math braces', () => {
     expect(decodeLatex('V{\\"a}{\\"a}n{\\"a}nen')).toBe('Väänänen');
     expect(decodeLatex('Knudstorp, S\\o{}ren Brinck')).toBe('Knudstorp, Søren Brinck');
     expect(decodeLatex('1--60')).toBe('1–60');
+    expect(decodeLatex('On {Neglect-Zero} in $\\mathbf{BSML}$ and $x^{10}$')).toBe(
+      'On Neglect-Zero in $\\mathbf{BSML}$ and $x^{10}$'
+    );
   });
 });
 

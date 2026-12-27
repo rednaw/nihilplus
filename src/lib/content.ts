@@ -1,20 +1,28 @@
 import rawPapers from '#content/papers.bib';
-import type { BibEntry } from './bibtex.ts';
-import type { MarkdownDocument } from './frontmatter.ts';
-import { renderInlineMarkdown, renderMarkdown } from './markdown.ts';
+import type { PublicationEntry } from './bibtex.ts';
+import type { CompiledMarkdownDocument } from './frontmatter.ts';
 import { assetPath, sitePath } from './site-config.ts';
 
 const rawNewsDocs = Object.values(
-  import.meta.glob<MarkdownDocument>('../content/news/*.md', { eager: true, import: 'default' })
+  import.meta.glob<CompiledMarkdownDocument>('../content/news/*.md', {
+    eager: true,
+    import: 'default'
+  })
 );
 const rawSeminarDocs = Object.values(
-  import.meta.glob<MarkdownDocument>('../content/seminars/*.md', { eager: true, import: 'default' })
+  import.meta.glob<CompiledMarkdownDocument>('../content/seminars/*.md', {
+    eager: true,
+    import: 'default'
+  })
 );
 const rawPeopleDocs = Object.values(
-  import.meta.glob<MarkdownDocument>('../content/people/*.md', { eager: true, import: 'default' })
+  import.meta.glob<CompiledMarkdownDocument>('../content/people/*.md', {
+    eager: true,
+    import: 'default'
+  })
 );
 const rawExperimentDocs = Object.values(
-  import.meta.glob<MarkdownDocument>('../content/experiments/*.md', {
+  import.meta.glob<CompiledMarkdownDocument>('../content/experiments/*.md', {
     eager: true,
     import: 'default'
   })
@@ -65,7 +73,7 @@ export interface ExperimentItem {
 export interface PublicationGroup {
   year: number | null;
   label: string;
-  entries: BibEntry[];
+  entries: PublicationEntry[];
 }
 
 const MONTHS = [
@@ -139,7 +147,7 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
 }
 
 export const allNews: NewsItem[] = rawNewsDocs
-  .map(({ data, body }) => {
+  .map(({ data, bodyHtml }) => {
     const { timestamp, formatted, iso } = formatDate(data.date, false);
     const rawUrl = asString(data.url);
     const isExternal = /^https?:\/\//i.test(rawUrl);
@@ -147,7 +155,7 @@ export const allNews: NewsItem[] = rawNewsDocs
       date: iso,
       timestamp,
       formattedDate: formatted,
-      html: renderMarkdown(body),
+      html: bodyHtml,
       url: rawUrl
         ? isExternal
           ? rawUrl
@@ -161,17 +169,17 @@ export const allNews: NewsItem[] = rawNewsDocs
 export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
 export const allSeminars: SeminarItem[] = rawSeminarDocs
-  .map(({ data, body }) => {
+  .map(({ data, bodyHtml, titleHtml, locationHtml }) => {
     const { timestamp, formatted, iso } = formatDate(data.date, true);
     return {
       date: iso,
       timestamp,
       formattedDate: formatted,
       author: asString(data.author),
-      titleHtml: renderInlineMarkdown(asString(data.title)),
-      locationHtml: renderInlineMarkdown(asString(data.location)),
+      titleHtml,
+      locationHtml,
       slidesUrl: resolveMaybeAsset(asString(data.url)),
-      abstractHtml: renderMarkdown(body)
+      abstractHtml: bodyHtml
     };
   })
   .sort((a, b) => a.timestamp - b.timestamp);
@@ -201,7 +209,7 @@ export const allPeople: PersonItem[] = [
 ];
 
 export const allExperiments: ExperimentItem[] = rawExperimentDocs
-  .map(({ data, body }) => {
+  .map(({ data, bodyHtml }) => {
     const { timestamp, iso } = formatDate(data.date, false);
     return {
       name: asString(data.name),
@@ -212,15 +220,15 @@ export const allExperiments: ExperimentItem[] = rawExperimentDocs
       paper: resolveMaybeAsset(asString(data.paper)),
       directory: resolveMaybeAsset(asString(data.directory)),
       moreUrl: resolveMaybeAsset(asString(data.more_url)),
-      descriptionHtml: renderMarkdown(body)
+      descriptionHtml: bodyHtml
     };
   })
   .sort((a, b) => b.timestamp - a.timestamp);
 
-export const allPublications: BibEntry[] = rawPapers;
+export const allPublications: PublicationEntry[] = rawPapers;
 
 export const publicationsByYear: PublicationGroup[] = (() => {
-  const map = new Map<number | null, BibEntry[]>();
+  const map = new Map<number | null, PublicationEntry[]>();
   for (const entry of allPublications) {
     const list = map.get(entry.year) ?? [];
     list.push(entry);
