@@ -3,7 +3,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { parse as parseYaml } from 'yaml';
-import { parseBibtex } from './src/lib/bibtex.ts';
+import { parseBibtexWithDiagnostics } from './src/lib/bibtex.ts';
 import { SITE_BASE } from './src/lib/site-config.ts';
 
 /** Turn `src/content/*.yml` imports into JS objects at build time. */
@@ -28,8 +28,15 @@ function bibtexDataPlugin(): Plugin {
     transform(code, id) {
       const file = (id.split('\0').pop() ?? id).split('?')[0];
       if (!file.endsWith('.bib')) return;
+      const { entries, diagnostics } = parseBibtexWithDiagnostics(code);
+      if (diagnostics.length > 0) {
+        const details = diagnostics
+          .map((d) => `${file}:${d.line}${d.key ? ` [${d.key}]` : ''}: ${d.message}`)
+          .join('\n');
+        throw new Error(`Invalid BibTeX:\n${details}`);
+      }
       return {
-        code: `export default ${JSON.stringify(parseBibtex(code))};`,
+        code: `export default ${JSON.stringify(entries)};`,
         map: { mappings: '' }
       };
     }
