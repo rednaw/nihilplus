@@ -239,7 +239,7 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
   const v = (raw ?? '').trim();
   if (!v) return '';
   if (/^(https?:\/\/|mailto:)/i.test(v)) return v;
-  if (v.startsWith('assets/') || v.startsWith('assets\\')) return assetPath(v);
+  if (/^(?:\.?\/)?assets[/\\]/i.test(v)) return assetPath(v);
   return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
 }
 
@@ -315,11 +315,7 @@ export const allNews: NewsItem[] = Object.entries(rawNewsDocs)
       title: asString(data.title),
       titleHtml,
       bodyHtml,
-      url: rawUrl
-        ? isExternal
-          ? rawUrl
-          : sitePath(rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`)
-        : '',
+      url: resolveMaybeAsset(rawUrl),
       isExternal
     };
   })

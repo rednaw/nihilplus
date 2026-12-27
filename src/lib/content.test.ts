@@ -1,6 +1,7 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { parse as parseYaml } from 'yaml';
 import {
   allExperiments,
   allNews,
@@ -213,6 +214,64 @@ describe('content collections', () => {
       assertLocalAssetExists(pub.urlPaper, ctx);
       assertLocalAssetExists(pub.urlLink, ctx);
       assertLocalAssetExists(pub.urlSlides, ctx);
+    }
+  });
+
+  it('validates static/admin/config.yml syntax, collections, and media folders', () => {
+    const repoRoot = resolve(import.meta.dirname, '../..');
+    const configPath = resolve(repoRoot, 'static/admin/config.yml');
+    expect(existsSync(configPath)).toBe(true);
+    expect(existsSync(resolve(repoRoot, 'static/admin/index.html'))).toBe(true);
+
+    const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
+      backend: { name: string; repo: string; branch: string; base_url: string };
+      media_folder: string;
+      collections: Array<{
+        name: string;
+        folder?: string;
+        files?: Array<{ file: string }>;
+        fields?: unknown[];
+      }>;
+    };
+
+    expect(cfg.backend.name).toBe('github');
+    expect(cfg.backend.repo).toBe('rednaw/nihilplus');
+    expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
+    expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
+
+    const collectionNames = cfg.collections.map((c) => c.name);
+    expect(collectionNames).toEqual(
+      expect.arrayContaining(['news', 'seminars', 'experiments', 'workshops', 'people', 'pages'])
+    );
+
+    function checkMediaFolders(fields: unknown[] | undefined) {
+      if (!Array.isArray(fields)) return;
+      for (const f of fields) {
+        if (!f || typeof f !== 'object') continue;
+        const field = f as { media_folder?: string; fields?: unknown[] };
+        if (field.media_folder) {
+          const rel = field.media_folder.replace(/^\/+/, '');
+          expect(existsSync(resolve(repoRoot, rel)), `Missing media_folder "${rel}"`).toBe(true);
+        }
+        checkMediaFolders(field.fields);
+      }
+    }
+
+    for (const col of cfg.collections) {
+      if (col.folder) {
+        expect(existsSync(resolve(repoRoot, col.folder)), `Missing folder "${col.folder}"`).toBe(
+          true
+        );
+      }
+      if (col.files) {
+        for (const fileEntry of col.files) {
+          expect(
+            existsSync(resolve(repoRoot, fileEntry.file)),
+            `Missing file "${fileEntry.file}"`
+          ).toBe(true);
+        }
+      }
+      checkMediaFolders(col.fields);
     }
   });
 });
