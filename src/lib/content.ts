@@ -1,11 +1,24 @@
-import rawExperiments from '#content/experiments.yml';
-import rawNews from '#content/news.yml';
 import rawPapers from '#content/papers.bib';
-import rawPeople from '#content/people.yml';
-import rawSeminars from '#content/seminars.yml';
 import type { BibEntry } from './bibtex.ts';
+import type { MarkdownDocument } from './frontmatter.ts';
 import { renderInlineMarkdown, renderMarkdown } from './markdown.ts';
 import { assetPath, sitePath } from './site-config.ts';
+
+const rawNewsDocs = Object.values(
+  import.meta.glob<MarkdownDocument>('../content/news/*.md', { eager: true, import: 'default' })
+);
+const rawSeminarDocs = Object.values(
+  import.meta.glob<MarkdownDocument>('../content/seminars/*.md', { eager: true, import: 'default' })
+);
+const rawPeopleDocs = Object.values(
+  import.meta.glob<MarkdownDocument>('../content/people/*.md', { eager: true, import: 'default' })
+);
+const rawExperimentDocs = Object.values(
+  import.meta.glob<MarkdownDocument>('../content/experiments/*.md', {
+    eager: true,
+    import: 'default'
+  })
+);
 
 export interface NewsItem {
   date: string;
@@ -70,6 +83,10 @@ const MONTHS = [
   'December'
 ];
 
+function asString(value: unknown): string {
+  return value === undefined || value === null ? '' : String(value).trim();
+}
+
 function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime: boolean } {
   if (raw instanceof Date) {
     return {
@@ -78,7 +95,7 @@ function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime
       hasTime: raw.getUTCHours() !== 0 || raw.getUTCMinutes() !== 0
     };
   }
-  const str = String(raw ?? '').trim();
+  const str = asString(raw);
   const match = str.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
   if (!match) {
     return { iso: str, timestamp: 0, hasTime: false };
@@ -95,7 +112,10 @@ function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime
   return { iso: str, timestamp: ts, hasTime };
 }
 
-function formatDate(raw: unknown, includeTime = false): { timestamp: number; formatted: string; iso: string } {
+function formatDate(
+  raw: unknown,
+  includeTime = false
+): { timestamp: number; formatted: string; iso: string } {
   const { iso, timestamp, hasTime } = parseDateValue(raw);
   if (!timestamp) return { timestamp: 0, formatted: iso, iso };
   const d = new Date(timestamp);
@@ -118,23 +138,21 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
   return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
 }
 
-interface RawNews {
-  date?: string | Date;
-  text?: string;
-  url?: string | null;
-}
-
-export const allNews: NewsItem[] = (rawNews as RawNews[])
-  .map((item) => {
-    const { timestamp, formatted, iso } = formatDate(item.date, false);
-    const rawUrl = (item.url ?? '').trim();
+export const allNews: NewsItem[] = rawNewsDocs
+  .map(({ data, body }) => {
+    const { timestamp, formatted, iso } = formatDate(data.date, false);
+    const rawUrl = asString(data.url);
     const isExternal = /^https?:\/\//i.test(rawUrl);
     return {
       date: iso,
       timestamp,
       formattedDate: formatted,
-      html: renderMarkdown(item.text),
-      url: rawUrl ? (isExternal ? rawUrl : sitePath(rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`)) : '',
+      html: renderMarkdown(body),
+      url: rawUrl
+        ? isExternal
+          ? rawUrl
+          : sitePath(rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`)
+        : '',
       isExternal
     };
   })
@@ -142,51 +160,35 @@ export const allNews: NewsItem[] = (rawNews as RawNews[])
 
 export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
-interface RawSeminar {
-  date?: string | Date;
-  author?: string;
-  title?: string;
-  location?: string;
-  url?: string | null;
-  abstract?: string | null;
-}
-
-export const allSeminars: SeminarItem[] = (rawSeminars as RawSeminar[])
-  .map((item) => {
-    const { timestamp, formatted, iso } = formatDate(item.date, true);
+export const allSeminars: SeminarItem[] = rawSeminarDocs
+  .map(({ data, body }) => {
+    const { timestamp, formatted, iso } = formatDate(data.date, true);
     return {
       date: iso,
       timestamp,
       formattedDate: formatted,
-      author: (item.author ?? '').trim(),
-      titleHtml: renderInlineMarkdown(item.title),
-      locationHtml: renderInlineMarkdown(item.location),
-      slidesUrl: resolveMaybeAsset(item.url),
-      abstractHtml: renderMarkdown(item.abstract)
+      author: asString(data.author),
+      titleHtml: renderInlineMarkdown(asString(data.title)),
+      locationHtml: renderInlineMarkdown(asString(data.location)),
+      slidesUrl: resolveMaybeAsset(asString(data.url)),
+      abstractHtml: renderMarkdown(body)
     };
   })
   .sort((a, b) => a.timestamp - b.timestamp);
 
-interface RawPerson {
-  name?: string;
-  lastname?: string;
-  affiliation?: string;
-  img?: string;
-  url?: string | null;
-  role?: string;
-}
-
-const parsedPeople: PersonItem[] = (rawPeople as RawPerson[]).map((p) => {
-  const name = (p.name ?? '').trim();
-  const lastname = (p.lastname ?? '').trim();
+const parsedPeople: PersonItem[] = rawPeopleDocs.map(({ data }) => {
+  const name = asString(data.name);
+  const lastname = asString(data.lastname);
+  const img = asString(data.img) || 'assets/images/emptyset.png';
+  const role = asString(data.role) || 'none';
   return {
     name,
     lastname,
     fullName: `${name} ${lastname}`.trim(),
-    affiliation: (p.affiliation ?? '').trim(),
-    img: assetPath(p.img ?? 'assets/images/emptyset.png'),
-    url: (p.url ?? '').trim(),
-    role: (p.role ?? 'none').trim()
+    affiliation: asString(data.affiliation),
+    img: assetPath(img),
+    url: asString(data.url),
+    role
   };
 });
 
@@ -198,30 +200,19 @@ export const allPeople: PersonItem[] = [
   ...parsedPeople.filter((p) => p.role === 'none').sort(byLastName)
 ];
 
-interface RawExperiment {
-  name?: string;
-  date?: string | Date;
-  authors?: string;
-  directory?: string | null;
-  slides?: string | null;
-  paper?: string | null;
-  more_url?: string | null;
-  description?: string | null;
-}
-
-export const allExperiments: ExperimentItem[] = (rawExperiments as RawExperiment[])
-  .map((item) => {
-    const { timestamp, iso } = formatDate(item.date, false);
+export const allExperiments: ExperimentItem[] = rawExperimentDocs
+  .map(({ data, body }) => {
+    const { timestamp, iso } = formatDate(data.date, false);
     return {
-      name: (item.name ?? '').trim(),
+      name: asString(data.name),
       date: iso,
       timestamp,
-      authors: (item.authors ?? '').trim(),
-      slides: resolveMaybeAsset(item.slides),
-      paper: resolveMaybeAsset(item.paper),
-      directory: resolveMaybeAsset(item.directory),
-      moreUrl: resolveMaybeAsset(item.more_url),
-      descriptionHtml: renderMarkdown(item.description)
+      authors: asString(data.authors),
+      slides: resolveMaybeAsset(asString(data.slides)),
+      paper: resolveMaybeAsset(asString(data.paper)),
+      directory: resolveMaybeAsset(asString(data.directory)),
+      moreUrl: resolveMaybeAsset(asString(data.more_url)),
+      descriptionHtml: renderMarkdown(body)
     };
   })
   .sort((a, b) => b.timestamp - a.timestamp);

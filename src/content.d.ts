@@ -1,6 +1,7 @@
-declare module '*.yml' {
-  const data: unknown;
-  export default data;
+declare module '*.md' {
+  import type { MarkdownDocument } from '#lib/frontmatter.ts';
+  const doc: MarkdownDocument;
+  export default doc;
 }
 
 declare module '*.bib' {
