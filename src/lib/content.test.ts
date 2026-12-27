@@ -7,6 +7,11 @@ import {
   allPeople,
   allPublications,
   allSeminars,
+  allWorkshops,
+  experimentPages,
+  getExperimentBySlug,
+  getWorkshopBySlug,
+  homePage,
   latestNews,
   publicationsByYear
 } from './content.ts';
@@ -30,22 +35,26 @@ function assertHtmlAssetsExist(html: string, context: string) {
 }
 
 describe('content collections', () => {
-  it('loads all collections as non-empty lists', () => {
+  it('loads all collections and home page content as non-empty', () => {
+    expect(homePage.heading.length).toBeGreaterThan(0);
+    expect(homePage.bodyHtml.length).toBeGreaterThan(0);
     expect(allNews.length).toBeGreaterThan(0);
     expect(latestNews).toEqual(allNews.slice(0, 3));
     expect(allSeminars.length).toBeGreaterThan(0);
     expect(allPeople.length).toBeGreaterThan(0);
     expect(allExperiments.length).toBeGreaterThan(0);
+    expect(allWorkshops.length).toBeGreaterThan(0);
     expect(allPublications.length).toBeGreaterThan(0);
     expect(publicationsByYear.length).toBeGreaterThan(0);
   });
 
-  it('validates news dates, required fields, and descending order', () => {
+  it('validates news dates, required titles, and descending order', () => {
     for (let i = 0; i < allNews.length; i++) {
       const item = allNews[i];
       expect(item.timestamp, `news[${i}] (${item.date}) has invalid date`).toBeGreaterThan(0);
       expect(item.formattedDate.length, `news[${i}] missing formattedDate`).toBeGreaterThan(0);
-      expect(item.html.length, `news[${i}] (${item.date}) has empty body`).toBeGreaterThan(0);
+      expect(item.title.length, `news[${i}] (${item.date}) missing title`).toBeGreaterThan(0);
+      expect(item.titleHtml.length, `news[${i}] (${item.date}) missing titleHtml`).toBeGreaterThan(0);
       if (i > 0) {
         expect(allNews[i - 1].timestamp).toBeGreaterThanOrEqual(item.timestamp);
       }
@@ -66,8 +75,8 @@ describe('content collections', () => {
     }
   });
 
-  it('validates people fields and places main before role=none, sorted by lastname', () => {
-    const allowedRoles = new Set(['main', 'none']);
+  it('validates people fields and orders main -> collaborator -> alumni, sorted by lastname', () => {
+    const roleOrder = { main: 0, collaborator: 1, alumni: 2 };
     for (const person of allPeople) {
       expect(person.name.length, `person "${person.fullName}" missing name`).toBeGreaterThan(0);
       expect(person.lastname.length, `person "${person.fullName}" missing lastname`).toBeGreaterThan(
@@ -78,40 +87,66 @@ describe('content collections', () => {
         `person "${person.fullName}" missing affiliation`
       ).toBeGreaterThan(0);
       expect(
-        allowedRoles.has(person.role),
+        person.role in roleOrder,
         `person "${person.fullName}" has invalid role "${person.role}"`
       ).toBe(true);
     }
 
-    const firstNoneIdx = allPeople.findIndex((p) => p.role === 'none');
-    expect(firstNoneIdx).toBeGreaterThan(0);
-    const mainGroup = allPeople.slice(0, firstNoneIdx);
-    const otherGroup = allPeople.slice(firstNoneIdx);
-
-    expect(mainGroup.every((p) => p.role === 'main')).toBe(true);
-    expect(otherGroup.every((p) => p.role === 'none')).toBe(true);
-
-    for (const group of [mainGroup, otherGroup]) {
-      for (let i = 1; i < group.length; i++) {
+    for (let i = 1; i < allPeople.length; i++) {
+      const prev = allPeople[i - 1];
+      const curr = allPeople[i];
+      expect(roleOrder[prev.role]).toBeLessThanOrEqual(roleOrder[curr.role]);
+      if (prev.role === curr.role) {
         expect(
-          group[i - 1].lastname.localeCompare(group[i].lastname, 'en', { sensitivity: 'base' })
+          prev.lastname.localeCompare(curr.lastname, 'en', { sensitivity: 'base' })
         ).toBeLessThanOrEqual(0);
       }
     }
   });
 
-  it('validates experiment dates, required fields, and descending order', () => {
+  it('validates experiments, sub-pages, nav links, and descending order', () => {
     for (let i = 0; i < allExperiments.length; i++) {
       const exp = allExperiments[i];
+      expect(exp.slug.length, `experiment[${i}] missing slug`).toBeGreaterThan(0);
       expect(exp.name.length, `experiment[${i}] missing name`).toBeGreaterThan(0);
       expect(exp.authors.length, `experiment "${exp.name}" missing authors`).toBeGreaterThan(0);
       expect(exp.timestamp, `experiment "${exp.name}" (${exp.date}) has invalid date`).toBeGreaterThan(
         0
       );
+      if (exp.hasSubpage) {
+        expect(exp.moreUrl).toBe(`${SITE_BASE}/exps/${exp.slug}/`);
+        expect(getExperimentBySlug(exp.slug)).toEqual(exp);
+      }
       if (i > 0) {
         expect(allExperiments[i - 1].timestamp).toBeGreaterThanOrEqual(exp.timestamp);
       }
     }
+
+    expect(experimentPages.length).toBeGreaterThan(0);
+    expect(getExperimentBySlug('non-existent-slug')).toBeUndefined();
+  });
+
+  it('validates workshops, schedules, slug lookups, and descending order', () => {
+    for (let i = 0; i < allWorkshops.length; i++) {
+      const w = allWorkshops[i];
+      expect(w.slug.length, `workshop[${i}] missing slug`).toBeGreaterThan(0);
+      expect(w.title.length, `workshop "${w.slug}" missing title`).toBeGreaterThan(0);
+      expect(w.heading.length, `workshop "${w.slug}" missing heading`).toBeGreaterThan(0);
+      expect(w.navLabel.length, `workshop "${w.slug}" missing navLabel`).toBeGreaterThan(0);
+      expect(w.dateLabel.length, `workshop "${w.slug}" missing dateLabel`).toBeGreaterThan(0);
+      expect(w.timestamp, `workshop "${w.slug}" (${w.date}) has invalid date`).toBeGreaterThan(0);
+      expect(getWorkshopBySlug(w.slug)).toEqual(w);
+      for (const day of w.days) {
+        expect(day.rows.length, `workshop "${w.slug}" day "${day.label}" has no rows`).toBeGreaterThan(
+          0
+        );
+      }
+      if (i > 0) {
+        expect(allWorkshops[i - 1].timestamp).toBeGreaterThanOrEqual(w.timestamp);
+      }
+    }
+
+    expect(getWorkshopBySlug('non-existent-slug')).toBeUndefined();
   });
 
   it('groups publications by descending year with unique keys', () => {
@@ -135,6 +170,7 @@ describe('content collections', () => {
   });
 
   it('resolves every referenced local image, PDF, and slide in static/', () => {
+    assertHtmlAssetsExist(homePage.bodyHtml, 'page "home"');
     for (const p of allPeople) {
       assertLocalAssetExists(p.img, `person "${p.fullName}"`);
     }
@@ -148,7 +184,8 @@ describe('content collections', () => {
     for (const n of allNews) {
       const ctx = `news "${n.date}"`;
       assertLocalAssetExists(n.url, ctx);
-      assertHtmlAssetsExist(n.html, ctx);
+      assertHtmlAssetsExist(n.titleHtml, ctx);
+      assertHtmlAssetsExist(n.bodyHtml, ctx);
     }
     for (const e of allExperiments) {
       const ctx = `experiment "${e.name}"`;
@@ -156,7 +193,20 @@ describe('content collections', () => {
       assertLocalAssetExists(e.paper, ctx);
       assertLocalAssetExists(e.directory, ctx);
       assertLocalAssetExists(e.moreUrl, ctx);
-      assertHtmlAssetsExist(e.descriptionHtml, ctx);
+      assertHtmlAssetsExist(e.summaryHtml, ctx);
+      assertHtmlAssetsExist(e.bodyHtml, ctx);
+    }
+    for (const w of allWorkshops) {
+      const ctx = `workshop "${w.slug}"`;
+      assertLocalAssetExists(w.posterUrl, ctx);
+      assertHtmlAssetsExist(w.locationHtml, ctx);
+      assertHtmlAssetsExist(w.registrationNoteHtml, ctx);
+      assertHtmlAssetsExist(w.bodyHtml, ctx);
+      for (const day of w.days) {
+        for (const row of day.rows) {
+          assertLocalAssetExists(row.linkUrl, `${ctx} row "${row.time}"`);
+        }
+      }
     }
     for (const pub of allPublications) {
       const ctx = `publication "${pub.key}"`;

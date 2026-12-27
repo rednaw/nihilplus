@@ -1,9 +1,9 @@
 ---
 date: 2023-11-18
+title: PALLMYR talk by Tomasz Klochowicz
 url: https://events.illc.uva.nl/PALLMYR/PALLMYR-XIII/
 ---
 
-### PALLMYR talk by Tomasz Klochowicz
 Tomasz Klochowicz presented his work on Free Choice Question at XIII Paris-Amsterdam-London Logic Meeting for Young Reaserchers \
 **Title**: Free Choice Questions
 

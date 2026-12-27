@@ -1,6 +1,7 @@
 <script lang="ts">
   import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
   import { publicationsByYear } from '#lib/content.ts';
+  import { SITE_TITLE } from '#lib/site-config.ts';
 
   let openAbstract = $state<Record<string, boolean>>({});
   let openBibtex = $state<Record<string, boolean>>({});
@@ -51,7 +52,7 @@
 </script>
 
 <svelte:head>
-  <title>Publications — Nihil</title>
+  <title>Publications — {SITE_TITLE}</title>
 </svelte:head>
 
 <section class="band title-band publications-band">

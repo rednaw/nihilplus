@@ -1,9 +1,10 @@
 <script lang="ts">
   import { allPeople } from '#lib/content.ts';
+  import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
 <svelte:head>
-  <title>People — Nihil</title>
+  <title>People — {SITE_TITLE}</title>
 </svelte:head>
 
 <section class="band title-band">
@@ -19,7 +20,7 @@
 
 <section class="band">
   <div class="grid-3">
-    {#each allPeople as person (person.fullName)}
+    {#each allPeople as person (person.slug)}
       <article class="person-card">
         <img src={person.img} alt={person.fullName} class="person-image" loading="lazy" />
         <p>
@@ -32,6 +33,9 @@
           {/if}
         </p>
         <p>{person.affiliation}</p>
+        {#if person.email}
+          <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
+        {/if}
       </article>
     {/each}
   </div>

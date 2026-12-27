@@ -3,7 +3,7 @@ date: 2023-06-19 16:15
 author: Tomasz Klochowicz
 title: Free Choice Questions
 location: 'Oude Turfmarkt 147, Faculteitskamer 1.16; Zoom: <https://uva-live.zoom.us/j/87618965843>'
-url: assets/slides/tomasz-slides-revised.pdf
+slides: assets/slides/tomasz-slides-revised.pdf
 ---
 
 **Abstract:** Polar questions like "May I go to the park or to the beach?" seem to give rise to Free Choice-like inferences. The "yes" answer to such question seem to correspond to the permission to freely choose between going to the park and going to the beach. Similarly, the answer "No" seem to correspond to Dual Prohibition, i.e., prohibition to go to either place. 

@@ -1,43 +1,56 @@
+import rawHomeDoc from '#content/pages/home.md';
 import rawPapers from '#content/papers.bib';
 import type { PublicationEntry } from './bibtex.ts';
 import type { CompiledMarkdownDocument } from './frontmatter.ts';
 import { assetPath, sitePath } from './site-config.ts';
 
-const rawNewsDocs = Object.values(
-  import.meta.glob<CompiledMarkdownDocument>('../content/news/*.md', {
+const rawNewsDocs = import.meta.glob<CompiledMarkdownDocument>('../content/news/*.md', {
+  eager: true,
+  import: 'default'
+});
+const rawSeminarDocs = import.meta.glob<CompiledMarkdownDocument>('../content/seminars/*.md', {
+  eager: true,
+  import: 'default'
+});
+const rawPeopleDocs = import.meta.glob<CompiledMarkdownDocument>('../content/people/*.md', {
+  eager: true,
+  import: 'default'
+});
+const rawExperimentDocs = import.meta.glob<CompiledMarkdownDocument>(
+  '../content/experiments/*.md',
+  {
     eager: true,
     import: 'default'
-  })
+  }
 );
-const rawSeminarDocs = Object.values(
-  import.meta.glob<CompiledMarkdownDocument>('../content/seminars/*.md', {
-    eager: true,
-    import: 'default'
-  })
-);
-const rawPeopleDocs = Object.values(
-  import.meta.glob<CompiledMarkdownDocument>('../content/people/*.md', {
-    eager: true,
-    import: 'default'
-  })
-);
-const rawExperimentDocs = Object.values(
-  import.meta.glob<CompiledMarkdownDocument>('../content/experiments/*.md', {
-    eager: true,
-    import: 'default'
-  })
-);
+const rawWorkshopDocs = import.meta.glob<CompiledMarkdownDocument>('../content/workshops/*.md', {
+  eager: true,
+  import: 'default'
+});
+
+export type SponsorVariant = 'none' | 'research' | 'workshop';
+export type PersonRole = 'main' | 'collaborator' | 'alumni';
+export type ScheduleRowKind = 'talk' | 'break' | 'session' | 'other';
+
+export interface HomePageContent {
+  heading: string;
+  bodyHtml: string;
+}
 
 export interface NewsItem {
+  slug: string;
   date: string;
   timestamp: number;
   formattedDate: string;
-  html: string;
+  title: string;
+  titleHtml: string;
+  bodyHtml: string;
   url: string;
   isExternal: boolean;
 }
 
 export interface SeminarItem {
+  slug: string;
   date: string;
   timestamp: number;
   formattedDate: string;
@@ -49,16 +62,25 @@ export interface SeminarItem {
 }
 
 export interface PersonItem {
+  slug: string;
   name: string;
   lastname: string;
   fullName: string;
   affiliation: string;
   img: string;
   url: string;
-  role: string;
+  email: string;
+  role: PersonRole;
+}
+
+export interface EmbedItem {
+  title: string;
+  url: string;
+  height: number;
 }
 
 export interface ExperimentItem {
+  slug: string;
   name: string;
   date: string;
   timestamp: number;
@@ -66,8 +88,54 @@ export interface ExperimentItem {
   slides: string;
   paper: string;
   directory: string;
+  summaryHtml: string;
   moreUrl: string;
-  descriptionHtml: string;
+  moreIsExternal: boolean;
+  hasSubpage: boolean;
+  pageTitle: string;
+  contactName: string;
+  contactEmail: string;
+  sponsors: SponsorVariant;
+  embeds: EmbedItem[];
+  bodyHtml: string;
+}
+
+export interface WorkshopScheduleRow {
+  time: string;
+  kind: ScheduleRowKind;
+  speaker: string;
+  title: string;
+  text: string;
+  linkUrl: string;
+  linkLabel: string;
+}
+
+export interface WorkshopScheduleDay {
+  key: string;
+  label: string;
+  shortLabel: string;
+  heading: string;
+  rows: WorkshopScheduleRow[];
+}
+
+export interface WorkshopItem {
+  slug: string;
+  title: string;
+  heading: string;
+  navLabel: string;
+  date: string;
+  timestamp: number;
+  dateLabel: string;
+  locationHtml: string;
+  zoomUrl: string;
+  registrationUrl: string;
+  registrationNoteHtml: string;
+  posterUrl: string;
+  contactName: string;
+  contactEmail: string;
+  sponsors: SponsorVariant;
+  days: WorkshopScheduleDay[];
+  bodyHtml: string;
 }
 
 export interface PublicationGroup {
@@ -91,8 +159,37 @@ const MONTHS = [
   'December'
 ];
 
+const ROLE_ORDER: Record<PersonRole, number> = {
+  main: 0,
+  collaborator: 1,
+  alumni: 2
+};
+
+function slugFromPath(filePath: string): string {
+  const base = filePath.split(/[/\\]/).pop() ?? filePath;
+  return base.replace(/\.md$/i, '');
+}
+
 function asString(value: unknown): string {
   return value === undefined || value === null ? '' : String(value).trim();
+}
+
+function asSponsorVariant(value: unknown): SponsorVariant {
+  const v = asString(value).toLowerCase();
+  if (v === 'research' || v === 'workshop') return v;
+  return 'none';
+}
+
+function asPersonRole(value: unknown): PersonRole {
+  const v = asString(value).toLowerCase();
+  if (v === 'main' || v === 'collaborator' || v === 'alumni') return v;
+  return 'collaborator';
+}
+
+function asRowKind(value: unknown): ScheduleRowKind {
+  const v = asString(value).toLowerCase();
+  if (v === 'talk' || v === 'break' || v === 'session') return v;
+  return 'other';
 }
 
 function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime: boolean } {
@@ -146,16 +243,78 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
   return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
 }
 
-export const allNews: NewsItem[] = rawNewsDocs
-  .map(({ data, bodyHtml }) => {
+function parseEmbeds(raw: unknown): EmbedItem[] {
+  if (!Array.isArray(raw)) return [];
+  const embeds: EmbedItem[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const url = asString(obj.url);
+    if (!url) continue;
+    const heightNum = Number(obj.height);
+    embeds.push({
+      title: asString(obj.title) || 'Embedded content',
+      url,
+      height: Number.isFinite(heightNum) && heightNum > 0 ? heightNum : 400
+    });
+  }
+  return embeds;
+}
+
+function parseWorkshopDays(raw: unknown): WorkshopScheduleDay[] {
+  if (!Array.isArray(raw)) return [];
+  const days: WorkshopScheduleDay[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const label = asString(obj.label) || `Day ${i + 1}`;
+    const shortLabel = asString(obj.short_label) || label.slice(0, 3).toUpperCase();
+    const heading = asString(obj.heading);
+    const rawRows = Array.isArray(obj.rows) ? obj.rows : [];
+    const rows: WorkshopScheduleRow[] = [];
+    for (const r of rawRows) {
+      if (!r || typeof r !== 'object') continue;
+      const row = r as Record<string, unknown>;
+      rows.push({
+        time: asString(row.time),
+        kind: asRowKind(row.kind),
+        speaker: asString(row.speaker),
+        title: asString(row.title),
+        text: asString(row.text),
+        linkUrl: resolveMaybeAsset(asString(row.link_url)),
+        linkLabel: asString(row.link_label)
+      });
+    }
+    days.push({
+      key: `day-${i}-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      label,
+      shortLabel,
+      heading,
+      rows
+    });
+  }
+  return days;
+}
+
+export const homePage: HomePageContent = {
+  heading: asString(rawHomeDoc.data.heading),
+  bodyHtml: rawHomeDoc.bodyHtml
+};
+
+export const allNews: NewsItem[] = Object.entries(rawNewsDocs)
+  .map(([filePath, { data, titleHtml, bodyHtml }]) => {
     const { timestamp, formatted, iso } = formatDate(data.date, false);
     const rawUrl = asString(data.url);
     const isExternal = /^https?:\/\//i.test(rawUrl);
     return {
+      slug: slugFromPath(filePath),
       date: iso,
       timestamp,
       formattedDate: formatted,
-      html: bodyHtml,
+      title: asString(data.title),
+      titleHtml,
+      bodyHtml,
       url: rawUrl
         ? isExternal
           ? rawUrl
@@ -168,62 +327,114 @@ export const allNews: NewsItem[] = rawNewsDocs
 
 export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
-export const allSeminars: SeminarItem[] = rawSeminarDocs
-  .map(({ data, bodyHtml, titleHtml, locationHtml }) => {
+export const allSeminars: SeminarItem[] = Object.entries(rawSeminarDocs)
+  .map(([filePath, { data, bodyHtml, titleHtml, locationHtml }]) => {
     const { timestamp, formatted, iso } = formatDate(data.date, true);
     return {
+      slug: slugFromPath(filePath),
       date: iso,
       timestamp,
       formattedDate: formatted,
       author: asString(data.author),
       titleHtml,
       locationHtml,
-      slidesUrl: resolveMaybeAsset(asString(data.url)),
+      slidesUrl: resolveMaybeAsset(asString(data.slides)),
       abstractHtml: bodyHtml
     };
   })
   .sort((a, b) => a.timestamp - b.timestamp);
 
-const parsedPeople: PersonItem[] = rawPeopleDocs.map(({ data }) => {
-  const name = asString(data.name);
-  const lastname = asString(data.lastname);
-  const img = asString(data.img) || 'assets/images/emptyset.png';
-  const role = asString(data.role) || 'none';
-  return {
-    name,
-    lastname,
-    fullName: `${name} ${lastname}`.trim(),
-    affiliation: asString(data.affiliation),
-    img: assetPath(img),
-    url: asString(data.url),
-    role
-  };
-});
-
 const byLastName = (a: PersonItem, b: PersonItem) =>
   a.lastname.localeCompare(b.lastname, 'en', { sensitivity: 'base' });
 
-export const allPeople: PersonItem[] = [
-  ...parsedPeople.filter((p) => p.role !== 'none').sort(byLastName),
-  ...parsedPeople.filter((p) => p.role === 'none').sort(byLastName)
-];
-
-export const allExperiments: ExperimentItem[] = rawExperimentDocs
-  .map(({ data, bodyHtml }) => {
-    const { timestamp, iso } = formatDate(data.date, false);
+export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
+  .map(([filePath, { data }]) => {
+    const name = asString(data.name);
+    const lastname = asString(data.lastname);
+    const img = asString(data.img) || 'assets/images/emptyset.png';
     return {
-      name: asString(data.name),
+      slug: slugFromPath(filePath),
+      name,
+      lastname,
+      fullName: `${name} ${lastname}`.trim(),
+      affiliation: asString(data.affiliation),
+      img: assetPath(img),
+      url: asString(data.url),
+      email: asString(data.email),
+      role: asPersonRole(data.role)
+    };
+  })
+  .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || byLastName(a, b));
+
+export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs)
+  .map(([filePath, { data, bodyHtml, summaryHtml }]) => {
+    const slug = slugFromPath(filePath);
+    const { timestamp, iso } = formatDate(data.date, false);
+    const name = asString(data.name);
+    const embeds = parseEmbeds(data.embeds);
+    const hasSubpage = Boolean(bodyHtml || embeds.length > 0);
+    const externalMore = asString(data.more_url);
+    const moreUrl = hasSubpage ? sitePath(`/exps/${slug}/`) : resolveMaybeAsset(externalMore);
+    const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
+    return {
+      slug,
+      name,
       date: iso,
       timestamp,
       authors: asString(data.authors),
       slides: resolveMaybeAsset(asString(data.slides)),
       paper: resolveMaybeAsset(asString(data.paper)),
       directory: resolveMaybeAsset(asString(data.directory)),
-      moreUrl: resolveMaybeAsset(asString(data.more_url)),
-      descriptionHtml: bodyHtml
+      summaryHtml,
+      moreUrl,
+      moreIsExternal,
+      hasSubpage,
+      pageTitle: asString(data.page_title) || name,
+      contactName: asString(data.contact_name),
+      contactEmail: asString(data.contact_email),
+      sponsors: asSponsorVariant(data.sponsors),
+      embeds,
+      bodyHtml
     };
   })
   .sort((a, b) => b.timestamp - a.timestamp);
+
+export const experimentPages: ExperimentItem[] = allExperiments.filter((exp) => exp.hasSubpage);
+
+export function getExperimentBySlug(slug: string): ExperimentItem | undefined {
+  return experimentPages.find((exp) => exp.slug === slug);
+}
+
+export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
+  .map(([filePath, { data, bodyHtml, locationHtml, registrationNoteHtml }]) => {
+    const slug = slugFromPath(filePath);
+    const { timestamp, formatted, iso } = formatDate(data.date, false);
+    const title = asString(data.title);
+    return {
+      slug,
+      title,
+      heading: asString(data.heading) || title,
+      navLabel: asString(data.nav_label) || title,
+      date: iso,
+      timestamp,
+      dateLabel: asString(data.date_label) || formatted,
+      locationHtml,
+      zoomUrl: asString(data.zoom_url),
+      registrationUrl: asString(data.registration_url),
+      registrationNoteHtml,
+      posterUrl: resolveMaybeAsset(asString(data.poster)),
+      contactName: asString(data.contact_name),
+      contactEmail: asString(data.contact_email),
+      sponsors: asSponsorVariant(data.sponsors),
+      days: parseWorkshopDays(data.days),
+      bodyHtml
+    };
+  })
+  .sort((a, b) => b.timestamp - a.timestamp);
+
+export function getWorkshopBySlug(slug: string): WorkshopItem | undefined {
+  return allWorkshops.find((w) => w.slug === slug);
+}
 
 export const allPublications: PublicationEntry[] = rawPapers;
 

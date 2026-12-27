@@ -326,8 +326,16 @@ hr {
   }
 }
 
-.description {
+.description,
+.prose p {
   font-size: 20px;
+}
+
+.prose img {
+  max-width: min(100%, 480px);
+  height: auto;
+  border-radius: 5%;
+  display: block;
 }
 
 .page-shell.workshop .description {

@@ -1,9 +1,10 @@
 <script lang="ts">
   import { allExperiments } from '#lib/content.ts';
+  import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
 <svelte:head>
-  <title>Experiments — Nihil</title>
+  <title>Experiments — {SITE_TITLE}</title>
 </svelte:head>
 
 <section class="band title-band">
@@ -18,7 +19,7 @@
 
 <section class="band">
   <ul class="exp-list">
-    {#each allExperiments as exp (exp.name + exp.date)}
+    {#each allExperiments as exp (exp.slug)}
       <li>
         <p class="description">
           <strong>{exp.name}</strong> by <em>{exp.authors}</em>
@@ -42,13 +43,19 @@
           </p>
         {/if}
 
-        {#if exp.descriptionHtml}
-          <div class="markdown-body">{@html exp.descriptionHtml}</div>
+        {#if exp.summaryHtml}
+          <div class="markdown-body">{@html exp.summaryHtml}</div>
         {/if}
 
         {#if exp.moreUrl}
           <p>
-            <a href={exp.moreUrl}>See more</a>
+            <a
+              href={exp.moreUrl}
+              target={exp.moreIsExternal ? '_blank' : undefined}
+              rel={exp.moreIsExternal ? 'noopener noreferrer' : undefined}
+            >
+              See more
+            </a>
           </p>
         {/if}
       </li>

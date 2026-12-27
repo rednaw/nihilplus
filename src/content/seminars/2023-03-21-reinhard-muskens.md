@@ -3,7 +3,7 @@ date: 2023-03-21 16:00
 author: Reinhard Muskens
 title: BSML and left-to-right interpretation of natural language
 location: ILLC seminar room F1.15 in Science Park 107
-url: assets/slides/bsml-lr.pdf
+slides: assets/slides/bsml-lr.pdf
 ---
 
 **Abstract:** My talk will be on an application of BSML (or in fact of a variant) in natural language interpretation and my focus will be on the possibility to interpret natural language sentences "from left to right", or, more accurately, following the linguistic precedence order. Left-to-right interpretation seems key in understanding how semantics and pragmatics interact, as Stalnaker and Karttunen already saw in the 1970s.\

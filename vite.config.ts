@@ -20,7 +20,13 @@ function contentMarkdownPlugin(): Plugin {
         bodyHtml: renderMarkdown(doc.body),
         titleHtml: typeof doc.data.title === 'string' ? renderInlineMarkdown(doc.data.title) : '',
         locationHtml:
-          typeof doc.data.location === 'string' ? renderInlineMarkdown(doc.data.location) : ''
+          typeof doc.data.location === 'string' ? renderInlineMarkdown(doc.data.location) : '',
+        summaryHtml:
+          typeof doc.data.summary === 'string' ? renderMarkdown(doc.data.summary) : '',
+        registrationNoteHtml:
+          typeof doc.data.registration_note === 'string'
+            ? renderInlineMarkdown(doc.data.registration_note)
+            : ''
       };
       return {
         code: `export default ${JSON.stringify(compiled)};`,

@@ -1,29 +1,27 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { sitePath } from '#lib/site-config.ts';
+  import { allWorkshops } from '#lib/content.ts';
+  import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
 
   let menuOpen = $state(false);
-  let openDropdown = $state<'workshops' | 'experiments' | null>(null);
+  let workshopsOpen = $state(false);
 
   function closeMenus() {
     menuOpen = false;
-    openDropdown = null;
+    workshopsOpen = false;
   }
 
-  function toggleDropdown(name: 'workshops' | 'experiments') {
-    openDropdown = openDropdown === name ? null : name;
-  }
-
-  function isActive(route: string): boolean {
+  function isActive(route: string, prefix = false): boolean {
     const current = page.url.pathname;
     const target = sitePath(route);
+    if (prefix) return current === target || current.startsWith(target);
     return current === target || current === `${target}/`;
   }
 </script>
 
 <nav class="navbar" id="mainNav" aria-label="Main navigation">
   <div class="navbar-inner">
-    <a class="navbar-brand" href={sitePath('/')} onclick={closeMenus}>&#x2205; NihiL</a>
+    <a class="navbar-brand" href={sitePath('/')} onclick={closeMenus}>&#x2205; {SITE_TITLE}</a>
 
     <button
       class="navbar-toggler"
@@ -65,65 +63,37 @@
             Seminar
           </a>
         </li>
-        <li class="nav-item dropdown">
-          <button
-            class="nav-link"
-            type="button"
-            aria-expanded={openDropdown === 'workshops'}
-            onclick={() => toggleDropdown('workshops')}
+        {#if allWorkshops.length > 0}
+          <li class="nav-item dropdown">
+            <button
+              class="nav-link"
+              type="button"
+              aria-expanded={workshopsOpen}
+              onclick={() => (workshopsOpen = !workshopsOpen)}
+            >
+              Workshops <span class="caret" aria-hidden="true"></span>
+            </button>
+            <div class={['dropdown-menu', workshopsOpen && 'open']}>
+              {#each allWorkshops as workshop (workshop.slug)}
+                <a
+                  class={['dropdown-item', isActive(`/workshops/${workshop.slug}/`) && 'active']}
+                  href={sitePath(`/workshops/${workshop.slug}/`)}
+                  onclick={closeMenus}
+                >
+                  {workshop.navLabel}
+                </a>
+              {/each}
+            </div>
+          </li>
+        {/if}
+        <li class="nav-item">
+          <a
+            class={['nav-link', isActive('/exps/', true) && 'active']}
+            href={sitePath('/exps/')}
+            onclick={closeMenus}
           >
-            Workshops <span class="caret" aria-hidden="true"></span>
-          </button>
-          <div class={['dropdown-menu', openDropdown === 'workshops' && 'open']}>
-            <a
-              class={['dropdown-item', isActive('/workshops/nihil/') && 'active']}
-              href={sitePath('/workshops/nihil/')}
-              onclick={closeMenus}
-            >
-              Nihil workshop
-            </a>
-            <a
-              class={['dropdown-item', isActive('/workshops/meets-ai/') && 'active']}
-              href={sitePath('/workshops/meets-ai/')}
-              onclick={closeMenus}
-            >
-              Nihil meets AI
-            </a>
-          </div>
-        </li>
-        <li class="nav-item dropdown">
-          <button
-            class="nav-link"
-            type="button"
-            aria-expanded={openDropdown === 'experiments'}
-            onclick={() => toggleDropdown('experiments')}
-          >
-            Experiments <span class="caret" aria-hidden="true"></span>
-          </button>
-          <div class={['dropdown-menu', openDropdown === 'experiments' && 'open']}>
-            <a
-              class={['dropdown-item', isActive('/exps/') && 'active']}
-              href={sitePath('/exps/')}
-              onclick={closeMenus}
-            >
-              All Experiments
-            </a>
-            <div class="dropdown-divider"></div>
-            <a
-              class={['dropdown-item', isActive('/eeg/') && 'active']}
-              href={sitePath('/eeg/')}
-              onclick={closeMenus}
-            >
-              EEG Experiment
-            </a>
-            <a
-              class={['dropdown-item', isActive('/kinderen/') && 'active']}
-              href={sitePath('/kinderen/')}
-              onclick={closeMenus}
-            >
-              Zero Acquisition
-            </a>
-          </div>
+            Experiments
+          </a>
         </li>
         <li class="nav-item">
           <a

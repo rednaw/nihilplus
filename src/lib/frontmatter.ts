@@ -10,6 +10,8 @@ export interface CompiledMarkdownDocument {
   bodyHtml: string;
   titleHtml: string;
   locationHtml: string;
+  summaryHtml: string;
+  registrationNoteHtml: string;
 }
 
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/;

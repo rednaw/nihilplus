@@ -1,9 +1,9 @@
 ---
 date: 2024-01-26
+title: NELS poster talk by Tomasz Klochowicz
 url: https://nels54.mit.edu/
 ---
 
-### NELS poster talk by Tomasz Klochowicz
 Tomasz Klochowicz will present his work on Free Choice Question at The 54th Annual Meeting of the North East Linguistics Society (NELS 54) hosted by Massachusetts Institute of Technology. \
 **Title**: Free Choice Questions
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { allSeminars } from '#lib/content.ts';
+  import { SITE_TITLE } from '#lib/site-config.ts';
 
   const now = Date.now();
   const upcomingSeminars = allSeminars.filter((s) => s.timestamp > now);
@@ -9,7 +10,7 @@
 </script>
 
 <svelte:head>
-  <title>Seminar — Nihil</title>
+  <title>Seminar — {SITE_TITLE}</title>
 </svelte:head>
 
 <section class="band title-band">

@@ -1,5 +1,9 @@
+<script lang="ts">
+  import { SITE_TITLE } from '#lib/site-config.ts';
+</script>
+
 <svelte:head>
-  <title>Contact — Nihil</title>
+  <title>Contact — {SITE_TITLE}</title>
 </svelte:head>
 
 <section class="band title-band">

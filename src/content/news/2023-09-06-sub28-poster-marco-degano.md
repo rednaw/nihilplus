@@ -1,9 +1,9 @@
 ---
 date: 2023-09-06
+title: SuB28 Poster Marco Degano
 url: https://www.ruhr-uni-bochum.de/sub28/index.html.en
 ---
 
-### SuB28 Poster Marco Degano
 Marco Degano will present joint work with Paul Marty, Sonia Ramotowska, Maria Aloni, Richard Breheny, Jacopo Romoli, and Yasu Sudo at Sinn und Bedeutung 28. \
 **Title**: Distinguishing between speaker’s uncertainty and possibility
 

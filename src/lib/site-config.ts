@@ -4,7 +4,7 @@
  */
 export const SITE_BASE = '/nihilplus';
 
-export const SITE_TITLE = 'Nihil';
+export const SITE_TITLE = 'NihilPlus';
 
 /** Prefix an internal route path with SITE_BASE. Leaves external/mailto URLs untouched. */
 export function sitePath(path: string, base = SITE_BASE): string {
