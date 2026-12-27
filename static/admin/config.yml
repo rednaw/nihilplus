@@ -421,3 +421,111 @@ collections:
             label: Intro Text
             widget: markdown
             required: true
+      - name: seminar
+        label: Seminar Page
+        file: src/content/pages/seminar.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: body
+            label: Intro Text
+            widget: markdown
+            required: false
+          - name: mailing_list_heading
+            label: Mailing List Heading
+            widget: string
+            default: 'Mailing list:'
+            required: false
+          - name: mailing_list_email
+            label: Mailing List Email
+            widget: string
+            required: false
+            hint: Leave blank to hide the Subscribe / Unsubscribe buttons.
+          - name: mailing_list_name
+            label: Mailing List Name
+            widget: string
+            required: false
+            hint: Used in the Subscribe / Unsubscribe email body.
+      - name: people
+        label: People Page
+        file: src/content/pages/people.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: body
+            label: Intro Text
+            widget: markdown
+            required: false
+      - name: experiments
+        label: Experiments Page
+        file: src/content/pages/experiments.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: body
+            label: Intro Text
+            widget: markdown
+            required: false
+      - name: publications
+        label: Publications Page
+        file: src/content/pages/publications.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: body
+            label: Intro Text
+            widget: markdown
+            required: false
+      - name: contact
+        label: Contact Page
+        file: src/content/pages/contact.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: subtitle
+            label: Subtitle
+            widget: string
+            required: false
+          - name: columns
+            label: Contact Columns
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - name: label
+                label: Column Label (CMS only)
+                widget: string
+                required: false
+              - name: content
+                label: Content
+                widget: markdown
+                required: true
+          - name: body
+            label: Additional Text
+            widget: markdown
+            required: false
+          - name: mailing_list_heading
+            label: Mailing List Heading
+            widget: string
+            default: 'Mailing list:'
+            required: false
+          - name: mailing_list_email
+            label: Mailing List Email
+            widget: string
+            required: false
+            hint: Leave blank to hide the Subscribe / Unsubscribe buttons.
+          - name: mailing_list_name
+            label: Mailing List Name
+            widget: string
+            required: false
+            hint: Used in the Subscribe / Unsubscribe email body.

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
-  import { publicationsByYear } from '#lib/content.ts';
+  import { publicationsByYear, publicationsPage } from '#lib/content.ts';
   import { SITE_TITLE } from '#lib/site-config.ts';
 
   let openAbstract = $state<Record<string, boolean>>({});
@@ -56,16 +56,14 @@
 </svelte:head>
 
 <section class="band title-band publications-band">
-  <h1>Publications</h1>
+  <h1>{publicationsPage.heading}</h1>
 </section>
 
-<section class="band">
-  <p class="description">
-    This page contains a list of publications connected to neglect-zero and its formal modelling.
-    If you want your publication to appear below, please email the bibliographic details,
-    preferably as a bib file to <a href="mailto:M.D.Aloni@uva.nl">Maria Aloni</a>.
-  </p>
-</section>
+{#if publicationsPage.bodyHtml}
+  <section class="band prose">
+    {@html publicationsPage.bodyHtml}
+  </section>
+{/if}
 
 <section class="band" aria-label="Publications list">
   {#each publicationsByYear as group (group.label)}

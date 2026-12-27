@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { allExperiments } from '#lib/content.ts';
+  import { allExperiments, experimentsPage } from '#lib/content.ts';
   import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
@@ -8,14 +8,14 @@
 </svelte:head>
 
 <section class="band title-band">
-  <h1>Experiments</h1>
+  <h1>{experimentsPage.heading}</h1>
 </section>
 
-<section class="band">
-  <p class="description">
-    Here you will find the empirical work performed within and around the Nihil project!
-  </p>
-</section>
+{#if experimentsPage.bodyHtml}
+  <section class="band prose">
+    {@html experimentsPage.bodyHtml}
+  </section>
+{/if}
 
 <section class="band">
   <ul class="exp-list">

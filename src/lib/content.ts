@@ -1,4 +1,9 @@
+import rawContactDoc from '#content/pages/contact.md';
+import rawExperimentsDoc from '#content/pages/experiments.md';
 import rawHomeDoc from '#content/pages/home.md';
+import rawPeopleDoc from '#content/pages/people.md';
+import rawPublicationsDoc from '#content/pages/publications.md';
+import rawSeminarDoc from '#content/pages/seminar.md';
 import rawPapers from '#content/papers.bib';
 import type { PublicationEntry } from './bibtex.ts';
 import type { CompiledMarkdownDocument } from './frontmatter.ts';
@@ -32,9 +37,29 @@ export type SponsorVariant = 'none' | 'research' | 'workshop';
 export type PersonRole = 'main' | 'collaborator' | 'alumni';
 export type ScheduleRowKind = 'talk' | 'break' | 'session' | 'other';
 
-export interface HomePageContent {
+export interface PageIntroContent {
   heading: string;
   bodyHtml: string;
+}
+
+export interface MailingListInfo {
+  heading: string;
+  email: string;
+  name: string;
+  subscribeHref: string;
+  unsubscribeHref: string;
+}
+
+export interface SeminarPageContent extends PageIntroContent {
+  mailingList: MailingListInfo | null;
+}
+
+export interface ContactPageContent {
+  heading: string;
+  subtitle: string;
+  columnsHtml: string[];
+  bodyHtml: string;
+  mailingList: MailingListInfo | null;
 }
 
 export interface NewsItem {
@@ -297,9 +322,54 @@ function parseWorkshopDays(raw: unknown): WorkshopScheduleDay[] {
   return days;
 }
 
-export const homePage: HomePageContent = {
+function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
+  const email = asString(data.mailing_list_email);
+  if (!email) return null;
+  const heading = asString(data.mailing_list_heading) || 'Mailing list:';
+  const name = asString(data.mailing_list_name) || 'the seminar';
+  const subBody = `I would like to subscribe to the mailing list of the ${name}.`;
+  const unsubBody = `I would like to unsubscribe the mailing list of the ${name}.`;
+  return {
+    heading,
+    email,
+    name,
+    subscribeHref: `mailto:${email}?subject=${encodeURIComponent('Subscribe to the mailing list.')}&body=${encodeURIComponent(subBody)}`,
+    unsubscribeHref: `mailto:${email}?subject=${encodeURIComponent('Unsubscribe the mailing list.')}&body=${encodeURIComponent(unsubBody)}`
+  };
+}
+
+export const homePage: PageIntroContent = {
   heading: asString(rawHomeDoc.data.heading),
   bodyHtml: rawHomeDoc.bodyHtml
+};
+
+export const seminarPage: SeminarPageContent = {
+  heading: asString(rawSeminarDoc.data.heading),
+  bodyHtml: rawSeminarDoc.bodyHtml,
+  mailingList: parseMailingList(rawSeminarDoc.data)
+};
+
+export const peoplePage: PageIntroContent = {
+  heading: asString(rawPeopleDoc.data.heading),
+  bodyHtml: rawPeopleDoc.bodyHtml
+};
+
+export const experimentsPage: PageIntroContent = {
+  heading: asString(rawExperimentsDoc.data.heading),
+  bodyHtml: rawExperimentsDoc.bodyHtml
+};
+
+export const publicationsPage: PageIntroContent = {
+  heading: asString(rawPublicationsDoc.data.heading),
+  bodyHtml: rawPublicationsDoc.bodyHtml
+};
+
+export const contactPage: ContactPageContent = {
+  heading: asString(rawContactDoc.data.heading),
+  subtitle: asString(rawContactDoc.data.subtitle),
+  columnsHtml: rawContactDoc.columnsHtml ?? [],
+  bodyHtml: rawContactDoc.bodyHtml,
+  mailingList: parseMailingList(rawContactDoc.data)
 };
 
 export const allNews: NewsItem[] = Object.entries(rawNewsDocs)

@@ -9,12 +9,17 @@ import {
   allPublications,
   allSeminars,
   allWorkshops,
+  contactPage,
   experimentPages,
+  experimentsPage,
   getExperimentBySlug,
   getWorkshopBySlug,
   homePage,
   latestNews,
-  publicationsByYear
+  peoplePage,
+  publicationsByYear,
+  publicationsPage,
+  seminarPage
 } from './content.ts';
 import { SITE_BASE } from './site-config.ts';
 
@@ -36,9 +41,21 @@ function assertHtmlAssetsExist(html: string, context: string) {
 }
 
 describe('content collections', () => {
-  it('loads all collections and home page content as non-empty', () => {
-    expect(homePage.heading.length).toBeGreaterThan(0);
-    expect(homePage.bodyHtml.length).toBeGreaterThan(0);
+  it('loads all collections and CMS page content as non-empty', () => {
+    for (const [name, doc] of [
+      ['home', homePage],
+      ['seminar', seminarPage],
+      ['people', peoplePage],
+      ['experiments', experimentsPage],
+      ['publications', publicationsPage]
+    ] as const) {
+      expect(doc.heading.length, `page "${name}" missing heading`).toBeGreaterThan(0);
+      expect(doc.bodyHtml.length, `page "${name}" missing body`).toBeGreaterThan(0);
+    }
+    expect(contactPage.heading.length).toBeGreaterThan(0);
+    expect(contactPage.columnsHtml.length).toBeGreaterThan(0);
+    expect(contactPage.mailingList?.subscribeHref).toContain('mailto:');
+    expect(seminarPage.mailingList?.subscribeHref).toContain('mailto:');
     expect(allNews.length).toBeGreaterThan(0);
     expect(latestNews).toEqual(allNews.slice(0, 3));
     expect(allSeminars.length).toBeGreaterThan(0);
@@ -172,6 +189,14 @@ describe('content collections', () => {
 
   it('resolves every referenced local image, PDF, and slide in static/', () => {
     assertHtmlAssetsExist(homePage.bodyHtml, 'page "home"');
+    assertHtmlAssetsExist(seminarPage.bodyHtml, 'page "seminar"');
+    assertHtmlAssetsExist(peoplePage.bodyHtml, 'page "people"');
+    assertHtmlAssetsExist(experimentsPage.bodyHtml, 'page "experiments"');
+    assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
+    assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
+    for (const colHtml of contactPage.columnsHtml) {
+      assertHtmlAssetsExist(colHtml, 'page "contact" column');
+    }
     for (const p of allPeople) {
       assertLocalAssetExists(p.img, `person "${p.fullName}"`);
     }

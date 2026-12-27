@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { allSeminars } from '#lib/content.ts';
+  import { allSeminars, seminarPage } from '#lib/content.ts';
   import { SITE_TITLE } from '#lib/site-config.ts';
 
   const now = Date.now();
@@ -14,29 +14,14 @@
 </svelte:head>
 
 <section class="band title-band">
-  <h1>Seminar Meetings</h1>
+  <h1>{seminarPage.heading}</h1>
 </section>
 
-<section class="band">
-  <p class="description">
-    This page displays the upcoming and past meetings of the NihiL seminar. The meetings take place
-    usually on Friday at 16:00 in the ILLC seminar room F1.15 in Science Park 107 and online. If
-    you would like to attend a particular session online or to be added to the mailing list please
-    contact
-    <a
-      href="mailto:m.d.aloni@uva.nl?subject=Subscribe%20to%20the%20mailing%20list.&body=I%20would%20like%20to%20subscribe%20to%20the%20mailing%20list%20of%20the%20NihiL%20Seminar."
-    >
-      Maria Aloni
-    </a>. The seminar meetings alternate with the meetings of
-    <a href="https://projects.illc.uva.nl/LoLa/DIP-Colloquium/">
-      the Discourse in Philosophy (DIP) Colloquium
-    </a>
-    lecture series. To subscribe to the mailing list of the DIP Colloquium please visit
-    <a href="https://projects.illc.uva.nl/LoLa/DIP-Colloquium/Subscribe-to-mailing-list/">
-      this website
-    </a>.
-  </p>
-</section>
+{#if seminarPage.bodyHtml}
+  <section class="band prose">
+    {@html seminarPage.bodyHtml}
+  </section>
+{/if}
 
 <section class="band">
   <h2>Upcoming Meetings</h2>
@@ -104,20 +89,12 @@
   </div>
 {/if}
 
-<section class="band">
-  <h3>Mailing list:</h3>
-  <div class="btn-group">
-    <a
-      class="btn-light"
-      href="mailto:m.d.aloni@uva.nl?subject=Subscribe%20to%20the%20mailing%20list.&body=I%20would%20like%20to%20subscribe%20to%20the%20mailing%20list%20of%20the%20NihiL%20Seminar."
-    >
-      Subscribe
-    </a>
-    <a
-      class="btn-light"
-      href="mailto:m.d.aloni@uva.nl?subject=Unsubscribe%20the%20mailing%20list.&body=I%20would%20like%20to%20unsubscribe%20the%20mailing%20list%20of%20the%20NihiL%20Seminar."
-    >
-      Unsubscribe
-    </a>
-  </div>
-</section>
+{#if seminarPage.mailingList}
+  <section class="band">
+    <h3>{seminarPage.mailingList.heading}</h3>
+    <div class="btn-group">
+      <a class="btn-light" href={seminarPage.mailingList.subscribeHref}>Subscribe</a>
+      <a class="btn-light" href={seminarPage.mailingList.unsubscribeHref}>Unsubscribe</a>
+    </div>
+  </section>
+{/if}

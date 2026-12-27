@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { allPeople } from '#lib/content.ts';
+  import { allPeople, peoplePage } from '#lib/content.ts';
   import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
@@ -8,15 +8,14 @@
 </svelte:head>
 
 <section class="band title-band">
-  <h1>NihiL People</h1>
+  <h1>{peoplePage.heading}</h1>
 </section>
 
-<section class="band">
-  <p class="description">
-    If you would like to update information on this page please contact
-    <a href="mailto:t.j.klochowicz@uva.nl">Tomasz Klochowicz</a>.
-  </p>
-</section>
+{#if peoplePage.bodyHtml}
+  <section class="band prose">
+    {@html peoplePage.bodyHtml}
+  </section>
+{/if}
 
 <section class="band">
   <div class="grid-3">

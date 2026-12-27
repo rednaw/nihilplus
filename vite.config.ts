@@ -26,7 +26,18 @@ function contentMarkdownPlugin(): Plugin {
         registrationNoteHtml:
           typeof doc.data.registration_note === 'string'
             ? renderInlineMarkdown(doc.data.registration_note)
-            : ''
+            : '',
+        columnsHtml: Array.isArray(doc.data.columns)
+          ? doc.data.columns
+              .map((col) => {
+                if (typeof col === 'string') return renderMarkdown(col);
+                if (col && typeof col === 'object' && typeof (col as { content?: unknown }).content === 'string') {
+                  return renderMarkdown((col as { content: string }).content);
+                }
+                return '';
+              })
+              .filter(Boolean)
+          : []
       };
       return {
         code: `export default ${JSON.stringify(compiled)};`,
