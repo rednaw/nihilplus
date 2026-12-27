@@ -1,0 +1,40 @@
+{
+  "name": "nihilplus",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/nihilplus,type=bind,consistency=cached",
+  "workspaceFolder": "/workspaces/nihilplus",
+  "remoteUser": "node",
+  "containerEnv": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "safe.directory",
+    "GIT_CONFIG_VALUE_0": "*"
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,readonly,consistency=cached",
+    "source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,readonly,consistency=cached",
+    "source=${localEnv:HOME}/projects/rednaw/store/nihilplus,target=/workspaces/nihilplus/.cursor,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.cursor/skills,target=/home/node/.cursor/skills,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.cursor/skills,target=/workspaces/nihilplus/.cursor/skills,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/projects/rednaw/store/rednaw/history.md,target=/workspaces/nihilplus/.cursor/history.md,type=bind,consistency=cached"
+  ],
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite dev server",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["svelte.svelte-vscode"],
+      "settings": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.detectIndentation": false
+      }
+    }
+  }
+}

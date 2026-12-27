@@ -1,0 +1,297 @@
+# Seminars
+# ==========
+# Contains a list of seminar items, with five fields:
+# 
+#   - date: yyyy-mm-dd HH:MM
+#     author:
+#     title: Paper title
+#     location: "ILLC seminar room F1.15 in Science Park 107 Zoom: <[LINK]>"
+#     url: assets/slides/bsml-lr.pdf
+#     abstract: >
+#       **Markdown** text of the message
+#
+#       
+#===========
+# ATENTION! This file is very indentation sensitive. 
+# It is much easier to edit in a local editor (e.g. vs code)
+# If you are editing on github please be careful while copy-pasting the template.
+# If you want to ad a colon (:) to your text put the whole input value in quotation marks "string" to avoid errors. 
+#
+# If you want to add a pdf with slides put the file in assets\slides and add a relative path to the url field.
+#
+# Seminars are automatically sorted by date.
+# ===================================================================
+    
+- date: 2023-02-20 16:00
+  author: Aleksi Anttila
+  title: An Axiomatization of Bilateral State-based Modal Logic
+  location: ILLC seminar room F1.15 in Science Park 107
+  url: assets/slides/aleksi-bsml-nihil.pdf
+  abstract: >
+    **Abstract:** Bilateral State-based Modal Logic (BSML) is a modal logic employing team/state-based semantics which can be used to model free choice inference and other natural language phenomena. We introduce a natural deduction system for BSML as well as for two extensions: BSML with the inquisitive disjunction and BSML with a novel emptiness operator. We also study the expressive power of these logics—we show that the two extensions are expressively complete.
+
+- date: 2023-03-06 16:00
+  author: Marco Degano (joint work with Maria Aloni)
+  title: (Non-)specificity across languages
+  location: ILLC seminar room F1.15 in Science Park 107
+  url: https://osf.io/v4aen/?view_only=c1d31213ab804bb8a693d991b3aafb3a
+  abstract: >
+    **Abstract:** Indefinites are known to give rise to different scopal (specific vs non-specific) and epistemic (known vs unknown) uses. Farkas & Brasoveanu (2020) explained these specificity distinctions in terms of stability vs. variability in value assignments of the variable introduced by the indefinite. Typological research (Haspelmath 1997) showed that indefinites have different functional distributions with respect to these uses. In this work, we present a formal framework where Farkas & Brasoveanu (2020)’s ideas are rigorously formalized. We develop a two-sorted team semantics using tools from dependence logic (Väänänen 2007) and model these uses by means of dependence and non-dependence atoms. We apply the framework to explain typological variety of indefinites, their restricted distribution and licensing conditions, as well as some diachronic developments of indefinite forms. We also use the inclusion atom to capture the difference between epistemic and deontic modals. We conclude by offering a novel notion of negation, intensional negation. 
+
+- date: 2023-03-13 16:00
+  author: Aleksi Anttila
+  title: A remark on the negation in Bilateral State-based Modal Logic
+  location: "ILLC seminar room F1.15 in Science Park 107"
+  url: assets/slides/aleksi_Remark_on_negation_Nihil.pdf
+  abstract: >
+    **Abstract:** The game-theoretical or so-called dual negation of independence-friendly logic and dependence logic does not correspond to any well-defined semantic operation: the class of models of a sentence does not determine the class of models of its dual negation, so the dual negations of two equivalent sentences need not be equivalent. Burgess showed (in the equivalent context of Henkin sentences) that this lack of determination is extreme in the sense that for any pair of sentences A and B of dependence logic which share no models, there is a sentence C such that A is equivalent to C and the dual negation of C is equivalent to B. So given only the class of models X of a sentence, all we know of the class of models Y of its negation is that Y is the class of models of some sentence of dependence logic, and that X and Y share no models. Bilateral State-based Modal Logic (BSML) is a modal logic employing team semantics developed to model natural language phenomena such as free choice inference. BSML makes use of a bilateral negation which is essentially the same notion as the dual negation. We show that Burgess’ result also holds for BSML.
+
+- date: 2023-03-21 16:00
+  author: Reinhard Muskens
+  title:  BSML and left-to-right interpretation of natural language
+  location: ILLC seminar room F1.15 in Science Park 107
+  url: assets/slides/bsml-lr.pdf
+  abstract: > 
+    **Abstract:** My talk will be on an application of BSML (or in fact of a variant) in natural language interpretation and my focus will be on the possibility to interpret natural language sentences "from left to right", or, more accurately, following the linguistic precedence order. Left-to-right interpretation seems key in understanding how semantics and pragmatics interact, as Stalnaker and Karttunen already saw in the 1970s.\
+    
+    Officially, the logic I use is classical type theory, but I'll show that the BSML ideas can be reproduced within a certain domain of that logic, the domain of functions from states to functions from truth-values to truth-values. The reason why these ideas help with modelling left-to-right interpretation has to do with the fact that bilateral negation and split disjunction each in their own way can be viewed as mechanisms that push essential information to the atomic level. Another mechanism, available in classical logic, that does this is Skolemisation. With the help of these a refutational tableau calculus for natural language can be set up that has the property that the order of the branches of its trees is closely aligned with the precedence order of elements in the sentence under interpretation. Semantics-pragmatics interaction will be modelled as the combination of interleaved processes of developing such a tree, abductively contradicting its open branches from left to right (taking context into consideration), and adding the contradicting information to context. The talk will mainly be concerned with the first of these aspects and the role of BSML in it.
+
+- date: 2023-04-04 16:00
+  author: "Giorgio Sbardolini (Universität München)"
+  title: Homogeneity and Rejection
+  location: "ILLC seminar room F1.15 in Science Park 107"
+  abstract: > 
+    **Abstract:** I will discuss some consequences of the combination of Neglect Zero with a non-classical definition of rejection, which allows us to derive contradictory and contrary readings of negation as illocutionary effects. I will focus on three applications: an account of homogeneity inferences, an hypothesis about lexical simplicity, and an account of lexication patterns of inclusive and exclusive operators (words like even and only).
+
+- date: 2023-04-24 16:00
+  author: "Sonia Ramotowska (Heinrich Heine Universität)" 
+  title: Diversity with universality
+  location: "ILLC seminar room F1.15 in Science Park 107"
+  abstract: > 
+    **Abstract:** The disjunction embedded in the scope of a universal quantifier, (e.g., Every X is A or B) gives raise to so-called ‘Diversity’ inferences (D-inferences, e.g., Some Xs are A and Some Xs are B). According to the traditional implicature approach, D-inferences are implicatures that arise via the  ‘Negative Universal’ inferences (NU-inferences, the negations of Every X is A and Every X is B). Crnic et al. (2015) provided experimental evidence (i) that D-inferences are independent from NU-inferences, however, they argued (ii) that for disjunction in the scope of a universal modal the D-inferences cannot be observed independently of the NU-inferences. \
+    
+    In this talk, I will present two experiments that have tested the availability of D-inferences in the absence of NU-inferences for the determiner every and the epistemic (Experiment 1) and deontic (Experiment 2) modals must. The results show that, for both types of quantifiers, D-inferences could be derived independently of NU-inferences. The findings make a two-fold contribution: the results for the modal cases go against the predictions (ii); and the response time results from both experiments challenge the implicature-based approach to D-inferences.
+
+- date: 2023-05-23 16:00
+  author: "Fabian Schlotterbeck (Universität Tübingen)"
+  title: "Empty-set effects in quantifier interpretation: current results and future directions"
+  location: "ILLC seminar room F1.15 in Science Park 107 Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  abstract: > 
+    **Abstract:** According to a recent cognitively motivated theory of natural language quantification, so-called empty-set quantifiers are extraordinarily difficult to interpret because their verification algorithm involves one specific rule intended to handle empty-set situations. The rule relies on the explicit representation of objects in the restrictor set that are not in the scope set. This type of encoding is assumed to be cognitively costly because the cognitive system is tuned to encoding the presence of properties rather than their absence, a strategy viable for non-empty-set quantifiers but doomed to failure for empty-set quantifiers. In this talk, I give an overview of the proposal's theoretical merits as well as experimental results that support it and rule out a number of alternative accounts. The experimental results include data from the comprehension and verification of German simply and doubly quantified sentences as well as the verification of empty-set quantifiers in `außer’-(`besides’)-phrases. In addition, I provide an outlook covering potential future directions for empirical research and theoretical extensions.
+
+- date: 2023-06-19 16:15
+  author: "Tomasz Klochowicz"
+  title: "Free Choice Questions"
+  url: "assets/slides/tomasz-slides-revised.pdf"
+  location: "Oude Turfmarkt 147, Faculteitskamer 1.16; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  abstract: > 
+    **Abstract:** Polar questions like "May I go to the park or to the beach?" seem to give rise to Free Choice-like inferences. The "yes" answer to such question seem to correspond to the permission to freely choose between going to the park and going to the beach. Similarly, the answer "No" seem to correspond to Dual Prohibition, i.e., prohibition to go to either place. 
+
+    We conducted an experiment to empirically test whether these intuitions are true. In the talk I will indicate how the collected data can allow to establish the source of these inferences. Moreover, I will compare the results to the predictions of the current theories of Free Choice extended with question semantics.
+
+- date: 2023-06-27 16:00
+  author: "Aleksi Anttila & Søren Knudstorp"
+  title: "BSML and Expressive Completeness"
+  location: "ILLC seminar room F1.15 in Science Park 107 Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  abstract: > 
+    **Abstract:** Within team semantics, a focal point of study has been that of expressive power (what properties can a given logic express). One such team logic is BSML, a modal team logic designed for modeling free choice inferences and related linguistic phenomena.
+
+    In recent work, Aloni et al. (2023) present two extensions of BSML, demonstrating their expressive completeness for all properties [invariant under bounded bisimulation] and all union-closed properties, respectively, and leave open the problem of characterizing the expressive power of BSML. Continuing this line of work, we solve this problem by showing that BSML is expressively complete for all convex, union-closed properties. This leads us to ponder a logic that is expressively complete for all convex properties simpliciter. We introduce a logic which accomplishes precisely that.
+
+- date: 2023-06-13 11:00
+  author: "Jialiang Yan"
+  title: "Formalizing and reasoning epistemic might in multi-agent scenarios"
+  location: "Oude Turfmarkt 147, Faculteitskamer 1.16; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  abstract: > 
+    **Abstract:** The goal of this work is to explore the properties of epistemic might and its interaction with knowledge and belief in multi-agent scenarios. Analogous to the predicate of taste, epistemic might is argued to be sensitive to an agent's perspectives. In a multi-agent setting, the perspective-sensitivity could potentially reshape our conventional understanding of epistemic might. For example, epistemic contradictions may disappear in a dialogue environment, and factive inferences for know-might sentences are valid only under specific constraints. 
+    
+    To tackle these issues, we propose a framework that merges BSEL models—an epistemic variant of BSML—and a two-dimensional semantics for Epistemic Friendship Logic (Seligman et al., 2011, 2013). The resulting model bring the locality of epistemic might and a mechanism of perspective shifting together to model the perspective sensitivity. In addition, the knower(s) of an might-claim can be explicitly represented in the model. Through this point, we can more deeply distinguish between a believe-might sentence and a know-might sentence.
+    This is a joint work with Maria Aloni and Fenrong Liu.
+
+- date: 2023-09-26 14:00
+  author: "Yanjing Wang & Zilu Wang (Peking University)"
+  title: "A Bundled Approach to Deontic Logic (joint seminar talk with LIRa)"
+  location: "KdVI seminar room F3.20 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/bundled_dl.pdf"
+  abstract: > 
+    **Abstract:** In this talk, we will introduce a new semantic approach to deontic logic based on the so-called bundled modalities, which essentially pack a quantifier and a modality together. Our starting point is the observation that many "strange" logical behaviors of modalities and logical connectives in natural language are due to the fact that they have more complicated inner logical structures in the semantics. Many examples can be found in epistemic logics of know-wh, where the know-wh modalities often have the implicit ∃x structure based on the mention-some interpretation. As the logical puzzles are abundant in deontic logic, a natural question arises for us: are there also some bundles hidden in the deontic modalities? In fact, the possibilities of viewing permissions and obligations as bundles were informally discussed by Hintikka in the early days of deontic logic. For example, Hintikka proposed to understand permission as a bundle of ∀x◇, i.e., an action type α is permitted iff every token of α is executable on some deontically ideal world. Given the techniques of the bundled modalities, we can flesh out this proposal formally, which results in a desirable logic of free-choice permission satisfying most of the intuitive properties. Moreover, this semantics also predicts new logical behaviors not yet discussed in the literature. For example, according to our semantics, one of the four distributive laws of conjunction and disjunction is invalid, which aligns with our linguistic intuition. Besides the bundled modalities, our approach also features the Brouwer-Heyting-Kolmogorov (BHK) style treatment of propositions as action types inspired by intuitionistic logic. This opens the possibility of fine-grained control of the composition of action types in terms of non-classical connectives. It also reveals the subtleties behind the negation, conjunction, and implication in deontic logic. We will end with a discussion on higher-order permissions that can be treated in our approach by allowing nested permission modalities in the language.
+
+- date: 2023-09-19 16:00
+  author: "Siyuan Cao"
+  title: "Wh-indefinites in Mandarin: The case of shenme"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: assets/slides/NihiLSlides_Siyuan.pdf
+  abstract: > 
+    **Abstract:** Wh-indefinites are indefinites having also the interrogative use. The talk will be on the semantics of wh-indefinites in Mandarin with a special focus on a particular Mandarin wh-indefinite "shenme". In its indefinite use, "shenme" behaves like an epistemic indefinite triggering an obligatory ignorance inference when unembedded. Additionally "shenme" displays a form distinction with its two forms -- bare and non-bare "shenme" -- having slightly different distributions with respect to the uses that epistemic indefinites may possibly license. Using the team semantics framework (Aloni & Degano 2022, 2023), I propose that "shenme" is a strict existential with additionally the conditions of variation and maximality, and develop a uniform account of the dual use of "shenme" as either an epistemic indefinite or an interrogative word. The work is based on my master's thesis supervised by Maria Aloni and Marco Degano.
+
+- date: 2023-11-21 16:00
+  author: "Flavia Naehrlich (University of Groningen)"
+  title: "Homogeneity and non-maximality in default plural predication"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/homogeneity_nihil.pdf"
+  abstract: > 
+    **Abstract:** Homogeneity appears in sentences containing plural definite descriptions exemplified by statements such as "The books are written in Dutch." This sentence seems to be clearly true if all of the books referred to are written in Dutch and clearly false if none of them are. Despite the homogeneity requirement, sentences with plural definites can have contextually motivated non-maximal interpretations. Kriz and Spector (2020) present an underspecification account that explains how homogeneity and non-maximality emerge with plural definites. They introduce a concept of strong relevance that filters candidate interpretations based on a QUD-derived partition of the common ground. In this talk, I propose an extension of their framework to encompass generics, which are another structurally complex linguistic construct known to display homogeneity and non-maximality. Furthermore, I briefly discuss to what extend plural predication may represent a cognitive default, particularly in its connection to neglect-zero reasonings.
+
+- date: 2023-11-07 16:00
+  author: "Karl Nygren (Stockholm University)"
+  title: "Inquisitive logic with modal operators that quantify over alternatives"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/nygren_slides_nihil_seminar_7_nov_2023.pdf"
+  abstract: > 
+    **Abstract:** In propositional inquisitive logic, formulas are evaluated in terms of support at information states, and the maximal information states supporting a formula are the 'alternatives' for the formula. In the first part of the talk, I present an extension of propositional inquisitive logic with a modal operator that roughly expresses that each alternative for its argument formula is consistent with the available information. The resulting logic can be used to model some properties of deontic free-choice inferences, as well as question-directed ignorance. In the second part of the talk, I focus on how to axiomatize the logic by extending it with a version of the global/universal modality. I will also discuss how the technique used to prove completeness can be extended to other types of modal operators with semantics defined in terms of quantification over alternatives, in particular the `minimal cover' modality introduced by Booth (2022, Independent alternatives, Philosophical Studies, 179:1241–1273).
+
+- date: 2023-10-17 16:00
+  author: "Yichi (Raven) Zhang (Heinrich Heine Universität Düsseldorf)"
+  title: "Beyond the Empty Set: Discourse (In)consistency in Commitment Space Semantics"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/Raven_Nihil_Slides.pdf"
+  abstract: > 
+    **Abstract:** In traditional update semantics, there are two commonly employed notions of discourse consistency, both of which are defined in terms of the absurd state, represented by the empty set. A sentence is consistent iff an update with it does not alway results in the absurd state; a sentence is coherent iff updating with it can reach a fixed point that is not the absurd state. However, it has been noted that both notions fall short of capturing all intuitively contradictory sentences in the face of epistemic modal claims. In this talk, I present a novel solution to this puzzle by providing an  analysis of epistemic modals in commitment space semantics. Epistemic modals can have a `meta speech-act' effect on commitment space by delimiting possible developments of the discourse without altering the current common ground. This picture in turn enables a new conception of discourse inconsistency. A non-empty commitment space can still be deemed inconsistent if all possible developments of the current common ground have been ruled out. In addition, I will explore the prospect of providing an axiomatization of the current framework via a translation into possibility semantics.
+
+- date: 2023-12-15 16:00
+  author: "Lorenzo Pinton (Massachusetts Institute of Technology)"
+  title: "Exclusive Disjunction in BSML. Hurford Disjunctions as evidence for split disjunction support and split conjunction rejection"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/Lorenzo_Pinton_Hurford_Disunctions_in_BSML_15_12_23.pdf"
+  abstract: > 
+    **Abstract:** In this talk I will extend Bilateral State-based Modal Logic from Aloni (2022) with an exclusive disjunction (ED). ED will be "classically" defined as supporting the disjunction of its disjuncts and rejecting their conjunction, with a caveat: conjunction rejection will be encoded as a presupposition, in order to account for the behavior of disjunction under negation. I will claim that implementing ED in a system that rules out zero models by default (i.e. BSML* from Aloni, 2022)  is a better predictor of assertability conditions of disjunction in natural language compared to the standard BSML definition of disjunction and it bears welcomed repercussions for various linguistic phenomena, the foremost being Hurford Disjunctions (Hurford, 1974). I will show how equipping BSML* with ED provides a unified and direct semantic explanation to both standard Hurford Disjunctions and "disjoint Hurford Disjunctions", a novel class of examples of deviant disjunctions in which there is no entailment relation between the two disjuncts: \# Either John lives in Paris and he's married, or he lives in France and he's single. (Amir Anvari, p.c.)) Two other felicitous predictions made by ED in BSML* will then be presented: the "uniqueness" interpretation of sentences with multiple disjuncts and the "validity" of a common fallacy in disjunctive reasoning discussed in Johnson-Laird et al. (1992) and Mascarenhas (2014). I will conclude the talk by showing that assuming ED as the standard meaning for disjunction actually clashes with some results in Aloni (2022) (wide scope free choice) and Degano et al. (2023) (absence of exclusivity in production tasks), and by briefly discussing an in-progress solution to solve the conflicts.
+
+
+- date: 2024-01-12 16:00
+  author: "Angelica Hill (UMass Amherst)"
+  title: "Priming abstract modal representations: The case of causatives and modals"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  abstract: > 
+    **Abstract:** It’s debated whether periphrastic causatives contain a modal component (Ilič 2013, 2014; Hill 2023) or not (Copley & Harley 2015, Martin 2018). Any semantic theory must capture the fact that deontic modal interpretations are associated with causative constructions. This is best observed when we attempt to cancel obligation after a causative sentence, “Giulia made Giorgio go to the store, ??but he didn’t have to.” To account for this Hill (2023) provides a counterfactual analysis of causatives in which _made_ universally quantifies over possible situations, entailing necessity, which is also entailed by deontic modal expressions, such as _had to_. 
+    Assuming Hill (2023), we tested the hypothesis that strong causatives and deontic necessity modals in English share a necessity entailment using the psycholinguistic tool of semantic priming in a sentence recall task. Our results show that the utterance of _had to_ can indeed by primed by the utterance of _made_ suggesting that priming can target shared core meaning between two syntactically dissimilar constructions. Moreover our results provide support for semantic accounts which propose similar analyses for both periphrastic causatives and deontic modals. 
+
+- date: 2024-03-19 16:00
+  author: "Justin Bledin (Johns Hopkins University)"
+  title: "Free Choice With Arbitrary Objects (joint seminar talk with DIP)"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/Bledin_Slides.pdf"
+  abstract: >
+    **Abstract:** I develop a uniform treatment of free-choice effects with English 'any', 'or', and wh-ever free relatives within different environments in terms of the notion of an arbitrary object (Fine 1983, 1985, Horsten 2019). In the resulting theory, there are two kinds of indefiniteness or variableness in natural language semantics. There is the indefiniteness of a Hamblin-style alternative set (i.e., variable reference to a definite thing), which behaves in a disjunctive manner due to its being the input to a pointwise compositional principle. And there is the indefiniteness of an arbitrary object (i.e., definite reference to a variable thing), which may be regarded as a peg for hanging properties common to a range of things, with resulting law-like universal or conjunctive effects.
+
+- date: 2024-03-01 16:00
+  author: "Giorgio Sbardolini (ILLC)"
+  title: "Something from Nothing"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/Sbardolini_negation_slides.pdf"
+  abstract: > 
+    **Abstract:** The main topic of this talk is logic and semantic change. I will discuss episodes of semantic change that have to do with the meaning(s) of negation and show how to model them in Bilateral State-based Modal Logic. The discussion will connect with work I have done on lexicalizability (the NAND problem), with ongoing work on homogeneity and definite plurals, and with future work on Negative Polarity Items (the meaning of "any"). Along the way, I will argue that we can use logic to study linguistic fossils, that "not even" is the non-classical negation of "even", that "any" is a non-harmonious quantifier (in the sense of Dummett), and much more. 
+  
+- date: 2024-08-15 11:00
+  author: "Yanjing Wang (Peking University)"
+  title: "Point-set Neighborhood Logic (joint seminar talk with LIRa)"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: "assets/slides/Yanjing_PSNLSlides.pdf"
+  abstract: > 
+    **Abstract:** In this paper, we propose Point-set Neighborhood Logic (PSNL) to reason about neighborhood structures. The bimodal language of PSNL is defined via a mutual induction of point-formulas and set-formulas. We show that this simple language is equally expressive as the language of Instantial Neighborhood Logic (INL) proposed by van Benthem et al. (2017). As the main results, we first give two complete proof systems, one in Hilbert-style and one in Gentzen sequent-style, each featuring two intertwined K-like systems. The proof of strong completeness of the Hilbert-style system is based on a direct canonical model construction without relying on a normal form. Based on the sequent calculus, we establish constructively the uniform interpolation property of PSNL, from which that of INL follows. (Joint work with Junhua Yu)
+
+- date: 2024-10-01 16:00
+  author: Yixuan Yan (University of Connecticut) and Yitong Luo (Yale University)
+  title: Do children know that PolQs are not AltQs? Evidence from Mandarin Chinese
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: 
+  abstract: >
+    **Abstract:** [Click here.](assets/pdfs/Yan_Luo_Mandarin_AltQ_PolQ_Acquisition.pdf)
+
+- date: 2024-11-26 16:00
+  author: "Haoyu Wang (ILLC)"
+  title: "Knowing How to Understand (Generalized) Tensor Disjunction"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: assets/slides/Haoyu_slides.pdf
+  abstract: >
+    **Abstract:** This talk is based on a joint work with Yanjing Wang and Yunsong Wang. We would like to propose an epistemic interpretation of the tensor disjunction in dependence logic inspired by its connection with the weak disjunction in Medvedev’s early work on intermediate logic based on the BHK-like problem semantics. We expose this rather surprising connection in the setting of propositional inquisitive logic with tensor disjunction discussed in the literature with a powerful epistemic language of knowing how. We give a complete axiomatization of the full logic of this language based on Fine's axiomatization of propositionally quantified S5 modal logic. In this way, we can obtain an intuitive epistemic understanding of the tensor operator. In the second part of the talk, I will discuss a set of generalized tensor operators with the parameters 𝑘 and 𝑛. We show that adding the generalized tensor operators does not increase the expressive power of our dynamic epistemic logic of know-how, the inquisitive logic, and the propositional dependence logic. However, we show that all the non-trivial generalized tensors are not uniformly definable in those languages with the original tensor operator. We also give the complete axiomatizations of extensions of our dynamic epistemic logic and the inquisitive logic with the general tensors.
+    
+- date: 2024-12-06 16:00
+  author: "Yale Weiss (Philosophy Program and Saul Kripke Center, The Graduate Center, CUNY)"
+  title: "Constructivism: Views from Relevance Logic (Joint talk with DIP)"
+  location: "ILLC seminar room F1.15 in Science Park 107"
+  url: assets/slides/Weiss.pdf
+  abstract: >
+    **Abstract:** In this talk, I survey certain underappreciated connections between intuitionistic logic (and other broadly constructive logics) and relevance logic. I am particularly interested in a family of heterodox relevance logics whose operational semantical characterizations have an affinity to the informal BHK semantics. Various problems and results connected with these systems are examined, including the disjunction property, embeddings of constructive logics into them, and (un)decidability. On the more philosophical side, I discuss how constructive and relevance logics might inform, and motivate, one another.  (This is an updated version of a talk I gave at the PLEXUS Inaugural Conference in 2023 which takes account of several recent results obtained by various researchers.)
+
+- date: 2025-01-31 16:00
+  author: "Matilda Häggblom (University of Helsinki)"
+  title: "Inclusion and exclusion in team semantics"
+  location: "ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>"
+  url: assets/slides/Matilda_slides.pdf
+  abstract: >
+    **Abstract:** We consider inclusion and exclusion atoms in team semantics, their individual implication problems, and their respective extensions of propositional team-based logic. The complete systems for exclusion atoms (Casanova & Vidal 1983, Häggblom 2024) depend on whether repetitions of variables are allowed, highlighting the importance of carefully considering such syntactical restrictions. The situation is similar for inclusion atoms (Mitchell 1983, Casanova et al. 1984), where we also present an alternative completeness proof that shows completeness not only in the first-order setting, but also in the propositional setting. We then relax the syntax of propositional inclusion atoms further by allowing boolean constants and show that no finite axiomatization can exist.
+
+- date: 2025-02-06 16:30
+  author: "Raffaella Bernardi (Trento)"
+  title: "The interplay between language and reasoning. (Joint talk with CLA and DIP)"
+  location: "LAB42, Room L0.06"
+  url: 
+  abstract: >
+    **Abstract:** Large Language Models, and ChatGPT in particular, have recently grabbed the attention of the community and the media. Having reached high language proficiency, attention has been shifting toward its reasoning capabilities. It has been shown that ChatGPT can carry out some simple deductive reasoning steps when provided with a series of facts out of which it is tasked to draw some inferences. In this talk, I will argue for the need for models whose language generation is driven by an implicit reasoning process and a communication goal. To support my claim, I will present two papers recently produced within my group: one evaluates LLMs' formal reasoning skills and the other focuses on LLMs’ information-seeking strategies; to this end, we take syllogisms and the 20-Questions game as test beds. These tasks have been used extensively in cognitive sciences to study human reasoning skills, hence they provide us with a variety of experiments to inspect the language and reasoning interplay in LLMs.
+
+- date: 2025-02-07 11:00
+  author: "Jakub Szymanik (Trento)"
+  title: "The Shifting Sands of Meaning: How Quantifier Interpretation Varies. (Joint talk with DIP)"
+  location: "ILLC seminar room F1.15 in Science Park 107;"
+  url: 
+  abstract: >
+    **Abstract:** Traditional logical approaches to semantics, while precise, often fail to capture the dynamic and context-dependent nature of human language. This is particularly evident in the interpretation of quantifiers, where individual variation and contextual influences abound. This talk presents a novel probabilistic model of generalized quantifiers that accounts for this variability. By analyzing experimental data, we demonstrate that the 'true meaning' of quantifiers—revealed through probabilistic distributions rather than fixed truth conditions—is far more nuanced than previously acknowledged. Our findings have implications for some debated semantic puzzles, such as the "most" vs. "more than half" puzzle. More broadly, the model may be useful as a psycholinguistic tool, e.g., for studying quantifier processing in neurotypical individuals versus individuals with selective deficits in language abilities.
+
+- date: 2025-10-22 16:00
+  author: "Fausto Barbero (University of Helsinki)"
+  title: "Modeling and axiomatizing indeterministic counterfactuals. (Joint talk with LLAMA)"
+  location: "ILLC seminar room F1.15 in Science Park 107;"
+  url: 
+  abstract: >
+    **Abstract:** Interventionist counterfactuals are expressions of the form "If such and such variables had been set to such and such values, then condition phi would hold". They underlie much of the modern discussion on causal inference. Halpern (2000) briefly suggested an extension of causal models to the case of indeterministic causal laws. Developing a concrete semantics for counterfactuals in this context presents some new challenges, some of which I will point out. I will propose a notion of model based on the causal team semantics of Barbero and Sandu (2020) and present complete axiomatizations for languages of unnested and right-nested counterfactuals in a number of significant classes of model; I will then compare them to the classical complete systems for the deterministic case.
+
+- date: 2026-01-16 16:00
+  author: "Claire Rong (École Normale Supérieure de Paris)"
+  title: "Plurals under quantification: new experimental perspectives. (Joint talk with MLC)"
+  location: "ILLC seminar room F1.15 in Science Park 107;"
+  url: 
+  abstract: >
+    **Abstract:** We investigate the interpretation of plural expressions, starting from the puzzle of the logical gap between their interpretations in affirmative and negative sentences. While bare plurals (e.g., "books") typically receive an at least two reading in upward-entailing environments (e.g., "The box contains books"), they yield an at least one reading in downward-entailing contexts (e.g., "The box doesn't contain books"). Existing bivalent and trivalent theoretical approaches differ in their predictions about truth conditions of plural indefinites under the scope of a universal quantifier (e.g., "Every box contains books") in mixed scenarios (some boxes contain one book, others contain several). Through experimental studies, we uncover gradient truth-value judgments in such mixed scenarios, which challenge the categorical predictions of all available theories. Our results raise key questions about the empirical identification of accessible readings and we put forward a methodology to disentangle readings from gradient effects. Additionally, we extend our investigation to Mandarin Chinese, a language with optional number marking, finding similar gradient effects but with accessed readings different from English.
+
+- date: 2026-02-06 16:00
+  author: "Matilda Häggblom (University of Helsinki)"
+  title: "Capturing dual properties with propositional team logics."
+  location: "Room F3.20 in Science Park 107;"
+  url: 
+  abstract: >
+    **Abstract:** Motivated by the natural set-theoretic duality between downward and upward closed families of sets, we ask whether it is possible to capture a similar duality in propositional team logics expressively complete for all downward/upward closed team properties. We answer positively by using dual variants of atoms that capture inclusion dependencies. Furthermore, we introduce quasi-variants of the downward and upward closed logics where the empty and full team take on special roles. Another set-theoretic duality is that for unions and intersections, and we discuss some preliminary results on an intersection closed logic.
+
+- date: 2026-02-19 16:30
+  author: "Søren Knudstorp (ILLC, University of Amsterdam)"
+  title: "Truthmakers and Information States: Inclusion, Containment, Duality (joint talk with LIRa"
+  location: "ILLC Seminar Room F1.15, Science Park 107 and online (contact LIRa organisers for link)"
+  url:  
+  abstract: >
+    **Abstract:** I highlight points of contact between truthmaker semantics and information semantics as studied in the tradition of inquisitive and team semantics, such as Aloni’s (2022) BSML. First, I show how to obtain a sound and complete semantics for Angell’s (1977) Analytic Containment by tweaking the semantics of BSML. This also achieves an information semantics complete for replete truthmaker entailment. Next, I present a full and faithful translation of BSML, inquisitive logic, dependence logic, and other propositional team logics into a modal logic. This modal logic can be taken to be that of van Benthem’s (2019) translation of truthmaker semantics [cf. SBK (2023)], thereby enabling comparison of the two traditions within a common framework. Lastly, if time permits, I note further points of comparison, including (i) regular truthmaker propositions vs. meanings in BSML, (ii) conjunctive vs. disjunctive states, and (iii) potential benefits of combining the traditions through sets of truthmakers (this is joint work in progress with Robert van Rooij).
+
+- date: 2026-05-12 13:00
+  author: "Zhuoye Zhao (IJN, Paris)"
+  title: " Not just about time: a cross-domain hypothesis of Mandarin LE (joint talk with MLC)"
+  location: "ILLC Seminar Room F1.15, Science Park 107"
+  url:  https://projects.illc.uva.nl/FSPL/MLC-Seminar/event/35289/Zhuoye-Zhao-NYU-TBA
+  abstract: >
+   **Abstract:**  This talk advocates for a cross-domain approach to temporal semantics. I will focus on the semantics of the verbal-suffix le, a central puzzle in the study of the temporal system of Mandarin. It is argued that instead of a dedicated temporal morpheme, le should be construed as a cross-domain functional particle underspecified for the associated semantic domain. The key motivation for this characterization comes from the parallel uses of le in run-of-the-mill VPs (1) and comparatives (2) that are subject to similar licensing conditions – here reflected as the requirement for measure phrases. Le is responsible for the past interpretation in (1), which is absent in (2).
+   (1)  Nézha xǐhuān le Yángjiǎn ∗(wǔ-nián). Nezha like le Yangjian ∗(five-year) ‘Nezha liked Yangjian for five years.’
+   (2)  Nézha bǐ Yángjiǎn gāo le #(wǔ-gōngfēn). Nezha compare Yangjian tall le #(five-centimeter) ‘Nezha is 5cm taller than Yangjian.’
+   I will show that the behaviors of le across these constructions follow from a single parameterized entry. The sentential meanings of (1) and (2) are derived in parallel with le imposing a ‘precedence’ relation, respectively on the timeline and the degree scale (of height). The licensing condition of le reflects a semantic constraint against prejacents that satisfy the property I call ‘Atomic Distributiv- ity’. The latter is essentially a domain-neutral, strict version of the ‘subinterval property’ (Bennett & Partee 1972). I will further demonstrate that this characterization delivers a satisfactory account for other temporal behaviors of le, and can be extended to its association with the spatial domain, when interacting with so-called as ‘extent predicates’ (Gawron 2005, 2009).
+
+- date: 2026-06-22 16:00
+  author: "Hugh Reilly (ILLC & St. Andrews)"
+  title: "What Iffiness (joint talk with MLC)"
+  location: "Faculty Room II, Philosophy Department, Oude Turfmarkt 141-143, Amsterdam"
+  url:   
+  abstract: >
+   **Abstract:** *What if* questions are important in science, philosophy, and are productive elements of modal cognition and discourse more broadly. How should we understand their form and meaning? 
+
+- date: 2026-11-13 16:00
+  author: "Eleonora Zani (Goethe University Frankfurt)"
+  title: "Simplification of disjunctive antecedents: Insights from acquisition (joint with Ivano Ciardelli and Emanuela Sanfelici)"
+  location: "ILLC Seminar Room F1.15, Science Park 107"
+  url:   
+  abstract: >
+   **Abstract:** Disjunctive antecedent conditionals (DACs), i.e., sentences of the form “if A or B, C”, are the source of a long-standing puzzle. They are generally felt to be equivalent to the conjunction of their simplifications, “if A, C” and “if B, C”, in accordance with the principle of Simplification of disjunctive antecedents (SDA). However, Lewis’s influential theory of counterfactual conditionals invalidates SDA, as do several prominent theories of indicative conditionals. To explain the strong appeal of this principle, various accounts have recently been proposed: for some, SDA stems from the potential of disjunction to generate semantic alternatives; for others, it arises from a non-Gricean exhaustification operator. To shed light on the status and source of SDA, we administered a picture-based binary forced choice task to 169 children (aged 4;1–9;11) and 28 adults, who were asked to evaluate indicative and counterfactual DACs. Our results reveal that SDA emerges early, being the preferred interpretation already at age four to five. This is in line with the idea that SDA is tightly related to free-choice inferences, which also emerge early (Tieu et al. 2015). We found that subjects who derived SDA in indicatives also derived it in counterfactuals and vice versa, supporting the idea that SDA has the same status in both kinds of conditionals. We did not find any evidence of a shift from a pure Lewisian reading to an SDA reading, which may have supported the exhaustification account. Instead, our data reveal an interesting developmental trend from disjunctive to conjunctive interpretation of DACs, strictly parallel to a trend from existential to universal interpretation of plural definites (Tieu et al. 2019), supporting the idea that SDA involves homogeneity over the antecedent alternatives, as proposed by Santorio (2018) and Cariani & Goldstein (2020).
