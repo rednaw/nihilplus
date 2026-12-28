@@ -15,7 +15,7 @@
 
 {#if contactPage.subtitle}
   <section class="band contact-head-band">
-    <h5>{contactPage.subtitle}</h5>
+    <h2>{contactPage.subtitle}</h2>
   </section>
 {/if}
 

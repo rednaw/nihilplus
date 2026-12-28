@@ -12,7 +12,7 @@
 
 {#each allNews as item (item.slug)}
   <article class="band news-band">
-    <h3>{@html item.titleHtml}</h3>
+    <h2>{@html item.titleHtml}</h2>
     <p class="latnews-date">{item.formattedDate}</p>
     {#if item.bodyHtml}
       <div class="markdown-body">{@html item.bodyHtml}</div>

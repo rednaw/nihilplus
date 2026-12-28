@@ -31,12 +31,12 @@
   </section>
 {:else}
   {#each upcomingSeminars as sem (sem.date + sem.author)}
-    <article class="band">
-      <h4><strong>{sem.author}</strong></h4>
-      <h4>{sem.formattedDate}</h4>
-      <h5>{@html sem.locationHtml}</h5>
+    <article class="band meeting">
+      <h3><strong>{sem.author}</strong></h3>
+      <h3>{sem.formattedDate}</h3>
+      <h4>{@html sem.locationHtml}</h4>
       <hr />
-      <h4><em>{@html sem.titleHtml}</em></h4>
+      <h3><em>{@html sem.titleHtml}</em></h3>
       {#if sem.slidesUrl}
         <p>
           <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">
@@ -64,12 +64,12 @@
       </h2>
     </summary>
     {#each pastSeminars as sem (sem.date + sem.author)}
-      <article class="band">
-        <h4><strong>{sem.author}</strong></h4>
-        <h4>{sem.formattedDate}</h4>
-        <h5>{@html sem.locationHtml}</h5>
+      <article class="band meeting">
+        <h3><strong>{sem.author}</strong></h3>
+        <h3>{sem.formattedDate}</h3>
+        <h4>{@html sem.locationHtml}</h4>
         <hr />
-        <h4><em>{@html sem.titleHtml}</em></h4>
+        <h3><em>{@html sem.titleHtml}</em></h3>
         {#if sem.slidesUrl}
           <p>
             <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">

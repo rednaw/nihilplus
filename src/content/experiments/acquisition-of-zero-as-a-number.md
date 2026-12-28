@@ -8,7 +8,7 @@ contact_email: s.ramotowska@uva.nl
 sponsors: research
 ---
 
-### Doel van het onderzoek
+## Doel van het onderzoek
 
 Onderzoek in filosofie en taalkunde toont aan dat mensen verschillende scenario's overwegen bij het interpreteren van zinnen. Sommige van deze scenario's zijn moeilijker te bedenken dan andere, omdat ze abstracter zijn. Dit experiment is opgezet om te onderzoeken welke scenario’s kinderen in acht nemen en hoe dit afhangt van hun rekenkundige kennis. Kinderen ontwikkelen hun numerieke vaardigheden geleidelijk; na verloop van tijd leren ze abstractere wiskundige concepten. Dit project beoogt vast te stellen of meer abstracte wiskundige kennis helpt om meer alternatieve scenario's te bedenken waarin de zin waar is.
 
@@ -16,7 +16,7 @@ Onderzoek in filosofie en taalkunde toont aan dat mensen verschillende scenario'
 
 **Hoi! Ik ben Peppi. Wat is je naam?**
 
-### Meedoen aan taalontwikkeling onderzoek?
+## Meedoen aan taalontwikkeling onderzoek?
 
 We zijn op zoek naar kinderen van 4-5 jaar die deel willen nemen aan dit experiment. Het experiment wordt in het Nederlands uitgevoerd. Kinderen moeten in het Nederlands kunnen communiceren om aan dit onderzoek te kunnen deelnemen. De test duurt ongeveer 30 minuten, inclusief pauzes. Kinderen ontvangen een klein cadeautje als blijk van waardering voor hun deelname.
 

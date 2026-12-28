@@ -36,7 +36,7 @@ main {
 
 a {
   color: #0056b3;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 a:hover {
@@ -378,6 +378,30 @@ hr {
   .contact-grid {
     grid-template-columns: 2fr 1fr 1fr;
   }
+}
+
+.news-band h2 {
+  font-size: 1.75rem;
+}
+
+.section-heading {
+  font-size: 1.75rem;
+}
+
+.prose h2 {
+  font-size: 1.75rem;
+}
+
+.meeting h3 {
+  font-size: 1.5rem;
+}
+
+.meeting h4 {
+  font-size: 1.25rem;
+}
+
+.contact-head-band h2 {
+  font-size: 1.25rem;
 }
 
 /* Latest news cards */

@@ -52,7 +52,7 @@
 </section>
 
 <section class="band prose">
-  <h3>When &amp; Where</h3>
+  <h2 class="section-heading">When &amp; Where</h2>
   <p><strong>{workshop.dateLabel}</strong></p>
   {#if workshop.locationHtml}
     <p>{@html workshop.locationHtml}</p>
@@ -68,7 +68,7 @@
 
   {#if workshop.registrationUrl || workshop.registrationNoteHtml}
     <hr />
-    <h3>Registration</h3>
+    <h2 class="section-heading">Registration</h2>
     {#if workshop.registrationNoteHtml}
       <p>{@html workshop.registrationNoteHtml}</p>
     {/if}
@@ -90,7 +90,7 @@
 {#if activeDay}
   <section class="band tight-vertical" id="schedule">
     {#if workshop.days.length > 1}
-      <h3><strong>Workshop schedule:</strong></h3>
+      <h2 class="section-heading"><strong>Workshop schedule:</strong></h2>
       <div class="day-tabs" role="tablist" aria-label="Workshop days">
         {#each workshop.days as day, i (day.key)}
           <button
@@ -119,7 +119,7 @@
       aria-labelledby={workshop.days.length > 1 ? `day-tab-${activeDay.key}` : undefined}
     >
       {#if activeDay.heading}
-        <h3>{activeDay.heading}</h3>
+        <h3 class="section-heading">{activeDay.heading}</h3>
       {/if}
       <table class="schedule-table">
         <tbody>
@@ -194,7 +194,7 @@
 {#if workshop.contactName || workshop.contactEmail}
   <section class="band prose">
     <hr />
-    <h3>Contact</h3>
+    <h2 class="section-heading">Contact</h2>
     <p>
       For more information please contact
       {#if workshop.contactEmail}
@@ -208,7 +208,7 @@
 
 {#if workshop.sponsors !== 'none'}
   <section class="band">
-    <h3 style="text-align: center;">Sponsors</h3>
+    <h2 class="section-heading" style="text-align: center;">Sponsors</h2>
     <Sponsors variant={workshop.sponsors} />
   </section>
 {/if}

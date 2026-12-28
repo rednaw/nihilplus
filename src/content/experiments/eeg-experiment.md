@@ -15,13 +15,13 @@ embeds:
     height: 800
 ---
 
-### Doel van het onderzoek
+## Doel van het onderzoek
 
 Uit onderzoek in de psychologie en de taalkunde blijkt dat mensen bij het interpreteren van zinnen rekening houden met verschillende scenario's. In dit experiment willen we meerdere hypothesen testen over welke scenario’s ze in overweging nemen als ze bepaalde zinnen interpreteren en hoe de hersenen op deze scenario’s reageren.
 
 ![EEG experiment](assets/images/eeg_pic.jpg)
 
-### Meedoen aan hersenonderzoek?
+## Meedoen aan hersenonderzoek?
 
 Lijkt het jou leuk om mee te doen als deelnemer voor dit onderzoek? Meld je dan hieronder aan.
 
@@ -33,7 +33,7 @@ Het experiment zal ongeveer 3 uur duren (inclusief voorbereiding) en vindt plaat
 
 **Waar:** Bushuis, F0.21 (Speechlab), Kloveniersburgwal 48, 1012 CX Amsterdam
 
-### Eisen voor deelnemers
+## Eisen voor deelnemers
 
 Om mee te kunnen doen moet je aan een aantal eisen voldoen, bijvoorbeeld meerderjarig zijn en vloeiend Nederlands spreken (zie het formulier voor een volledige lijst). Als je niet aan al de eisen voldoet kun je helaas niet meedoen aan dit onderzoek, omdat dit de resultaten van de studie kan beïnvloeden.
 

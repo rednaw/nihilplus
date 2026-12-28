@@ -29,7 +29,7 @@
 
 {#each exp.embeds as embed (embed.url)}
   <section class="band tight-top">
-    <h3>{embed.title}</h3>
+    <h2 class="section-heading">{embed.title}</h2>
     <iframe
       src={embed.url}
       title={embed.title}
@@ -46,7 +46,7 @@
   <section class="band">
     <hr class="thick-hr" />
     {#if exp.contactEmail || exp.contactName}
-      <h3>Contact</h3>
+      <h2 class="section-heading">Contact</h2>
       <p class="description">
         {#if exp.contactName}{exp.contactName}: {/if}
         {#if exp.contactEmail}
