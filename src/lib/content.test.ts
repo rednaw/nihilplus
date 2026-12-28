@@ -9,6 +9,9 @@ import {
   allPublications,
   allSeminars,
   allWorkshops,
+  asPersonRole,
+  asRowKind,
+  asSponsorVariant,
   contactPage,
   experimentPages,
   experimentsPage,
@@ -240,6 +243,29 @@ describe('content collections', () => {
       assertLocalAssetExists(pub.urlLink, ctx);
       assertLocalAssetExists(pub.urlSlides, ctx);
     }
+  });
+
+  it('rejects unknown role, sponsor, and schedule-row values with the file name', () => {
+    expect(asPersonRole('main', 'people/a.md')).toBe('main');
+    expect(asSponsorVariant('', 'exps/a.md')).toBe('none');
+    expect(asSponsorVariant('none', 'exps/a.md')).toBe('none');
+    expect(asRowKind('other', 'workshops/a.md')).toBe('other');
+
+    expect(() => asPersonRole('core', 'people/a.md')).toThrow(
+      'people/a.md: unknown role "core". Expected main, collaborator, or alumni.'
+    );
+    expect(() => asPersonRole('', 'people/a.md')).toThrow(
+      'people/a.md: unknown role "(missing)". Expected main, collaborator, or alumni.'
+    );
+    expect(() => asSponsorVariant('nwo', 'workshops/a.md')).toThrow(
+      'workshops/a.md: unknown sponsors "nwo". Expected none, research, or workshop.'
+    );
+    expect(() => asRowKind('coffee', 'workshops/a.md')).toThrow(
+      'workshops/a.md: unknown schedule row kind "coffee". Expected talk, break, session, or other.'
+    );
+    expect(() => asRowKind('', 'workshops/a.md')).toThrow(
+      'workshops/a.md: unknown schedule row kind "(missing)". Expected talk, break, session, or other.'
+    );
   });
 
   it('validates static/admin/config.yml syntax, collections, and media folders', () => {

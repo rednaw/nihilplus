@@ -116,9 +116,27 @@ function rewriteAssetUrls(html: string, base: string): string {
   );
 }
 
+/** Prefix root-relative `href`/`src` with `base`. Leaves already-prefixed, protocol, and `//` URLs alone. */
+function rewriteRootRelativeUrls(html: string, base: string): string {
+  if (!base) return html;
+  return html.replace(
+    /\b(href|src)=(["'])(\/(?!\/)[^"']*)\2/g,
+    (_m, attr: string, quote: string, path: string) => {
+      if (path === base || path.startsWith(`${base}/`)) {
+        return `${attr}=${quote}${path}${quote}`;
+      }
+      return `${attr}=${quote}${base}${path}${quote}`;
+    }
+  );
+}
+
+function rewriteLocalUrls(html: string, base: string): string {
+  return rewriteRootRelativeUrls(rewriteAssetUrls(html, base), base);
+}
+
 /**
  * Render trusted local Markdown + LaTeX math (`$...$` / `$$...$$`) to HTML
- * and rewrite relative `assets/...` URLs to respect SITE_BASE.
+ * and rewrite relative `assets/...` URLs and root-relative links to respect SITE_BASE.
  */
 export function renderMarkdown(source: string | null | undefined, base = SITE_BASE): string {
   if (!source || !source.trim()) return '';
@@ -126,13 +144,13 @@ export function renderMarkdown(source: string | null | undefined, base = SITE_BA
   // Normalize trailing backslash hard line breaks (CommonMark) with optional spaces
   const normalized = source.replace(/\\\s*\n/g, '  \n');
   const html = md.parse(normalized, { async: false }) as string;
-  return rewriteAssetUrls(html, base).trim();
+  return rewriteLocalUrls(html, base).trim();
 }
 
 export function renderInlineMarkdown(source: string | null | undefined, base = SITE_BASE): string {
   if (!source || !source.trim()) return '';
   const html = md.parseInline(source.trim(), { async: false }) as string;
-  return rewriteAssetUrls(html, base).trim();
+  return rewriteLocalUrls(html, base).trim();
 }
 
 /**

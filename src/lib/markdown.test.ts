@@ -39,6 +39,24 @@ describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
     );
   });
 
+  it('prefixes root-relative links and does not double-prefix', () => {
+    expect(renderMarkdown('[Workshop](/workshops/nihil/)', '/nihilplus')).toContain(
+      'href="/nihilplus/workshops/nihil/"'
+    );
+    expect(renderMarkdown('[Workshop](/nihilplus/workshops/nihil/)', '/nihilplus')).toContain(
+      'href="/nihilplus/workshops/nihil/"'
+    );
+    expect(renderMarkdown('[Workshop](/nihilplus/workshops/nihil/)', '/nihilplus')).not.toContain(
+      '/nihilplus/nihilplus/'
+    );
+    expect(renderInlineMarkdown('<a href="/people/">People</a>', '/nihilplus')).toContain(
+      'href="/nihilplus/people/"'
+    );
+    expect(renderMarkdown('[Out](https://example.com/x)', '/nihilplus')).toContain(
+      'href="https://example.com/x"'
+    );
+  });
+
   it('throws an actionable error on invalid LaTeX math', () => {
     expect(() => renderMarkdown('Broken $\\frac{1$ math')).toThrow(/Invalid LaTeX math/);
   });

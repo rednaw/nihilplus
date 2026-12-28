@@ -199,22 +199,27 @@ function asString(value: unknown): string {
   return value === undefined || value === null ? '' : String(value).trim();
 }
 
-function asSponsorVariant(value: unknown): SponsorVariant {
-  const v = asString(value).toLowerCase();
-  if (v === 'research' || v === 'workshop') return v;
-  return 'none';
+function unknownValue(filePath: string, field: string, value: string, allowed: string): never {
+  throw new Error(`${filePath}: unknown ${field} "${value}". Expected ${allowed}.`);
 }
 
-function asPersonRole(value: unknown): PersonRole {
+export function asSponsorVariant(value: unknown, filePath: string): SponsorVariant {
+  const v = asString(value).toLowerCase();
+  if (!v || v === 'none') return 'none';
+  if (v === 'research' || v === 'workshop') return v;
+  unknownValue(filePath, 'sponsors', asString(value), 'none, research, or workshop');
+}
+
+export function asPersonRole(value: unknown, filePath: string): PersonRole {
   const v = asString(value).toLowerCase();
   if (v === 'main' || v === 'collaborator' || v === 'alumni') return v;
-  return 'collaborator';
+  unknownValue(filePath, 'role', asString(value) || '(missing)', 'main, collaborator, or alumni');
 }
 
-function asRowKind(value: unknown): ScheduleRowKind {
+export function asRowKind(value: unknown, filePath: string): ScheduleRowKind {
   const v = asString(value).toLowerCase();
-  if (v === 'talk' || v === 'break' || v === 'session') return v;
-  return 'other';
+  if (v === 'talk' || v === 'break' || v === 'session' || v === 'other') return v;
+  unknownValue(filePath, 'schedule row kind', asString(value) || '(missing)', 'talk, break, session, or other');
 }
 
 function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime: boolean } {
@@ -286,7 +291,7 @@ function parseEmbeds(raw: unknown): EmbedItem[] {
   return embeds;
 }
 
-function parseWorkshopDays(raw: unknown): WorkshopScheduleDay[] {
+function parseWorkshopDays(raw: unknown, filePath: string): WorkshopScheduleDay[] {
   if (!Array.isArray(raw)) return [];
   const days: WorkshopScheduleDay[] = [];
   for (let i = 0; i < raw.length; i++) {
@@ -303,7 +308,7 @@ function parseWorkshopDays(raw: unknown): WorkshopScheduleDay[] {
       const row = r as Record<string, unknown>;
       rows.push({
         time: asString(row.time),
-        kind: asRowKind(row.kind),
+        kind: asRowKind(row.kind, filePath),
         speaker: asString(row.speaker),
         title: asString(row.title),
         text: asString(row.text),
@@ -427,7 +432,7 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
       img: assetPath(img),
       url: asString(data.url),
       email: asString(data.email),
-      role: asPersonRole(data.role)
+      role: asPersonRole(data.role, filePath)
     };
   })
   .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || byLastName(a, b));
@@ -458,7 +463,7 @@ export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs
       pageTitle: asString(data.page_title) || name,
       contactName: asString(data.contact_name),
       contactEmail: asString(data.contact_email),
-      sponsors: asSponsorVariant(data.sponsors),
+      sponsors: asSponsorVariant(data.sponsors, filePath),
       embeds,
       bodyHtml
     };
@@ -491,8 +496,8 @@ export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
       posterUrl: resolveMaybeAsset(asString(data.poster)),
       contactName: asString(data.contact_name),
       contactEmail: asString(data.contact_email),
-      sponsors: asSponsorVariant(data.sponsors),
-      days: parseWorkshopDays(data.days),
+      sponsors: asSponsorVariant(data.sponsors, filePath),
+      days: parseWorkshopDays(data.days, filePath),
       bodyHtml
     };
   })
