@@ -18,7 +18,8 @@
     "source=${localEnv:HOME}/projects/rednaw/store/nihilplus,target=/workspaces/nihilplus/.cursor,type=bind,consistency=cached",
     "source=${localEnv:HOME}/.cursor/skills,target=/home/node/.cursor/skills,type=bind,consistency=cached",
     "source=${localEnv:HOME}/.cursor/skills,target=/workspaces/nihilplus/.cursor/skills,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/projects/rednaw/store/rednaw/history.md,target=/workspaces/nihilplus/.cursor/history.md,type=bind,consistency=cached"
+    "source=${localEnv:HOME}/projects/rednaw/store/rednaw/history.md,target=/workspaces/nihilplus/.cursor/history.md,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/projects/rednaw/simonacella.github.io,target=/workspaces/simonacella.github.io,type=bind,readonly,consistency=cached"
   ],
   "forwardPorts": [5173],
   "portsAttributes": {
