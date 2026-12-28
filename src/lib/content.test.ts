@@ -43,6 +43,12 @@ function assertHtmlAssetsExist(html: string, context: string) {
   }
 }
 
+function assertImagesHaveAlt(html: string, context: string) {
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    expect(/\balt\s*=/.test(m[0]), `Image missing alt in ${context}: ${m[0]}`).toBe(true);
+  }
+}
+
 describe('content collections', () => {
   it('loads all collections and CMS page content as non-empty', () => {
     for (const [name, doc] of [
@@ -206,8 +212,15 @@ describe('content collections', () => {
     assertHtmlAssetsExist(experimentsPage.bodyHtml, 'page "experiments"');
     assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
     assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
+    assertImagesHaveAlt(homePage.bodyHtml, 'page "home"');
+    assertImagesHaveAlt(seminarPage.bodyHtml, 'page "seminar"');
+    assertImagesHaveAlt(peoplePage.bodyHtml, 'page "people"');
+    assertImagesHaveAlt(experimentsPage.bodyHtml, 'page "experiments"');
+    assertImagesHaveAlt(publicationsPage.bodyHtml, 'page "publications"');
+    assertImagesHaveAlt(contactPage.bodyHtml, 'page "contact"');
     for (const colHtml of contactPage.columnsHtml) {
       assertHtmlAssetsExist(colHtml, 'page "contact" column');
+      assertImagesHaveAlt(colHtml, 'page "contact" column');
     }
     for (const p of allPeople) {
       assertLocalAssetExists(p.img, `person "${p.fullName}"`);
@@ -218,12 +231,16 @@ describe('content collections', () => {
       assertHtmlAssetsExist(s.titleHtml, ctx);
       assertHtmlAssetsExist(s.locationHtml, ctx);
       assertHtmlAssetsExist(s.abstractHtml, ctx);
+      assertImagesHaveAlt(s.titleHtml, ctx);
+      assertImagesHaveAlt(s.locationHtml, ctx);
+      assertImagesHaveAlt(s.abstractHtml, ctx);
     }
     for (const n of allNews) {
       const ctx = `news "${n.date}"`;
       assertLocalAssetExists(n.url, ctx);
       assertHtmlAssetsExist(n.titleHtml, ctx);
       assertHtmlAssetsExist(n.bodyHtml, ctx);
+      assertImagesHaveAlt(n.bodyHtml, ctx);
     }
     for (const e of allExperiments) {
       const ctx = `experiment "${e.name}"`;
@@ -233,6 +250,8 @@ describe('content collections', () => {
       assertLocalAssetExists(e.moreUrl, ctx);
       assertHtmlAssetsExist(e.summaryHtml, ctx);
       assertHtmlAssetsExist(e.bodyHtml, ctx);
+      assertImagesHaveAlt(e.summaryHtml, ctx);
+      assertImagesHaveAlt(e.bodyHtml, ctx);
     }
     for (const w of allWorkshops) {
       const ctx = `workshop "${w.slug}"`;
@@ -240,6 +259,9 @@ describe('content collections', () => {
       assertHtmlAssetsExist(w.locationHtml, ctx);
       assertHtmlAssetsExist(w.registrationNoteHtml, ctx);
       assertHtmlAssetsExist(w.bodyHtml, ctx);
+      assertImagesHaveAlt(w.locationHtml, ctx);
+      assertImagesHaveAlt(w.registrationNoteHtml, ctx);
+      assertImagesHaveAlt(w.bodyHtml, ctx);
       for (const day of w.days) {
         for (const row of day.rows) {
           assertLocalAssetExists(row.linkUrl, `${ctx} row "${row.time}"`);
