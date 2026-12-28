@@ -21,6 +21,7 @@
     "source=${localEnv:HOME}/projects/rednaw/store/rednaw/history.md,target=/workspaces/nihilplus/.cursor/history.md,type=bind,consistency=cached",
     "source=${localEnv:HOME}/projects/rednaw/simonacella.github.io,target=/workspaces/simonacella.github.io,type=bind,readonly,consistency=cached"
   ],
+  "postCreateCommand": "npm ci",
   "forwardPorts": [5173],
   "portsAttributes": {
     "5173": {
