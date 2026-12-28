@@ -272,7 +272,29 @@ describe('content collections', () => {
     const repoRoot = resolve(import.meta.dirname, '../..');
     const configPath = resolve(repoRoot, 'static/admin/config.yml');
     expect(existsSync(configPath)).toBe(true);
-    expect(existsSync(resolve(repoRoot, 'static/admin/index.html'))).toBe(true);
+    const adminHtml = readFileSync(resolve(repoRoot, 'static/admin/index.html'), 'utf8');
+    expect(adminHtml).toMatch(
+      /cdn\.jsdelivr\.net\/npm\/@sveltia\/cms@\d+\.\d+\.\d+\/dist\/sveltia-cms\.js/
+    );
+    expect(adminHtml).not.toContain('cdn.jsdelivr.net/npm/@sveltia/cms/dist/sveltia-cms.js');
+    const appHtml = readFileSync(resolve(repoRoot, 'src/app.html'), 'utf8');
+    expect(appHtml).not.toContain('computer-modern-web-font');
+    expect(appHtml).not.toContain('cdn.jsdelivr.net/gh/');
+    const layout = readFileSync(resolve(repoRoot, 'src/routes/+layout.svelte'), 'utf8');
+    expect(layout).toContain("import 'computer-modern/cmu-serif.css'");
+    const globalCss = readFileSync(resolve(repoRoot, 'src/lib/styles/global.css'), 'utf8');
+    expect(globalCss).toContain("'CMU Serif'");
+    expect(globalCss).not.toContain("'Computer Modern Serif'");
+    const pkg = JSON.parse(readFileSync(resolve(repoRoot, 'package.json'), 'utf8')) as {
+      devDependencies?: Record<string, string>;
+    };
+    expect(pkg.devDependencies?.['computer-modern']).toMatch(/^\^?\d+\.\d+\.\d+$/);
+    const renovate = JSON.parse(readFileSync(resolve(repoRoot, 'renovate.json'), 'utf8')) as {
+      customManagers?: Array<{ matchStrings?: string[] }>;
+    };
+    const renovatePatterns = (renovate.customManagers ?? []).flatMap((m) => m.matchStrings ?? []);
+    expect(renovatePatterns.some((p) => p.includes('@sveltia/cms'))).toBe(true);
+    expect(renovatePatterns.some((p) => p.includes('computer-modern-web-font'))).toBe(false);
 
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
       backend: { name: string; repo: string; branch: string; base_url: string };

@@ -4,6 +4,9 @@
   "compilerOptions": {
     "sourceMap": true,
     "strict": true,
-    "types": ["$app/types", "node"]
+    "types": ["$app/types", "node"],
+    "paths": {
+      "#lib/*": ["./src/lib/*"]
+    }
   }
 }
