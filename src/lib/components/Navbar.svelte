@@ -1,7 +1,17 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { allWorkshops } from '#lib/content.ts';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
+
+  interface WorkshopNavItem {
+    slug: string;
+    navLabel: string;
+  }
+
+  interface Props {
+    workshops: WorkshopNavItem[];
+  }
+
+  let { workshops }: Props = $props();
 
   let menuOpen = $state(false);
   let workshopsOpen = $state(false);
@@ -63,7 +73,7 @@
             Seminar
           </a>
         </li>
-        {#if allWorkshops.length > 0}
+        {#if workshops.length > 0}
           <li class="nav-item dropdown">
             <button
               class="nav-link"
@@ -74,7 +84,7 @@
               Workshops <span class="caret" aria-hidden="true"></span>
             </button>
             <div class={['dropdown-menu', workshopsOpen && 'open']}>
-              {#each allWorkshops as workshop (workshop.slug)}
+              {#each workshops as workshop (workshop.slug)}
                 <a
                   class={['dropdown-item', isActive(`/workshops/${workshop.slug}/`) && 'active']}
                   href={sitePath(`/workshops/${workshop.slug}/`)}

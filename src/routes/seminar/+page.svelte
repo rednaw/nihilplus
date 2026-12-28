@@ -1,11 +1,19 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { allSeminars, seminarPage } from '#lib/content.ts';
   import { plainText } from '#lib/seo.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const seminarPage = $derived(data.seminarPage);
+  const allSeminars = $derived(data.allSeminars);
 
   const now = Date.now();
-  const upcomingSeminars = allSeminars.filter((s) => s.timestamp > now);
-  const pastSeminars = allSeminars.filter((s) => s.timestamp <= now).reverse();
+  const upcomingSeminars = $derived(allSeminars.filter((s) => s.timestamp > now));
+  const pastSeminars = $derived(allSeminars.filter((s) => s.timestamp <= now).reverse());
 </script>
 
 <SeoHead title="Seminar" description={seminarPage.bodyHtml} path="/seminar/" />

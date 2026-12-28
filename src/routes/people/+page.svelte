@@ -1,19 +1,29 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { allPeople, peoplePage, type PersonRole } from '#lib/content.ts';
+  import type { PageData } from './$types';
 
-  const roleGroups: { role: PersonRole; label: string }[] = [
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const peoplePage = $derived(data.peoplePage);
+  const allPeople = $derived(data.allPeople);
+
+  const roleGroups: { role: 'main' | 'collaborator' | 'alumni'; label: string }[] = [
     { role: 'main', label: 'Main' },
     { role: 'collaborator', label: 'Collaborators' },
     { role: 'alumni', label: 'Alumni' }
   ];
 
-  const groupedPeople = roleGroups
-    .map((group) => ({
-      ...group,
-      people: allPeople.filter((person) => person.role === group.role)
-    }))
-    .filter((group) => group.people.length > 0);
+  const groupedPeople = $derived(
+    roleGroups
+      .map((group) => ({
+        ...group,
+        people: allPeople.filter((person) => person.role === group.role)
+      }))
+      .filter((group) => group.people.length > 0)
+  );
 </script>
 
 <SeoHead title="People" description={peoplePage.bodyHtml} path="/people/" />

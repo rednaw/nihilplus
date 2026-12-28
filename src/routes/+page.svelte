@@ -1,8 +1,16 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { homePage, latestNews } from '#lib/content.ts';
   import { plainText } from '#lib/seo.ts';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const homePage = $derived(data.homePage);
+  const latestNews = $derived(data.latestNews);
 </script>
 
 <SeoHead title={SITE_TITLE} description={homePage.bodyHtml} path="/" />

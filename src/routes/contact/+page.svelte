@@ -1,6 +1,13 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { contactPage } from '#lib/content.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const contactPage = $derived(data.contactPage);
 </script>
 
 <SeoHead

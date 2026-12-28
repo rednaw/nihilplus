@@ -1,7 +1,14 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { allNews } from '#lib/content.ts';
   import { plainText } from '#lib/seo.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const allNews = $derived(data.allNews);
 </script>
 
 <SeoHead title="News" description="News from the NihilPlus project." path="/news/" />

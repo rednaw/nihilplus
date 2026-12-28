@@ -1,6 +1,14 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { allExperiments, experimentsPage } from '#lib/content.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const experimentsPage = $derived(data.experimentsPage);
+  const allExperiments = $derived(data.allExperiments);
 </script>
 
 <SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/exps/" />

@@ -1,7 +1,15 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
-  import { publicationsByYear, publicationsPage } from '#lib/content.ts';
+  import type { PageData } from './$types';
+
+  interface Props {
+    data: PageData;
+  }
+
+  let { data }: Props = $props();
+  const publicationsPage = $derived(data.publicationsPage);
+  const publicationsByYear = $derived(data.publicationsByYear);
 
   let copiedKey = $state<string | null>(null);
 

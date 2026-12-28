@@ -5,12 +5,14 @@
   import 'katex/dist/katex.min.css';
   import '#lib/styles/global.css';
   import type { Snippet } from 'svelte';
+  import type { LayoutData } from './$types';
 
   interface Props {
+    data: LayoutData;
     children: Snippet;
   }
 
-  let { children }: Props = $props();
+  let { data, children }: Props = $props();
 </script>
 
 <svelte:head>
@@ -18,7 +20,7 @@
 </svelte:head>
 
 <div class="page-shell">
-  <Navbar />
+  <Navbar workshops={data.workshops} />
   <main>
     {@render children()}
   </main>
