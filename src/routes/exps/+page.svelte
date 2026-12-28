@@ -1,11 +1,9 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { allExperiments, experimentsPage } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
-<svelte:head>
-  <title>Experiments — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/exps/" />
 
 <section class="band title-band">
   <h1>{experimentsPage.heading}</h1>

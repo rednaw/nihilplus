@@ -1,6 +1,6 @@
 <script lang="ts">
   import Navbar from '#lib/components/Navbar.svelte';
-  import { assetPath, SITE_TITLE } from '#lib/site-config.ts';
+  import { assetPath } from '#lib/site-config.ts';
   import 'computer-modern/cmu-serif.css';
   import 'katex/dist/katex.min.css';
   import '#lib/styles/global.css';
@@ -14,7 +14,6 @@
 </script>
 
 <svelte:head>
-  <title>{SITE_TITLE}</title>
   <link rel="icon" type="image/jpeg" href={assetPath('assets/images/favicon.jpg')} />
 </svelte:head>
 

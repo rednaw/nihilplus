@@ -1,6 +1,6 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import Sponsors from '#lib/components/Sponsors.svelte';
-  import { SITE_TITLE } from '#lib/site-config.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -11,9 +11,11 @@
   const exp = $derived(data.experiment);
 </script>
 
-<svelte:head>
-  <title>{exp.pageTitle} — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead
+  title={exp.pageTitle}
+  description={exp.summaryHtml || exp.bodyHtml || exp.pageTitle}
+  path={`/exps/${exp.slug}/`}
+/>
 
 <section class="band title-band">
   <h1>{exp.pageTitle}</h1>

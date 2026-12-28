@@ -1,11 +1,13 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { contactPage } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
-<svelte:head>
-  <title>Contact — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead
+  title="Contact"
+  description={contactPage.bodyHtml || contactPage.subtitle}
+  path="/contact/"
+/>
 
 <section class="band title-band">
   <h1>{contactPage.heading}</h1>

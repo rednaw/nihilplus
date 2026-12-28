@@ -1,6 +1,6 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import Sponsors from '#lib/components/Sponsors.svelte';
-  import { SITE_TITLE } from '#lib/site-config.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -14,11 +14,38 @@
   const activeDay = $derived(
     workshop.days.find((d) => d.key === selectedDayKey) ?? workshop.days[0]
   );
+  let tabButtons = $state<HTMLButtonElement[]>([]);
+
+  function selectDay(index: number) {
+    const day = workshop.days[index];
+    if (!day) return;
+    selectedDayKey = day.key;
+    tabButtons[index]?.focus();
+  }
+
+  function onTabKeydown(event: KeyboardEvent, index: number) {
+    const last = workshop.days.length - 1;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      selectDay(index === last ? 0 : index + 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      selectDay(index === 0 ? last : index - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      selectDay(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      selectDay(last);
+    }
+  }
 </script>
 
-<svelte:head>
-  <title>{workshop.title} — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead
+  title={workshop.title}
+  description={workshop.bodyHtml || workshop.heading}
+  path={`/workshops/${workshop.slug}/`}
+/>
 
 <section class="band title-band">
   <h1>{workshop.heading}</h1>
@@ -63,13 +90,18 @@
     {#if workshop.days.length > 1}
       <h3><strong>Workshop schedule:</strong></h3>
       <div class="day-tabs" role="tablist" aria-label="Workshop days">
-        {#each workshop.days as day (day.key)}
+        {#each workshop.days as day, i (day.key)}
           <button
+            bind:this={tabButtons[i]}
             class={['btn-light', 'btn-day', activeDay.key === day.key && 'active']}
             type="button"
             role="tab"
+            id={`day-tab-${day.key}`}
+            aria-controls={`day-panel-${day.key}`}
             aria-selected={activeDay.key === day.key}
+            tabindex={activeDay.key === day.key ? 0 : -1}
             onclick={() => (selectedDayKey = day.key)}
+            onkeydown={(event) => onTabKeydown(event, i)}
           >
             <span class="day-full">{day.label}</span>
             <span class="day-short">{day.shortLabel}</span>
@@ -79,7 +111,11 @@
       <hr />
     {/if}
 
-    <div role={workshop.days.length > 1 ? 'tabpanel' : undefined}>
+    <div
+      id={workshop.days.length > 1 ? `day-panel-${activeDay.key}` : undefined}
+      role={workshop.days.length > 1 ? 'tabpanel' : undefined}
+      aria-labelledby={workshop.days.length > 1 ? `day-tab-${activeDay.key}` : undefined}
+    >
       {#if activeDay.heading}
         <h3>{activeDay.heading}</h3>
       {/if}

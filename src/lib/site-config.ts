@@ -6,6 +6,24 @@ export const SITE_BASE = '/nihilplus';
 
 export const SITE_TITLE = 'NihilPlus';
 
+export const SITE_ORIGIN = 'https://rednaw.github.io';
+
+/** Absolute URL for a site path, used in canonical and social tags. */
+export function canonicalUrl(path: string, origin = SITE_ORIGIN, base = SITE_BASE): string {
+  return `${origin}${sitePath(path, base)}`;
+}
+
+/** Drop SITE_BASE from a browser pathname so it can be passed to `sitePath`. */
+export function stripSiteBase(pathname: string, base = SITE_BASE): string {
+  if (!base) return pathname || '/';
+  if (pathname === base) return '/';
+  if (pathname.startsWith(`${base}/`)) {
+    const rest = pathname.slice(base.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return pathname || '/';
+}
+
 /** Prefix an internal route path with SITE_BASE. Leaves external/mailto URLs untouched. */
 export function sitePath(path: string, base = SITE_BASE): string {
   if (!path) return base ? `${base}/` : '/';

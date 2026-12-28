@@ -1,15 +1,13 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { allSeminars, seminarPage } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
 
   const now = Date.now();
   const upcomingSeminars = allSeminars.filter((s) => s.timestamp > now);
   const pastSeminars = allSeminars.filter((s) => s.timestamp <= now).reverse();
 </script>
 
-<svelte:head>
-  <title>Seminar — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead title="Seminar" description={seminarPage.bodyHtml} path="/seminar/" />
 
 <section class="band title-band">
   <h1>{seminarPage.heading}</h1>

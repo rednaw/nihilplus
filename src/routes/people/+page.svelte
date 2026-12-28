@@ -1,11 +1,22 @@
 <script lang="ts">
-  import { allPeople, peoplePage } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import { allPeople, peoplePage, type PersonRole } from '#lib/content.ts';
+
+  const roleGroups: { role: PersonRole; label: string }[] = [
+    { role: 'main', label: 'Main' },
+    { role: 'collaborator', label: 'Collaborators' },
+    { role: 'alumni', label: 'Alumni' }
+  ];
+
+  const groupedPeople = roleGroups
+    .map((group) => ({
+      ...group,
+      people: allPeople.filter((person) => person.role === group.role)
+    }))
+    .filter((group) => group.people.length > 0);
 </script>
 
-<svelte:head>
-  <title>People — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead title="People" description={peoplePage.bodyHtml} path="/people/" />
 
 <section class="band title-band">
   <h1>{peoplePage.heading}</h1>
@@ -17,25 +28,28 @@
   </section>
 {/if}
 
-<section class="band">
-  <div class="grid-3">
-    {#each allPeople as person (person.slug)}
-      <article class="person-card">
-        <img src={person.img} alt={person.fullName} class="person-image" loading="lazy" />
-        <p>
-          {#if person.url}
-            <a href={person.url} class="person-link" target="_blank" rel="noopener noreferrer">
+{#each groupedPeople as group (group.role)}
+  <section class="band">
+    <h2>{group.label}</h2>
+    <div class="grid-3">
+      {#each group.people as person (person.slug)}
+        <article class="person-card">
+          <img src={person.img} alt={person.fullName} class="person-image" loading="lazy" />
+          <p>
+            {#if person.url}
+              <a href={person.url} class="person-link" target="_blank" rel="noopener noreferrer">
+                <strong>{person.fullName}</strong>
+              </a>
+            {:else}
               <strong>{person.fullName}</strong>
-            </a>
-          {:else}
-            <strong>{person.fullName}</strong>
+            {/if}
+          </p>
+          <p>{person.affiliation}</p>
+          {#if person.email}
+            <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
           {/if}
-        </p>
-        <p>{person.affiliation}</p>
-        {#if person.email}
-          <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
-        {/if}
-      </article>
-    {/each}
-  </div>
-</section>
+        </article>
+      {/each}
+    </div>
+  </section>
+{/each}

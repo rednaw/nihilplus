@@ -1,11 +1,9 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { allNews } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
 </script>
 
-<svelte:head>
-  <title>News — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead title="News" description="News from the NihilPlus project." path="/news/" />
 
 <section class="band title-band">
   <h1>News</h1>
@@ -13,8 +11,8 @@
 
 {#each allNews as item (item.slug)}
   <article class="band news-band">
-    <h4>{item.formattedDate}</h4>
     <h3>{@html item.titleHtml}</h3>
+    <p class="latnews-date">{item.formattedDate}</p>
     {#if item.bodyHtml}
       <div class="markdown-body">{@html item.bodyHtml}</div>
     {/if}

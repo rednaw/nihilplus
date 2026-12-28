@@ -381,19 +381,22 @@ hr {
 }
 
 /* Latest news cards */
+.latnews h3 {
+  font-size: 1.35rem;
+}
+
 .latnews-card-link {
-  display: block;
   color: inherit;
   text-decoration: none;
 }
 
 .latnews-card-link:hover {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
-.latnews-card-link h3 {
-  font-size: 1.35rem;
+.latnews-date {
+  margin-bottom: 0.5rem;
 }
 
 /* Markdown content */

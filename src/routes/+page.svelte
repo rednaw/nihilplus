@@ -1,7 +1,10 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { homePage, latestNews } from '#lib/content.ts';
-  import { sitePath } from '#lib/site-config.ts';
+  import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
 </script>
+
+<SeoHead title={SITE_TITLE} description={homePage.bodyHtml} path="/" />
 
 <section class="band title-band">
   <h1>{homePage.heading}</h1>
@@ -20,14 +23,14 @@
   <div class="grid-3">
     {#each latestNews as item (item.slug)}
       <article class="latnews">
-        <a class="latnews-card-link" href={sitePath('/news/')}>
-          <h4>{item.formattedDate}</h4>
-          <hr />
-          <h3>{@html item.titleHtml}</h3>
-          {#if item.bodyHtml}
-            <div class="markdown-body">{@html item.bodyHtml}</div>
-          {/if}
-        </a>
+        <h3>
+          <a class="latnews-card-link" href={sitePath('/news/')}>{@html item.titleHtml}</a>
+        </h3>
+        <p class="latnews-date">{item.formattedDate}</p>
+        <hr />
+        {#if item.bodyHtml}
+          <div class="markdown-body">{@html item.bodyHtml}</div>
+        {/if}
         {#if item.url}
           <p>
             <a

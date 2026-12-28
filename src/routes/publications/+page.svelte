@@ -1,7 +1,7 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/SeoHead.svelte';
   import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
   import { publicationsByYear, publicationsPage } from '#lib/content.ts';
-  import { SITE_TITLE } from '#lib/site-config.ts';
 
   let copiedKey = $state<string | null>(null);
 
@@ -49,9 +49,7 @@
   }
 </script>
 
-<svelte:head>
-  <title>Publications — {SITE_TITLE}</title>
-</svelte:head>
+<SeoHead title="Publications" description={publicationsPage.bodyHtml} path="/publications/" />
 
 <section class="band title-band publications-band">
   <h1>{publicationsPage.heading}</h1>
