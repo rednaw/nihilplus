@@ -10,7 +10,7 @@ columns:
       University of Amsterdam\
       *Email:* M.D.Aloni[at]uva[dot]nl
 
-      **Web** [https://www.marialoni.org](https://www.marialoni.org)
+      **Web** [Maria Aloni's website](https://www.marialoni.org)
   - label: Philosophy
     content: |-
       **Philosophy**\

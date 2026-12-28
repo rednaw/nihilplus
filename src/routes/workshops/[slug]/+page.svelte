@@ -60,7 +60,9 @@
   {#if workshop.zoomUrl}
     <p>
       Zoom link:
-      <a href={workshop.zoomUrl} target="_blank" rel="noopener noreferrer">{workshop.zoomUrl}</a>
+      <a href={workshop.zoomUrl} target="_blank" rel="noopener noreferrer">
+        {workshop.title} Zoom meeting
+      </a>
     </p>
   {/if}
 
@@ -78,7 +80,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Register here
+          Register for {workshop.title}
         </a>
       </p>
     {/if}
@@ -144,7 +146,7 @@
                   {#if row.linkUrl}
                     <em>
                       <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                        {row.title}
+                        {row.title}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
                       </a>
                     </em>
                   {:else}
@@ -175,8 +177,10 @@
 {#if workshop.posterUrl}
   <section class="band tight-vertical prose">
     <p>
-      You will find the poster of the event
-      <a href={workshop.posterUrl} target="_blank" rel="noopener noreferrer">here</a>.
+      Poster:
+      <a href={workshop.posterUrl} target="_blank" rel="noopener noreferrer">
+        {workshop.title} poster
+      </a>
     </p>
   </section>
 {/if}

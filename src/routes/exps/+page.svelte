@@ -26,16 +26,18 @@
         {#if exp.slides || exp.paper || exp.directory}
           <p>
             {#if exp.slides}
-              <a href={exp.slides} target="_blank" rel="noopener noreferrer">Slides</a>
+              <a href={exp.slides} target="_blank" rel="noopener noreferrer">
+                Slides: {exp.name}
+              </a>
             {/if}
             {#if exp.paper}
               {#if exp.slides} | {/if}
-              <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper</a>
+              <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper: {exp.name}</a>
             {/if}
             {#if exp.directory}
               {#if exp.slides || exp.paper} | {/if}
               <a href={exp.directory} target="_blank" rel="noopener noreferrer">
-                Data and Analysis
+                Data and analysis: {exp.name}
               </a>
             {/if}
           </p>
@@ -52,7 +54,7 @@
               target={exp.moreIsExternal ? '_blank' : undefined}
               rel={exp.moreIsExternal ? 'noopener noreferrer' : undefined}
             >
-              See more
+              {exp.name}
             </a>
           </p>
         {/if}

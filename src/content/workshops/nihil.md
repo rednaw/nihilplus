@@ -146,4 +146,4 @@ The workshop dinner will be held at [Indrapura](https://www.indrapura.nl/).
 
 ### Jeroen Groenendijk Memorial
 
-On Thursday 1 February from 17.00-19.00 there will be an event commemorating Jeroen Groenendijk, who suddenly passed away on the 17th of October 2023. Jeroen has made groundbreaking contributions to formal semantics, including inspiring some of the core ideas behind the Nihil project. More information on this event will be posted [here](https://projects.illc.uva.nl/inquisitivesemantics/workshops/2023-groenendijk-memorial.html).
+On Thursday 1 February from 17.00-19.00 there will be an event commemorating Jeroen Groenendijk, who suddenly passed away on the 17th of October 2023. Jeroen has made groundbreaking contributions to formal semantics, including inspiring some of the core ideas behind the Nihil project. More information on this event will be posted on the [Jeroen Groenendijk memorial page](https://projects.illc.uva.nl/inquisitivesemantics/workshops/2023-groenendijk-memorial.html).

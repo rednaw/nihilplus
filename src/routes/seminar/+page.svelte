@@ -1,6 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { allSeminars, seminarPage } from '#lib/content.ts';
+  import { plainText } from '#lib/seo.ts';
 
   const now = Date.now();
   const upcomingSeminars = allSeminars.filter((s) => s.timestamp > now);
@@ -37,7 +38,11 @@
       <hr />
       <h4><em>{@html sem.titleHtml}</em></h4>
       {#if sem.slidesUrl}
-        <p><a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a></p>
+        <p>
+          <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">
+            Slides: {plainText(sem.titleHtml)}
+          </a>
+        </p>
       {/if}
       {#if sem.abstractHtml}
         <div class="markdown-body">{@html sem.abstractHtml}</div>
@@ -66,7 +71,11 @@
         <hr />
         <h4><em>{@html sem.titleHtml}</em></h4>
         {#if sem.slidesUrl}
-          <p><a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a></p>
+          <p>
+            <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">
+              Slides: {plainText(sem.titleHtml)}
+            </a>
+          </p>
         {/if}
         {#if sem.abstractHtml}
           <div class="markdown-body">{@html sem.abstractHtml}</div>
@@ -81,8 +90,12 @@
   <section class="band">
     <h3>{seminarPage.mailingList.heading}</h3>
     <div class="btn-group">
-      <a class="btn-light" href={seminarPage.mailingList.subscribeHref}>Subscribe</a>
-      <a class="btn-light" href={seminarPage.mailingList.unsubscribeHref}>Unsubscribe</a>
+      <a class="btn-light" href={seminarPage.mailingList.subscribeHref}>
+        Subscribe to the {seminarPage.mailingList.name} mailing list
+      </a>
+      <a class="btn-light" href={seminarPage.mailingList.unsubscribeHref}>
+        Unsubscribe from the {seminarPage.mailingList.name} mailing list
+      </a>
     </div>
   </section>
 {/if}

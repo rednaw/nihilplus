@@ -89,22 +89,22 @@
             <div class="pub-actions">
               {#if entry.urlPaper}
                 <a class="pub-pill" href={entry.urlPaper} target="_blank" rel="noopener noreferrer">
-                  Paper
+                  Paper: {entry.title}
                 </a>
               {/if}
               {#if entry.urlLink}
                 <a class="pub-pill" href={entry.urlLink} target="_blank" rel="noopener noreferrer">
-                  Link
+                  Link: {entry.title}
                 </a>
               {/if}
               {#if entry.urlSlides}
                 <a class="pub-pill" href={entry.urlSlides} target="_blank" rel="noopener noreferrer">
-                  Slides
+                  Slides: {entry.title}
                 </a>
               {/if}
               {#if entry.doi}
                 <a class="pub-pill" href={entry.doi} target="_blank" rel="noopener noreferrer">
-                  DOI
+                  DOI: {entry.title}
                 </a>
               {/if}
               {#if entry.abstract}

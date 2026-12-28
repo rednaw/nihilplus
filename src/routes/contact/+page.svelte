@@ -39,8 +39,12 @@
   <section class="band">
     <h3>{contactPage.mailingList.heading}</h3>
     <div class="btn-group">
-      <a class="btn-light" href={contactPage.mailingList.subscribeHref}>Subscribe</a>
-      <a class="btn-light" href={contactPage.mailingList.unsubscribeHref}>Unsubscribe</a>
+      <a class="btn-light" href={contactPage.mailingList.subscribeHref}>
+        Subscribe to the {contactPage.mailingList.name} mailing list
+      </a>
+      <a class="btn-light" href={contactPage.mailingList.unsubscribeHref}>
+        Unsubscribe from the {contactPage.mailingList.name} mailing list
+      </a>
     </div>
   </section>
 {/if}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { metaDescription } from './seo.ts';
+import { metaDescription, plainText } from './seo.ts';
 
 describe('metaDescription', () => {
   it('strips tags and collapses whitespace', () => {
@@ -17,5 +17,13 @@ describe('metaDescription', () => {
     const description = metaDescription(source);
     expect(description.endsWith('…')).toBe(true);
     expect(description.length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe('plainText', () => {
+  it('returns title text without markup', () => {
+    expect(plainText('Relevant <strong>S</strong> is Undecidable')).toBe(
+      'Relevant S is Undecidable'
+    );
   });
 });

@@ -1,6 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { homePage, latestNews } from '#lib/content.ts';
+  import { plainText } from '#lib/seo.ts';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
 </script>
 
@@ -38,7 +39,7 @@
               target={item.isExternal ? '_blank' : undefined}
               rel={item.isExternal ? 'noopener noreferrer' : undefined}
             >
-              See more
+              {plainText(item.titleHtml)}
             </a>
           </p>
         {/if}
