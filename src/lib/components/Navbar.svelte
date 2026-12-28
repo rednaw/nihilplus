@@ -61,7 +61,7 @@
             href={sitePath('/publications/')}
             onclick={closeMenus}
           >
-            Results
+            Publications
           </a>
         </li>
         <li class="nav-item">

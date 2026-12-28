@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { allWorkshops, getWorkshopBySlug } from '#lib/content.ts';
+import { allWorkshops, getWorkshopBySlug, workshopIsPast } from '#lib/content.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () =>
@@ -10,5 +10,5 @@ export const load: PageServerLoad = ({ params }) => {
   if (!workshop) {
     error(404, `Workshop not found: ${params.slug}`);
   }
-  return { workshop };
+  return { workshop, past: workshopIsPast(workshop.date) };
 };

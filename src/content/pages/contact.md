@@ -29,5 +29,5 @@ columns:
       *Tel:* +31 20 5254537
 mailing_list_heading: 'Mailing list:'
 mailing_list_email: s.b.knudstorp@uva.nl
-mailing_list_name: NihiL Seminar
+mailing_list_name: NihilPlus Seminar
 ---

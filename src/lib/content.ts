@@ -405,14 +405,19 @@ function parseMailingList(data: Record<string, unknown>): MailingListInfo | null
   const heading = asString(data.mailing_list_heading) || 'Mailing list:';
   const name = asString(data.mailing_list_name) || 'the seminar';
   const subBody = `I would like to subscribe to the mailing list of the ${name}.`;
-  const unsubBody = `I would like to unsubscribe the mailing list of the ${name}.`;
+  const unsubBody = `I would like to unsubscribe from the mailing list of the ${name}.`;
   return {
     heading,
     email,
     name,
     subscribeHref: `mailto:${email}?subject=${encodeURIComponent('Subscribe to the mailing list.')}&body=${encodeURIComponent(subBody)}`,
-    unsubscribeHref: `mailto:${email}?subject=${encodeURIComponent('Unsubscribe the mailing list.')}&body=${encodeURIComponent(unsubBody)}`
+    unsubscribeHref: `mailto:${email}?subject=${encodeURIComponent('Unsubscribe from the mailing list.')}&body=${encodeURIComponent(unsubBody)}`
   };
+}
+
+/** True when a date-only workshop start (`YYYY-MM-DD`) is before today's UTC date. */
+export function workshopIsPast(dateIso: string, todayIso = new Date().toISOString().slice(0, 10)): boolean {
+  return Boolean(dateIso) && dateIso < todayIso;
 }
 
 export const homePage: PageIntroContent = {

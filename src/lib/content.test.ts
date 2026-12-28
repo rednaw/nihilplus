@@ -22,7 +22,8 @@ import {
   peoplePage,
   publicationsByYear,
   publicationsPage,
-  seminarPage
+  seminarPage,
+  workshopIsPast
 } from './content.ts';
 import { SITE_BASE } from './site-config.ts';
 
@@ -65,6 +66,13 @@ describe('content collections', () => {
     expect(contactPage.columnsHtml.length).toBeGreaterThan(0);
     expect(contactPage.mailingList?.subscribeHref).toContain('mailto:');
     expect(seminarPage.mailingList?.subscribeHref).toContain('mailto:');
+    expect(decodeURIComponent(contactPage.mailingList?.unsubscribeHref ?? '')).toContain(
+      'unsubscribe from the mailing list'
+    );
+    expect(decodeURIComponent(seminarPage.mailingList?.unsubscribeHref ?? '')).toContain(
+      'unsubscribe from the mailing list'
+    );
+    expect(peoplePage.heading).toBe('NihilPlus People');
     expect(allNews.length).toBeGreaterThan(0);
     expect(latestNews).toEqual(allNews.slice(0, 3));
     expect(allSeminars.length).toBeGreaterThan(0);
@@ -276,6 +284,13 @@ describe('content collections', () => {
     }
   });
 
+  it('treats a workshop as past only after its start date', () => {
+    expect(workshopIsPast('2024-01-31', '2026-12-28')).toBe(true);
+    expect(workshopIsPast('2026-12-28', '2026-12-28')).toBe(false);
+    expect(workshopIsPast('2027-01-15', '2026-12-28')).toBe(false);
+    expect(workshopIsPast('', '2026-12-28')).toBe(false);
+  });
+
   it('rejects unknown role, sponsor, and schedule-row values with the file name', () => {
     expect(asPersonRole('main', 'people/a.md')).toBe('main');
     expect(asSponsorVariant('', 'exps/a.md')).toBe('none');
@@ -331,7 +346,7 @@ describe('content collections', () => {
       collections: Array<{
         name: string;
         folder?: string;
-        files?: Array<{ file: string }>;
+        files?: Array<{ name?: string; file: string; format?: string }>;
         fields?: unknown[];
       }>;
     };
@@ -343,7 +358,23 @@ describe('content collections', () => {
 
     const collectionNames = cfg.collections.map((c) => c.name);
     expect(collectionNames).toEqual(
-      expect.arrayContaining(['news', 'seminars', 'experiments', 'workshops', 'people', 'pages'])
+      expect.arrayContaining([
+        'news',
+        'seminars',
+        'experiments',
+        'workshops',
+        'people',
+        'publications',
+        'pages'
+      ])
+    );
+    const pubCol = cfg.collections.find((c) => c.name === 'publications');
+    expect(pubCol?.files).toContainEqual(
+      expect.objectContaining({
+        name: 'papers',
+        file: 'src/content/papers.bib',
+        format: 'raw'
+      })
     );
 
     function checkMediaFolders(fields: unknown[] | undefined) {

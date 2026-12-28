@@ -9,6 +9,7 @@
 
   let { data }: Props = $props();
   const workshop = $derived(data.workshop);
+  const past = $derived(data.past);
 
   let selectedDayKey = $state<string | null>(null);
   const activeDay = $derived(
@@ -57,7 +58,7 @@
   {#if workshop.locationHtml}
     <p>{@html workshop.locationHtml}</p>
   {/if}
-  {#if workshop.zoomUrl}
+  {#if workshop.zoomUrl && !past}
     <p>
       Zoom link:
       <a href={workshop.zoomUrl} target="_blank" rel="noopener noreferrer">
@@ -66,7 +67,7 @@
     </p>
   {/if}
 
-  {#if workshop.registrationUrl || workshop.registrationNoteHtml}
+  {#if !past && (workshop.registrationUrl || workshop.registrationNoteHtml)}
     <hr />
     <h2 class="section-heading">Registration</h2>
     {#if workshop.registrationNoteHtml}
