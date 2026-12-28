@@ -1,11 +1,42 @@
 /// <reference types="vitest/config" />
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import { parseBibtexWithDiagnostics } from './src/lib/bibtex.ts';
 import { parseFrontmatter } from './src/lib/frontmatter.ts';
 import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './src/lib/markdown.ts';
 import { SITE_BASE } from './src/lib/site-config.ts';
+
+const ADMIN_CMS_PATH = `${SITE_BASE}/admin/cms.js`;
+
+/** Serve the unbundled admin entry at `/admin/cms.js` during `vite dev`. */
+function adminCmsDevPlugin(): Plugin {
+  return {
+    name: 'admin-cms-dev',
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url?.split('?')[0];
+        if (url === `${SITE_BASE}/admin` || url === `${SITE_BASE}/admin/`) {
+          req.url = `${SITE_BASE}/admin/index.html`;
+          next();
+          return;
+        }
+        if (url !== ADMIN_CMS_PATH) {
+          next();
+          return;
+        }
+        try {
+          const transformed = await server.transformRequest('/src/admin/main.ts');
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/javascript');
+          res.end(transformed?.code ?? '');
+        } catch (err) {
+          next(err);
+        }
+      });
+    }
+  };
+}
 
 /** Turn `src/content/**\/*.md` imports into pre-rendered `{ data, body, bodyHtml, ... }` at build time. */
 function contentMarkdownPlugin(): Plugin {
@@ -83,6 +114,7 @@ function bibtexDataPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [
+    adminCmsDevPlugin(),
     contentMarkdownPlugin(),
     bibtexDataPlugin(),
     sveltekit({

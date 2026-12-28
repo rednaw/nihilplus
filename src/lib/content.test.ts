@@ -304,10 +304,7 @@ describe('content collections', () => {
     const configPath = resolve(repoRoot, 'static/admin/config.yml');
     expect(existsSync(configPath)).toBe(true);
     const adminHtml = readFileSync(resolve(repoRoot, 'static/admin/index.html'), 'utf8');
-    expect(adminHtml).toMatch(
-      /cdn\.jsdelivr\.net\/npm\/@sveltia\/cms@\d+\.\d+\.\d+\/dist\/sveltia-cms\.js/
-    );
-    expect(adminHtml).not.toContain('cdn.jsdelivr.net/npm/@sveltia/cms/dist/sveltia-cms.js');
+    expect(adminHtml).toContain('src="./cms.js"');
     const appHtml = readFileSync(resolve(repoRoot, 'src/app.html'), 'utf8');
     expect(appHtml).not.toContain('computer-modern-web-font');
     expect(appHtml).not.toContain('cdn.jsdelivr.net/gh/');
@@ -320,11 +317,12 @@ describe('content collections', () => {
       devDependencies?: Record<string, string>;
     };
     expect(pkg.devDependencies?.['computer-modern']).toMatch(/^\^?\d+\.\d+\.\d+$/);
+    expect(pkg.devDependencies?.['@sveltia/cms']).toMatch(/^\^?\d+\.\d+\.\d+$/);
     const renovate = JSON.parse(readFileSync(resolve(repoRoot, 'renovate.json'), 'utf8')) as {
       customManagers?: Array<{ matchStrings?: string[] }>;
     };
     const renovatePatterns = (renovate.customManagers ?? []).flatMap((m) => m.matchStrings ?? []);
-    expect(renovatePatterns.some((p) => p.includes('@sveltia/cms'))).toBe(true);
+    expect(renovatePatterns.some((p) => p.includes('@sveltia/cms'))).toBe(false);
     expect(renovatePatterns.some((p) => p.includes('computer-modern-web-font'))).toBe(false);
 
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {

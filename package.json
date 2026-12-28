@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node --experimental-strip-types scripts/optimize-site-images.ts build",
+    "build": "vite build && vite build --config vite.admin.config.ts && node --experimental-strip-types scripts/optimize-site-images.ts build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -25,6 +25,7 @@
     "@sveltejs/adapter-static": "^4.0.2",
     "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@sveltia/cms": "^5.26.1",
     "@types/katex": "^0.16.8",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",

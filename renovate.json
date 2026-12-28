@@ -13,25 +13,7 @@
     "enabled": true,
     "schedule": ["at any time"]
   },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Pinned @sveltia/cms jsDelivr URL in admin",
-      "managerFilePatterns": ["/^static/admin/index\\.html$/"],
-      "matchStrings": [
-        "cdn\\.jsdelivr\\.net/npm/(?<depName>@sveltia/cms)@(?<currentValue>[^/\"'\\s?#]+)"
-      ],
-      "datasourceTemplate": "npm",
-      "versioningTemplate": "npm"
-    }
-  ],
   "packageRules": [
-    {
-      "description": "Sveltia CMS CDN pin — review release notes before merge",
-      "matchPackageNames": ["@sveltia/cms"],
-      "groupName": "sveltia cms",
-      "automerge": false
-    },
     {
       "description": "SvelteKit stack",
       "matchManagers": ["npm"],

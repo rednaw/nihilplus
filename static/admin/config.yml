@@ -406,6 +406,19 @@ collections:
         widget: string
         required: false
 
+  - name: publications
+    label: Publications
+    files:
+      - name: papers
+        label: papers.bib
+        file: src/content/papers.bib
+        format: raw
+        fields:
+          - name: body
+            label: BibTeX
+            widget: code
+            output_code_only: true
+
   - name: pages
     label: Pages
     files:

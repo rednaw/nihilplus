@@ -1,6 +1,6 @@
 {
   "extends": "$app/tsconfig",
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "vite.config.ts", "vite.admin.config.ts"],
   "compilerOptions": {
     "sourceMap": true,
     "strict": true,
