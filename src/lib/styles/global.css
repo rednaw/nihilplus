@@ -589,7 +589,12 @@ hr {
 }
 
 .schedule-table .break-tr {
-  background-color: rgb(141, 136, 136);
+  background-color: rgb(118, 114, 114);
+}
+
+.schedule-table a,
+.schedule-table a:hover {
+  color: inherit;
 }
 
 /* Publications */
