@@ -32,7 +32,7 @@ export function sitePath(path: string, base = SITE_BASE): string {
   return `${base}${clean}`;
 }
 
-/** Resolve a static asset path (e.g. `assets/images/maloni.jpg`) under SITE_BASE. */
+/** Resolve a static asset path (e.g. `assets/images/photo.jpg`) under SITE_BASE. */
 export function assetPath(path: string, base = SITE_BASE): string {
   if (!path) return '';
   if (/^(https?:\/\/|mailto:)/i.test(path)) return path;

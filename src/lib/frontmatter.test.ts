@@ -28,8 +28,8 @@ describe('parseFrontmatter', () => {
       data: {},
       body: 'Just body'
     });
-    expect(parseFrontmatter('---\nname: Maria\n---\n')).toEqual({
-      data: { name: 'Maria' },
+    expect(parseFrontmatter('---\nname: Alice\n---\n')).toEqual({
+      data: { name: 'Alice' },
       body: ''
     });
     expect(parseFrontmatter('Plain markdown only')).toEqual({

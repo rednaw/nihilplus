@@ -8,12 +8,12 @@ import { optimizeSiteImages, rewriteImageReferences } from './optimize-site-imag
 describe('rewriteImageReferences', () => {
   it('rewrites jpg and png asset paths and leaves the favicon', () => {
     const input =
-      '<img src="/nihilplus/assets/images/maloni.jpg"><link href="/nihilplus/assets/images/favicon.jpg">';
+      '<img src="/nihilplus/assets/images/portrait.jpg"><link href="/nihilplus/assets/images/favicon.jpg">';
     const { text, count } = rewriteImageReferences(input, [
-      { fromRel: 'assets/images/maloni.jpg', toRel: 'assets/images/maloni.webp' }
+      { fromRel: 'assets/images/portrait.jpg', toRel: 'assets/images/portrait.webp' }
     ]);
     expect(count).toBe(1);
-    expect(text).toContain('assets/images/maloni.webp');
+    expect(text).toContain('assets/images/portrait.webp');
     expect(text).toContain('assets/images/favicon.jpg');
   });
 });
