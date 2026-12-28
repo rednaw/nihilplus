@@ -3,8 +3,6 @@
   import { publicationsByYear, publicationsPage } from '#lib/content.ts';
   import { SITE_TITLE } from '#lib/site-config.ts';
 
-  let openAbstract = $state<Record<string, boolean>>({});
-  let openBibtex = $state<Record<string, boolean>>({});
   let copiedKey = $state<string | null>(null);
 
   function primaryUrl(entry: PublicationEntry): string {
@@ -112,37 +110,19 @@
                 </a>
               {/if}
               {#if entry.abstract}
-                <button
-                  class="pub-pill"
-                  type="button"
-                  aria-expanded={Boolean(openAbstract[entry.key])}
-                  onclick={() => (openAbstract[entry.key] = !openAbstract[entry.key])}
-                >
-                  Abstract
-                </button>
+                <details class="pub-details">
+                  <summary class="pub-pill">Abstract</summary>
+                  <div class="pub-abstract markdown-body">{@html entry.abstractHtml}</div>
+                </details>
               {/if}
-              <button
-                class="pub-pill"
-                type="button"
-                aria-expanded={Boolean(openBibtex[entry.key])}
-                onclick={() => (openBibtex[entry.key] = !openBibtex[entry.key])}
-              >
-                BibTeX
-              </button>
-              {#if openBibtex[entry.key]}
+              <details class="pub-details">
+                <summary class="pub-pill">BibTeX</summary>
                 <button class="pub-pill" type="button" onclick={() => copyBibtex(entry)}>
                   {copiedKey === entry.key ? 'Copied' : 'Copy'}
                 </button>
-              {/if}
+                <pre class="pub-bibtex">{entry.raw}</pre>
+              </details>
             </div>
-
-            {#if entry.abstractHtml && openAbstract[entry.key]}
-              <div class="pub-abstract markdown-body">{@html entry.abstractHtml}</div>
-            {/if}
-
-            {#if openBibtex[entry.key]}
-              <pre class="pub-bibtex">{entry.raw}</pre>
-            {/if}
           </li>
         {/each}
       </ul>

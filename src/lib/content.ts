@@ -222,47 +222,119 @@ export function asRowKind(value: unknown, filePath: string): ScheduleRowKind {
   unknownValue(filePath, 'schedule row kind', asString(value) || '(missing)', 'talk, break, session, or other');
 }
 
-function parseDateValue(raw: unknown): { iso: string; timestamp: number; hasTime: boolean } {
+const SEMINAR_TIME_ZONE = 'Europe/Amsterdam';
+
+function tzOffsetMs(instant: number, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  }).formatToParts(new Date(instant));
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value);
+  const asUtc = Date.UTC(
+    value('year'),
+    value('month') - 1,
+    value('day'),
+    value('hour'),
+    value('minute'),
+    value('second')
+  );
+  return asUtc - instant;
+}
+
+function zonedLocalToUtcMs(
+  year: number,
+  month: number,
+  day: number,
+  hour: number,
+  minute: number,
+  timeZone: string
+): number {
+  const utcGuess = Date.UTC(year, month - 1, day, hour, minute);
+  const first = utcGuess - tzOffsetMs(utcGuess, timeZone);
+  return utcGuess - tzOffsetMs(first, timeZone);
+}
+
+function parseDateValue(
+  raw: unknown,
+  timeZone?: string
+): {
+  iso: string;
+  timestamp: number;
+  hasTime: boolean;
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+} {
+  const empty = {
+    iso: '',
+    timestamp: 0,
+    hasTime: false,
+    year: 0,
+    month: 0,
+    day: 0,
+    hour: 0,
+    minute: 0
+  };
   if (raw instanceof Date) {
     return {
       iso: raw.toISOString(),
       timestamp: raw.getTime(),
-      hasTime: raw.getUTCHours() !== 0 || raw.getUTCMinutes() !== 0
+      hasTime: raw.getUTCHours() !== 0 || raw.getUTCMinutes() !== 0,
+      year: raw.getUTCFullYear(),
+      month: raw.getUTCMonth() + 1,
+      day: raw.getUTCDate(),
+      hour: raw.getUTCHours(),
+      minute: raw.getUTCMinutes()
     };
   }
   const str = asString(raw);
   const match = str.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
   if (!match) {
-    return { iso: str, timestamp: 0, hasTime: false };
+    return { ...empty, iso: str };
   }
-  const [, y, m, d, hh, mm] = match;
-  const hasTime = Boolean(hh && mm);
-  const ts = Date.UTC(
-    Number(y),
-    Number(m) - 1,
-    Number(d),
-    hasTime ? Number(hh) : 0,
-    hasTime ? Number(mm) : 0
-  );
-  return { iso: str, timestamp: ts, hasTime };
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hasTime = Boolean(match[4] && match[5]);
+  const hour = hasTime ? Number(match[4]) : 0;
+  const minute = hasTime ? Number(match[5]) : 0;
+  const timestamp = timeZone
+    ? zonedLocalToUtcMs(year, month, day, hour, minute, timeZone)
+    : Date.UTC(year, month - 1, day, hour, minute);
+  return { iso: str, timestamp, hasTime, year, month, day, hour, minute };
 }
 
 function formatDate(
   raw: unknown,
-  includeTime = false
+  includeTime = false,
+  timeZone?: string
 ): { timestamp: number; formatted: string; iso: string } {
-  const { iso, timestamp, hasTime } = parseDateValue(raw);
-  if (!timestamp) return { timestamp: 0, formatted: iso, iso };
-  const d = new Date(timestamp);
-  const day = d.getUTCDate();
-  const month = MONTHS[d.getUTCMonth()];
-  const year = d.getUTCFullYear();
+  const parsed = parseDateValue(raw, timeZone);
+  if (!parsed.timestamp) return { timestamp: 0, formatted: parsed.iso, iso: parsed.iso };
+  const month = MONTHS[parsed.month - 1];
   if (includeTime) {
-    const hh = String(hasTime ? d.getUTCHours() : 0).padStart(2, '0');
-    const mm = String(hasTime ? d.getUTCMinutes() : 0).padStart(2, '0');
-    return { timestamp, formatted: `${day} ${month} ${year} ${hh}:${mm}`, iso };
+    const hh = String(parsed.hasTime ? parsed.hour : 0).padStart(2, '0');
+    const mm = String(parsed.hasTime ? parsed.minute : 0).padStart(2, '0');
+    return {
+      timestamp: parsed.timestamp,
+      formatted: `${parsed.day} ${month} ${parsed.year} ${hh}:${mm}`,
+      iso: parsed.iso
+    };
   }
-  return { timestamp, formatted: `${day} ${month} ${year}`, iso };
+  return {
+    timestamp: parsed.timestamp,
+    formatted: `${parsed.day} ${month} ${parsed.year}`,
+    iso: parsed.iso
+  };
 }
 
 function resolveMaybeAsset(raw: string | null | undefined): string {
@@ -400,7 +472,7 @@ export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
 export const allSeminars: SeminarItem[] = Object.entries(rawSeminarDocs)
   .map(([filePath, { data, bodyHtml, titleHtml, locationHtml }]) => {
-    const { timestamp, formatted, iso } = formatDate(data.date, true);
+    const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
     return {
       slug: slugFromPath(filePath),
       date: iso,

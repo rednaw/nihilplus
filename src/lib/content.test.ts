@@ -96,6 +96,15 @@ describe('content collections', () => {
     }
   });
 
+  it('treats seminar clock times as Europe/Amsterdam', () => {
+    const winter = allSeminars.find((s) => s.date === '2026-11-13 16:00');
+    const summer = allSeminars.find((s) => s.date === '2026-06-22 16:00');
+    expect(winter?.formattedDate).toBe('13 November 2026 16:00');
+    expect(summer?.formattedDate).toBe('22 June 2026 16:00');
+    expect(winter?.timestamp).toBe(Date.UTC(2026, 10, 13, 15, 0));
+    expect(summer?.timestamp).toBe(Date.UTC(2026, 5, 22, 14, 0));
+  });
+
   it('validates people fields and orders main -> collaborator -> alumni, sorted by lastname', () => {
     const roleOrder = { main: 0, collaborator: 1, alumni: 2 };
     for (const person of allPeople) {

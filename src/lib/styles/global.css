@@ -461,6 +461,14 @@ hr {
 }
 
 /* Seminar past toggle */
+.past-meetings > summary {
+  list-style: none;
+}
+
+.past-meetings > summary::-webkit-details-marker {
+  display: none;
+}
+
 .past-toggle {
   display: inline-flex;
   align-items: center;
@@ -486,7 +494,7 @@ hr {
   transition: transform 0.2s ease;
 }
 
-.chevron.open {
+.past-meetings[open] .chevron {
   transform: rotate(90deg);
 }
 
@@ -613,6 +621,28 @@ hr {
 .pub-pill:hover {
   background: #e9f2ff;
   text-decoration: none;
+}
+
+.pub-details {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.pub-details > summary {
+  list-style: none;
+}
+
+.pub-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pub-details[open] {
+  display: block;
+  flex-basis: 100%;
+}
+
+.pub-details[open] > .pub-pill {
+  margin-top: 0.35rem;
 }
 
 .pub-abstract {

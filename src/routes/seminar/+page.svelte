@@ -5,8 +5,6 @@
   const now = Date.now();
   const upcomingSeminars = allSeminars.filter((s) => s.timestamp > now);
   const pastSeminars = allSeminars.filter((s) => s.timestamp <= now).reverse();
-
-  let pastOpen = $state(false);
 </script>
 
 <svelte:head>
@@ -28,49 +26,40 @@
   <hr />
 </section>
 
-{#each upcomingSeminars as sem (sem.date + sem.author)}
-  <article class="band">
-    <h4><strong>{sem.author}</strong></h4>
-    <h4>{sem.formattedDate}</h4>
-    <h5>{@html sem.locationHtml}</h5>
-    <hr />
-    <h4><em>{@html sem.titleHtml}</em></h4>
-    {#if sem.slidesUrl}
-      <p><a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a></p>
-    {/if}
-    {#if sem.abstractHtml}
-      <div class="markdown-body">{@html sem.abstractHtml}</div>
-    {/if}
-  </article>
-{/each}
+{#if upcomingSeminars.length === 0}
+  <section class="band">
+    <p>Nothing scheduled.</p>
+  </section>
+{:else}
+  {#each upcomingSeminars as sem (sem.date + sem.author)}
+    <article class="band">
+      <h4><strong>{sem.author}</strong></h4>
+      <h4>{sem.formattedDate}</h4>
+      <h5>{@html sem.locationHtml}</h5>
+      <hr />
+      <h4><em>{@html sem.titleHtml}</em></h4>
+      {#if sem.slidesUrl}
+        <p><a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a></p>
+      {/if}
+      {#if sem.abstractHtml}
+        <div class="markdown-body">{@html sem.abstractHtml}</div>
+      {/if}
+    </article>
+  {/each}
+{/if}
 
 <section class="band past-band">
-  <button
-    class="past-toggle"
-    type="button"
-    aria-expanded={pastOpen}
-    aria-controls="past-meetings"
-    onclick={() => (pastOpen = !pastOpen)}
-  >
-    <h2>
-      Past Meetings
-      <svg
-        class={['chevron', pastOpen && 'open']}
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          d="M5.5 3.5a.75.75 0 0 1 1.28-.53l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06L9.69 8 5.72 4.03A.75.75 0 0 1 5.5 3.5z"
-        />
-      </svg>
-    </h2>
-  </button>
-  <hr />
-</section>
-
-{#if pastOpen}
-  <div id="past-meetings">
+  <details class="past-meetings">
+    <summary class="past-toggle">
+      <h2>
+        Past Meetings
+        <svg class="chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path
+            d="M5.5 3.5a.75.75 0 0 1 1.28-.53l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06L9.69 8 5.72 4.03A.75.75 0 0 1 5.5 3.5z"
+          />
+        </svg>
+      </h2>
+    </summary>
     {#each pastSeminars as sem (sem.date + sem.author)}
       <article class="band">
         <h4><strong>{sem.author}</strong></h4>
@@ -86,8 +75,9 @@
         {/if}
       </article>
     {/each}
-  </div>
-{/if}
+  </details>
+  <hr />
+</section>
 
 {#if seminarPage.mailingList}
   <section class="band">
