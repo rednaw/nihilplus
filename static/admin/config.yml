@@ -413,6 +413,8 @@ collections:
         label: papers.bib
         file: src/content/papers.bib
         format: raw
+        editor:
+          preview: false
         fields:
           - name: body
             label: BibTeX
