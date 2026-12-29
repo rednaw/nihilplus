@@ -228,7 +228,7 @@ export function asRowKind(value: unknown, filePath: string): ScheduleRowKind {
   unknownValue(filePath, 'schedule row kind', asString(value) || '(missing)', 'talk, break, session, or other');
 }
 
-const SEMINAR_TIME_ZONE = 'Europe/Amsterdam';
+export const SEMINAR_TIME_ZONE = 'Europe/Amsterdam';
 
 function tzOffsetMs(instant: number, timeZone: string): number {
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -319,7 +319,7 @@ function parseDateValue(
   return { iso: str, timestamp, hasTime, year, month, day, hour, minute };
 }
 
-function formatDate(
+export function formatDate(
   raw: unknown,
   includeTime = false,
   timeZone?: string
@@ -351,7 +351,7 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
   return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
 }
 
-function parseEmbeds(raw: unknown): EmbedItem[] {
+export function parseEmbeds(raw: unknown): EmbedItem[] {
   if (!Array.isArray(raw)) return [];
   const embeds: EmbedItem[] = [];
   for (const item of raw) {
@@ -369,7 +369,7 @@ function parseEmbeds(raw: unknown): EmbedItem[] {
   return embeds;
 }
 
-function parseWorkshopDays(raw: unknown, filePath: string): WorkshopScheduleDay[] {
+export function parseWorkshopDays(raw: unknown, filePath: string): WorkshopScheduleDay[] {
   if (!Array.isArray(raw)) return [];
   const days: WorkshopScheduleDay[] = [];
   for (let i = 0; i < raw.length; i++) {
@@ -405,7 +405,7 @@ function parseWorkshopDays(raw: unknown, filePath: string): WorkshopScheduleDay[
   return days;
 }
 
-function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
+export function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
   const email = asString(data.mailing_list_email);
   if (!email) return null;
   const heading = asString(data.mailing_list_heading) || 'Mailing list:';
@@ -465,49 +465,59 @@ export const contactPage: ContactPageContent = {
   mailingList: parseMailingList(rawContactDoc.data)
 };
 
+export function newsItemFromDoc(
+  filePath: string,
+  { data, titleHtml, bodyHtml }: CompiledMarkdownDocument
+): NewsItem {
+  const { timestamp, formatted, iso } = formatDate(data.date, false);
+  const rawUrl = asString(data.url);
+  const isExternal = /^https?:\/\//i.test(rawUrl);
+  return {
+    slug: slugFromPath(filePath),
+    date: iso,
+    timestamp,
+    formattedDate: formatted,
+    title: asString(data.title),
+    titleHtml,
+    bodyHtml,
+    url: resolveMaybeAsset(rawUrl),
+    isExternal
+  };
+}
+
 export const allNews: NewsItem[] = Object.entries(rawNewsDocs)
-  .map(([filePath, { data, titleHtml, bodyHtml }]) => {
-    const { timestamp, formatted, iso } = formatDate(data.date, false);
-    const rawUrl = asString(data.url);
-    const isExternal = /^https?:\/\//i.test(rawUrl);
-    return {
-      slug: slugFromPath(filePath),
-      date: iso,
-      timestamp,
-      formattedDate: formatted,
-      title: asString(data.title),
-      titleHtml,
-      bodyHtml,
-      url: resolveMaybeAsset(rawUrl),
-      isExternal
-    };
-  })
+  .map(([filePath, doc]) => newsItemFromDoc(filePath, doc))
   .sort((a, b) => b.timestamp - a.timestamp);
 
 export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
+export function seminarItemFromDoc(
+  filePath: string,
+  { data, bodyHtml, titleHtml, locationHtml }: CompiledMarkdownDocument
+): SeminarItem {
+  const slug = slugFromPath(filePath);
+  const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
+  const days = parseWorkshopDays(data.days, filePath);
+  const hasSubpage = Boolean(bodyHtml || days.length > 0);
+  return {
+    slug,
+    date: iso,
+    timestamp,
+    formattedDate: formatted,
+    author: asString(data.author),
+    title: asString(data.title),
+    titleHtml,
+    locationHtml,
+    slidesUrl: resolveMaybeAsset(asString(data.slides)),
+    abstractHtml: bodyHtml,
+    hasSubpage,
+    moreUrl: hasSubpage ? sitePath(`/seminars/${slug}/`) : '',
+    days
+  };
+}
+
 export const allSeminars: SeminarItem[] = Object.entries(rawSeminarDocs)
-  .map(([filePath, { data, bodyHtml, titleHtml, locationHtml }]) => {
-    const slug = slugFromPath(filePath);
-    const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
-    const days = parseWorkshopDays(data.days, filePath);
-    const hasSubpage = Boolean(bodyHtml || days.length > 0);
-    return {
-      slug,
-      date: iso,
-      timestamp,
-      formattedDate: formatted,
-      author: asString(data.author),
-      title: asString(data.title),
-      titleHtml,
-      locationHtml,
-      slidesUrl: resolveMaybeAsset(asString(data.slides)),
-      abstractHtml: bodyHtml,
-      hasSubpage,
-      moreUrl: hasSubpage ? sitePath(`/seminars/${slug}/`) : '',
-      days
-    };
-  })
+  .map(([filePath, doc]) => seminarItemFromDoc(filePath, doc))
   .sort((a, b) => a.timestamp - b.timestamp);
 
 export const seminarPages: SeminarItem[] = allSeminars.filter((seminar) => seminar.hasSubpage);
@@ -538,37 +548,42 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
   })
   .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || byLastName(a, b));
 
+export function experimentItemFromDoc(
+  filePath: string,
+  { data, bodyHtml, summaryHtml }: CompiledMarkdownDocument
+): ExperimentItem {
+  const slug = slugFromPath(filePath);
+  const { timestamp, iso } = formatDate(data.date, false);
+  const name = asString(data.name);
+  const embeds = parseEmbeds(data.embeds);
+  const hasSubpage = Boolean(bodyHtml || embeds.length > 0);
+  const externalMore = asString(data.more_url);
+  const moreUrl = hasSubpage ? sitePath(`/experiments/${slug}/`) : resolveMaybeAsset(externalMore);
+  const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
+  return {
+    slug,
+    name,
+    date: iso,
+    timestamp,
+    authors: asString(data.authors),
+    slides: resolveMaybeAsset(asString(data.slides)),
+    paper: resolveMaybeAsset(asString(data.paper)),
+    directory: resolveMaybeAsset(asString(data.directory)),
+    summaryHtml,
+    moreUrl,
+    moreIsExternal,
+    hasSubpage,
+    pageTitle: asString(data.page_title) || name,
+    contactName: asString(data.contact_name),
+    contactEmail: asString(data.contact_email),
+    sponsors: asSponsorVariant(data.sponsors, filePath),
+    embeds,
+    bodyHtml
+  };
+}
+
 export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs)
-  .map(([filePath, { data, bodyHtml, summaryHtml }]) => {
-    const slug = slugFromPath(filePath);
-    const { timestamp, iso } = formatDate(data.date, false);
-    const name = asString(data.name);
-    const embeds = parseEmbeds(data.embeds);
-    const hasSubpage = Boolean(bodyHtml || embeds.length > 0);
-    const externalMore = asString(data.more_url);
-    const moreUrl = hasSubpage ? sitePath(`/experiments/${slug}/`) : resolveMaybeAsset(externalMore);
-    const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
-    return {
-      slug,
-      name,
-      date: iso,
-      timestamp,
-      authors: asString(data.authors),
-      slides: resolveMaybeAsset(asString(data.slides)),
-      paper: resolveMaybeAsset(asString(data.paper)),
-      directory: resolveMaybeAsset(asString(data.directory)),
-      summaryHtml,
-      moreUrl,
-      moreIsExternal,
-      hasSubpage,
-      pageTitle: asString(data.page_title) || name,
-      contactName: asString(data.contact_name),
-      contactEmail: asString(data.contact_email),
-      sponsors: asSponsorVariant(data.sponsors, filePath),
-      embeds,
-      bodyHtml
-    };
-  })
+  .map(([filePath, doc]) => experimentItemFromDoc(filePath, doc))
   .sort((a, b) => b.timestamp - a.timestamp);
 
 export const experimentPages: ExperimentItem[] = allExperiments.filter((exp) => exp.hasSubpage);
@@ -577,34 +592,39 @@ export function getExperimentBySlug(slug: string): ExperimentItem | undefined {
   return experimentPages.find((exp) => exp.slug === slug);
 }
 
+export function workshopItemFromDoc(
+  filePath: string,
+  { data, bodyHtml, locationHtml, registrationNoteHtml }: CompiledMarkdownDocument
+): WorkshopItem {
+  const slug = slugFromPath(filePath);
+  const { timestamp, formatted, iso } = formatDate(data.date, false);
+  const title = asString(data.title);
+  const days = parseWorkshopDays(data.days, filePath);
+  const hasSubpage = Boolean(bodyHtml || days.length > 0);
+  return {
+    slug,
+    title,
+    heading: asString(data.heading) || title,
+    hasSubpage,
+    moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
+    date: iso,
+    timestamp,
+    dateLabel: asString(data.date_label) || formatted,
+    locationHtml,
+    zoomUrl: asString(data.zoom_url),
+    registrationUrl: asString(data.registration_url),
+    registrationNoteHtml,
+    posterUrl: resolveMaybeAsset(asString(data.poster)),
+    contactName: asString(data.contact_name),
+    contactEmail: asString(data.contact_email),
+    sponsors: asSponsorVariant(data.sponsors, filePath),
+    days,
+    bodyHtml
+  };
+}
+
 export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
-  .map(([filePath, { data, bodyHtml, locationHtml, registrationNoteHtml }]) => {
-    const slug = slugFromPath(filePath);
-    const { timestamp, formatted, iso } = formatDate(data.date, false);
-    const title = asString(data.title);
-    const days = parseWorkshopDays(data.days, filePath);
-    const hasSubpage = Boolean(bodyHtml || days.length > 0);
-    return {
-      slug,
-      title,
-      heading: asString(data.heading) || title,
-      hasSubpage,
-      moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
-      date: iso,
-      timestamp,
-      dateLabel: asString(data.date_label) || formatted,
-      locationHtml,
-      zoomUrl: asString(data.zoom_url),
-      registrationUrl: asString(data.registration_url),
-      registrationNoteHtml,
-      posterUrl: resolveMaybeAsset(asString(data.poster)),
-      contactName: asString(data.contact_name),
-      contactEmail: asString(data.contact_email),
-      sponsors: asSponsorVariant(data.sponsors, filePath),
-      days,
-      bodyHtml
-    };
-  })
+  .map(([filePath, doc]) => workshopItemFromDoc(filePath, doc))
   .sort((a, b) => b.timestamp - a.timestamp);
 
 export const workshopPages: WorkshopItem[] = allWorkshops.filter((workshop) => workshop.hasSubpage);

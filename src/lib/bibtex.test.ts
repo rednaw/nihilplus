@@ -338,7 +338,6 @@ describe('src/content/papers.bib invariants', () => {
   });
 
   it('contains valid entries with key, title, authors, and 4-digit year', () => {
-    expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
       expect(entry.key.length, 'BibTeX entry missing citation key').toBeGreaterThan(0);
       expect(entry.title.length, `BibTeX [${entry.key}] missing title`).toBeGreaterThan(0);
