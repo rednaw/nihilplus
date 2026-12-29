@@ -135,15 +135,56 @@ function rewriteLocalUrls(html: string, base: string): string {
 }
 
 /**
+ * Turn a trailing `\` hard break into two spaces, without touching math
+ * or treating a following blank line as part of the break.
+ */
+function rewriteHardLineBreaks(source: string): string {
+  let out = '';
+  let i = 0;
+
+  while (i < source.length) {
+    if (source.startsWith('$$', i)) {
+      const close = source.indexOf('$$', i + 2);
+      if (close !== -1) {
+        out += source.slice(i, close + 2);
+        i = close + 2;
+        continue;
+      }
+    }
+
+    if (source[i] === '$' && source[i - 1] !== '\\' && source[i + 1] !== '$') {
+      const matched = matchInlineMath(source.slice(i));
+      if (matched) {
+        out += matched.raw;
+        i += matched.raw.length;
+        continue;
+      }
+    }
+
+    if (source[i] === '\\') {
+      const hardBreak = source.slice(i).match(/^\\[ \t]*\n/);
+      if (hardBreak) {
+        out += '  \n';
+        i += hardBreak[0].length;
+        continue;
+      }
+    }
+
+    out += source[i];
+    i++;
+  }
+
+  return out;
+}
+
+/**
  * Render trusted local Markdown + LaTeX math (`$...$` / `$$...$$`) to HTML
  * and rewrite relative `assets/...` URLs and root-relative links to respect SITE_BASE.
  */
 export function renderMarkdown(source: string | null | undefined, base = SITE_BASE): string {
   if (!source || !source.trim()) return '';
 
-  // Normalize trailing backslash hard line breaks (CommonMark) with optional spaces
-  const normalized = source.replace(/\\\s*\n/g, '  \n');
-  const html = md.parse(normalized, { async: false }) as string;
+  const html = md.parse(rewriteHardLineBreaks(source), { async: false }) as string;
   return rewriteLocalUrls(html, base).trim();
 }
 

@@ -60,6 +60,29 @@ describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
   it('throws an actionable error on invalid LaTeX math', () => {
     expect(() => renderMarkdown('Broken $\\frac{1$ math')).toThrow(/Invalid LaTeX math/);
   });
+
+  it('keeps a two-row aligned block intact', () => {
+    const html = renderMarkdown(
+      '$$\n\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}\n$$'
+    );
+    expect(html).toContain('class="katex-display"');
+    expect(html).toContain('\\begin{aligned}\na &amp;= b \\\\\nc &amp;= d\n\\end{aligned}');
+    expect((html.match(/<mtr>/g) ?? []).length).toBe(2);
+  });
+
+  it('keeps trailing-backslash hard line breaks', () => {
+    expect(renderMarkdown('Ada Example\\\nAssociate Professor')).toBe(
+      '<p>Ada Example<br>Associate Professor</p>'
+    );
+    expect(renderMarkdown('Ada Example\\  \nAssociate Professor')).toContain('<br>');
+  });
+
+  it('does not join paragraphs after a trailing backslash', () => {
+    const html = renderMarkdown('First\\\n\nSecond');
+    expect(html).toContain('<p>First');
+    expect(html).toContain('<p>Second</p>');
+    expect(html).not.toBe('<p>First<br>Second</p>');
+  });
 });
 
 describe('renderMathInText', () => {

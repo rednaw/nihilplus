@@ -4,7 +4,7 @@ import { validatePapersBib } from './validate-papers.ts';
 
 describe('validatePapersBib', () => {
   it('accepts valid BibTeX from string or code-widget object', () => {
-    const valid = '@article{aloni2024,\n  author = {Maria Aloni},\n  title = {Neglect-zero}\n}\n';
+    const valid = '@article{doe2024,\n  author = {Alice Doe},\n  title = {Example Logic}\n}\n';
     expect(validatePapersBib({ body: valid })).toBeUndefined();
     expect(validatePapersBib({ body: { code: valid } })).toBeUndefined();
   });
@@ -17,11 +17,11 @@ describe('validatePapersBib', () => {
   it('allows a %-commented entry', () => {
     const source = [
       '% @article{draft2026,',
-      '%   author = {Maria Aloni},',
+      '%   author = {Alice Doe},',
       '%   title = {Draft}',
       '% }',
       '@article{ok2025,',
-      '  author = {Maria Aloni},',
+      '  author = {Alice Doe},',
       '  title = {Published}',
       '}'
     ].join('\n');

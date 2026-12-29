@@ -22,8 +22,8 @@ describe('metaDescription', () => {
 
 describe('plainText', () => {
   it('returns title text without markup', () => {
-    expect(plainText('Relevant <strong>S</strong> is Undecidable')).toBe(
-      'Relevant S is Undecidable'
+    expect(plainText('Example <strong>S</strong> is Decidable')).toBe(
+      'Example S is Decidable'
     );
   });
 });
