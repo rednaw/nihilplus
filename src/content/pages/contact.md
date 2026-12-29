@@ -28,6 +28,6 @@ columns:
       *Room:* F1.05\
       *Tel:* +31 20 5254537
 mailing_list_heading: 'Mailing list:'
-mailing_list_email: s.b.knudstorp@uva.nl
+mailing_list_email: m.d.aloni@uva.nl
 mailing_list_name: NihilPlus Seminar
 ---

@@ -41,6 +41,7 @@ collections:
         date_format: YYYY-MM-DD
         time_format: false
         format: YYYY-MM-DD
+        input_timezone: Europe/Amsterdam
         required: true
       - name: title
         label: Title
@@ -78,17 +79,18 @@ collections:
         date_format: YYYY-MM-DD
         time_format: HH:mm
         format: YYYY-MM-DD HH:mm
-        picker_utc: true
+        input_timezone: Europe/Amsterdam
         required: true
+        hint: Amsterdam time.
       - name: end
         label: End Date & Time
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: HH:mm
         format: YYYY-MM-DD HH:mm
-        picker_utc: true
+        input_timezone: Europe/Amsterdam
         required: false
-        hint: Optional. Past after this time. When empty, past after the start.
+        hint: Optional. Amsterdam time. Past after this time. When empty, past after the start.
       - name: author
         label: Speaker
         widget: string
@@ -203,6 +205,7 @@ collections:
         date_format: YYYY-MM-DD
         time_format: false
         format: YYYY-MM-DD
+        input_timezone: Europe/Amsterdam
         required: true
       - name: authors
         label: Authors
@@ -312,18 +315,18 @@ collections:
         date_format: YYYY-MM-DD
         time_format: HH:mm
         format: YYYY-MM-DD HH:mm
-        picker_utc: true
+        input_timezone: Europe/Amsterdam
         required: true
-        hint: Used to sort workshops newest first. Past after this time when End is empty.
+        hint: Amsterdam time. Used to sort workshops newest first. Past after this time when End is empty.
       - name: end
         label: End Date & Time
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: HH:mm
         format: YYYY-MM-DD HH:mm
-        picker_utc: true
+        input_timezone: Europe/Amsterdam
         required: false
-        hint: Optional. Past after this time. When empty, past after the start.
+        hint: Optional. Amsterdam time. Past after this time. When empty, past after the start.
       - name: date_label
         label: Display Date(s)
         widget: string
@@ -532,21 +535,6 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
-          - name: mailing_list_heading
-            label: Mailing List Heading
-            widget: string
-            default: 'Mailing list:'
-            required: false
-          - name: mailing_list_email
-            label: Mailing List Email
-            widget: string
-            required: false
-            hint: Leave blank to hide the Subscribe / Unsubscribe buttons.
-          - name: mailing_list_name
-            label: Mailing List Name
-            widget: string
-            required: false
-            hint: Used in the Subscribe / Unsubscribe email body.
       - name: people
         label: People Page
         file: src/content/pages/people.md

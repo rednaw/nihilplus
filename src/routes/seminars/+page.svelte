@@ -107,17 +107,3 @@
   </details>
   <hr />
 </section>
-
-{#if seminarPage.mailingList}
-  <section class="band">
-    <h3>{seminarPage.mailingList.heading}</h3>
-    <div class="btn-group">
-      <a class="btn-light" href={seminarPage.mailingList.subscribeHref}>
-        Subscribe to the {seminarPage.mailingList.name} mailing list
-      </a>
-      <a class="btn-light" href={seminarPage.mailingList.unsubscribeHref}>
-        Unsubscribe from the {seminarPage.mailingList.name} mailing list
-      </a>
-    </div>
-  </section>
-{/if}

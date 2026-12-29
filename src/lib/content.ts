@@ -52,10 +52,6 @@ export interface MailingListInfo {
   unsubscribeHref: string;
 }
 
-export interface SeminarPageContent extends PageIntroContent {
-  mailingList: MailingListInfo | null;
-}
-
 export interface ContactPageContent {
   heading: string;
   headingHtml: string;
@@ -489,11 +485,10 @@ export const homePage: PageIntroContent = {
   bodyHtml: rawHomeDoc.bodyHtml
 };
 
-export const seminarPage: SeminarPageContent = {
+export const seminarPage: PageIntroContent = {
   heading: asString(rawSeminarDoc.data.heading),
   headingHtml: rawSeminarDoc.headingHtml || asString(rawSeminarDoc.data.heading),
-  bodyHtml: rawSeminarDoc.bodyHtml,
-  mailingList: parseMailingList(rawSeminarDoc.data)
+  bodyHtml: rawSeminarDoc.bodyHtml
 };
 
 export const peoplePage: PageIntroContent = {

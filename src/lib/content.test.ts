@@ -250,6 +250,9 @@ describe('sample content behaviour', () => {
     expect(decodeURIComponent(list?.unsubscribeHref ?? '')).toContain(
       'unsubscribe from the mailing list'
     );
+    expect(contactPage.mailingList).not.toBeNull();
+    expect(contactPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
+    expect(contactPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
   });
 
   it('maps a news item URL without depending on live files', () => {
@@ -541,8 +544,22 @@ describe('live content checks', () => {
       collections: Array<{
         name: string;
         folder?: string;
-        files?: Array<{ name?: string; file: string; format?: string }>;
-        fields?: Array<{ name?: string; time_format?: unknown; required?: boolean; fields?: unknown[] }>;
+        files?: Array<{
+          name?: string;
+          file: string;
+          format?: string;
+          fields?: Array<{ name?: string }>;
+        }>;
+        fields?: Array<{
+          name?: string;
+          widget?: string;
+          time_format?: unknown;
+          required?: boolean;
+          picker_utc?: unknown;
+          input_timezone?: unknown;
+          hint?: unknown;
+          fields?: unknown[];
+        }>;
       }>;
     };
 
@@ -551,6 +568,36 @@ describe('live content checks', () => {
     expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
     expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
     expect(cfg.media_libraries?.default?.config?.slugify_filename).toBe(true);
+
+    function assertAmsterdamDatetime(fields: unknown, context: string) {
+      if (!Array.isArray(fields)) return;
+      for (const field of fields) {
+        if (!field || typeof field !== 'object') continue;
+        const item = field as {
+          name?: string;
+          widget?: string;
+          picker_utc?: unknown;
+          input_timezone?: unknown;
+          hint?: unknown;
+          time_format?: unknown;
+          fields?: unknown;
+        };
+        if (item.widget === 'datetime') {
+          expect(item.input_timezone, `${context}.${item.name} timezone`).toBe('Europe/Amsterdam');
+          expect(item.picker_utc, `${context}.${item.name} picker_utc`).toBeUndefined();
+          if (item.time_format && item.time_format !== false) {
+            expect(String(item.hint ?? ''), `${context}.${item.name} hint`).toMatch(/Amsterdam time/);
+          } else {
+            expect(String(item.hint ?? ''), `${context}.${item.name} hint`).not.toMatch(/Amsterdam date/);
+          }
+        }
+        assertAmsterdamDatetime(item.fields, `${context}.${item.name}`);
+      }
+    }
+
+    for (const col of cfg.collections) {
+      assertAmsterdamDatetime(col.fields, col.name);
+    }
 
     for (const name of ['seminars', 'workshops'] as const) {
       const fields = cfg.collections.find((c) => c.name === name)?.fields;
@@ -561,6 +608,12 @@ describe('live content checks', () => {
       expect(end?.required).not.toBe(true);
       expect(end?.time_format, `${name} end should include a time`).toBe('HH:mm');
     }
+
+    const pageFiles = cfg.collections.find((c) => c.name === 'pages')?.files ?? [];
+    const seminarFields = pageFiles.find((f) => f.name === 'seminar')?.fields ?? [];
+    const contactFields = pageFiles.find((f) => f.name === 'contact')?.fields ?? [];
+    expect(seminarFields.some((f) => f.name === 'mailing_list_email')).toBe(false);
+    expect(contactFields.some((f) => f.name === 'mailing_list_email')).toBe(true);
 
     const collectionNames = cfg.collections.map((c) => c.name);
     expect(collectionNames).toEqual(
