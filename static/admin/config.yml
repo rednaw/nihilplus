@@ -10,6 +10,11 @@ display_url: https://rednaw.github.io/nihilplus/
 media_folder: static/assets/images
 public_folder: assets/images
 
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
 slug:
   encoding: ascii
   clean_accents: true

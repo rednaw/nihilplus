@@ -488,6 +488,7 @@ describe('live content checks', () => {
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
       backend: { name: string; repo: string; branch: string; base_url: string };
       media_folder: string;
+      media_libraries?: { default?: { config?: { slugify_filename?: boolean } } };
       collections: Array<{
         name: string;
         folder?: string;
@@ -500,6 +501,7 @@ describe('live content checks', () => {
     expect(cfg.backend.repo).toBe('rednaw/nihilplus');
     expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
     expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
+    expect(cfg.media_libraries?.default?.config?.slugify_filename).toBe(true);
 
     const collectionNames = cfg.collections.map((c) => c.name);
     expect(collectionNames).toEqual(
