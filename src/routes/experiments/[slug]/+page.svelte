@@ -14,7 +14,7 @@
 <SeoHead
   title={exp.pageTitle}
   description={exp.summaryHtml || exp.bodyHtml || exp.pageTitle}
-  path={`/exps/${exp.slug}/`}
+  path={`/experiments/${exp.slug}/`}
 />
 
 <section class="band title-band">

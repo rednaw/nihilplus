@@ -46,7 +46,7 @@ collections:
         label: Link (optional)
         widget: string
         required: false
-        hint: External URL (https://...) or internal path (/workshops/<slug>/, /exps/<slug>/).
+        hint: External URL (https://...) or internal path (/workshops/<slug>/, /experiments/<slug>/).
       - name: body
         label: Body
         widget: markdown
@@ -136,7 +136,7 @@ collections:
         label: Summary / Citation
         widget: text
         required: false
-        hint: Shown on the /exps/ list (supports Markdown).
+        hint: Shown on the /experiments/ list (supports Markdown).
       - name: slides
         label: Slides
         widget: file
@@ -185,7 +185,7 @@ collections:
         label: Embedded Frames (Maps / Forms)
         widget: list
         required: false
-        hint: Adding embeds or sub-page content creates /exps/<slug>/.
+        hint: Adding embeds or sub-page content creates /experiments/<slug>/.
         fields:
           - name: title
             label: Title
@@ -205,7 +205,7 @@ collections:
         label: Sub-page Content
         widget: markdown
         required: false
-        hint: Filling this (or Embeds) creates a sub-page at /exps/<slug>/.
+        hint: Filling this (or Embeds) creates a sub-page at /experiments/<slug>/.
 
   - name: workshops
     label: Workshops

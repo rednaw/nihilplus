@@ -161,7 +161,7 @@ describe('content collections', () => {
         0
       );
       if (exp.hasSubpage) {
-        expect(exp.moreUrl).toBe(`${SITE_BASE}/exps/${exp.slug}/`);
+        expect(exp.moreUrl).toBe(`${SITE_BASE}/experiments/${exp.slug}/`);
         expect(getExperimentBySlug(exp.slug)).toEqual(exp);
       }
       if (i > 0) {

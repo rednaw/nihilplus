@@ -71,8 +71,8 @@
         </li>
         <li class="nav-item">
           <a
-            class={['nav-link', isActive('/exps/', true) && 'active']}
-            href={sitePath('/exps/')}
+            class={['nav-link', isActive('/experiments/', true) && 'active']}
+            href={sitePath('/experiments/')}
             onclick={closeMenus}
           >
             Experiments

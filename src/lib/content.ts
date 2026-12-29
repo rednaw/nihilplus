@@ -529,7 +529,7 @@ export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs
     const embeds = parseEmbeds(data.embeds);
     const hasSubpage = Boolean(bodyHtml || embeds.length > 0);
     const externalMore = asString(data.more_url);
-    const moreUrl = hasSubpage ? sitePath(`/exps/${slug}/`) : resolveMaybeAsset(externalMore);
+    const moreUrl = hasSubpage ? sitePath(`/experiments/${slug}/`) : resolveMaybeAsset(externalMore);
     const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
     return {
       slug,

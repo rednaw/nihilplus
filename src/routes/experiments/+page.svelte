@@ -11,7 +11,7 @@
   const allExperiments = $derived(data.allExperiments);
 </script>
 
-<SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/exps/" />
+<SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/experiments/" />
 
 <section class="band title-band">
   <h1>{experimentsPage.heading}</h1>
