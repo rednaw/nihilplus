@@ -24,22 +24,26 @@
 {/if}
 
 <section class="band">
-  <ul class="workshop-list">
-    {#each allWorkshops as workshop (workshop.slug)}
-      <li>
-        <p class="description">
-          <strong>{workshop.title}</strong>
-        </p>
-        <p>{workshop.dateLabel}</p>
-        {#if workshop.locationHtml}
-          <p>{@html workshop.locationHtml}</p>
-        {/if}
-        {#if workshop.moreUrl}
-          <p>
-            <a href={workshop.moreUrl}>{workshop.title}</a>
+  {#if allWorkshops.length === 0}
+    <p>No workshops yet.</p>
+  {:else}
+    <ul class="workshop-list">
+      {#each allWorkshops as workshop (workshop.slug)}
+        <li>
+          <p class="description">
+            <strong>{workshop.title}</strong>
           </p>
-        {/if}
-      </li>
-    {/each}
-  </ul>
+          <p>{workshop.dateLabel}</p>
+          {#if workshop.locationHtml}
+            <p>{@html workshop.locationHtml}</p>
+          {/if}
+          {#if workshop.moreUrl}
+            <p>
+              <a href={workshop.moreUrl}>{workshop.title}</a>
+            </p>
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  {/if}
 </section>

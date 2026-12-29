@@ -29,29 +29,33 @@
 </section>
 
 <section class="band news-band">
-  <div class="grid-3">
-    {#each latestNews as item (item.slug)}
-      <article class="latnews">
-        <h3>
-          <a class="latnews-card-link" href={sitePath('/news/')}>{@html item.titleHtml}</a>
-        </h3>
-        <p class="latnews-date">{item.formattedDate}</p>
-        <hr />
-        {#if item.bodyHtml}
-          <div class="markdown-body">{@html item.bodyHtml}</div>
-        {/if}
-        {#if item.url}
-          <p>
-            <a
-              href={item.url}
-              target={item.isExternal ? '_blank' : undefined}
-              rel={item.isExternal ? 'noopener noreferrer' : undefined}
-            >
-              {plainText(item.titleHtml)}
-            </a>
-          </p>
-        {/if}
-      </article>
-    {/each}
-  </div>
+  {#if latestNews.length === 0}
+    <p>No news yet.</p>
+  {:else}
+    <div class="grid-3">
+      {#each latestNews as item (item.slug)}
+        <article class="latnews">
+          <h3>
+            <a class="latnews-card-link" href={sitePath('/news/')}>{@html item.titleHtml}</a>
+          </h3>
+          <p class="latnews-date">{item.formattedDate}</p>
+          <hr />
+          {#if item.bodyHtml}
+            <div class="markdown-body">{@html item.bodyHtml}</div>
+          {/if}
+          {#if item.url}
+            <p>
+              <a
+                href={item.url}
+                target={item.isExternal ? '_blank' : undefined}
+                rel={item.isExternal ? 'noopener noreferrer' : undefined}
+              >
+                {plainText(item.titleHtml)}
+              </a>
+            </p>
+          {/if}
+        </article>
+      {/each}
+    </div>
+  {/if}
 </section>

@@ -38,6 +38,12 @@
   </section>
 {/if}
 
+{#if allPeople.length === 0}
+  <section class="band">
+    <p>No people listed yet.</p>
+  </section>
+{/if}
+
 {#each groupedPeople as group (group.role)}
   <section class="band">
     <h2>{group.label}</h2>

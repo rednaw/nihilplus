@@ -131,7 +131,16 @@ export default defineConfig({
         strict: true
       }),
       prerender: {
-        entries: ['*']
+        entries: ['*'],
+        handleUnseenRoutes: ({ routes }) => {
+          const allowed = new Set(['/exps/[slug]', '/workshops/[slug]']);
+          const unexpected = routes.filter((route) => !allowed.has(route));
+          if (unexpected.length > 0) {
+            throw new Error(
+              `The following routes were not prerendered:\n${unexpected.map((route) => `- ${route}`).join('\n')}`
+            );
+          }
+        }
       }
     })
   ],

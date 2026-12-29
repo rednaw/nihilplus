@@ -70,6 +70,9 @@
 {/if}
 
 <section class="band" aria-label="Publications list">
+  {#if publicationsByYear.length === 0}
+    <p>No publications yet.</p>
+  {/if}
   {#each publicationsByYear as group (group.label)}
     <div class="pub-group">
       <h2 class="pub-year">{group.label}</h2>

@@ -17,6 +17,12 @@
   <h1>News</h1>
 </section>
 
+{#if allNews.length === 0}
+  <section class="band">
+    <p>No news yet.</p>
+  </section>
+{/if}
+
 {#each allNews as item (item.slug)}
   <article class="band news-band">
     <h2>{@html item.titleHtml}</h2>
