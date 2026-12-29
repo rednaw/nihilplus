@@ -659,11 +659,13 @@ hr {
 }
 
 /* Experiments & Dutch pages */
-.exp-list {
+.exp-list,
+.workshop-list {
   padding-left: 1.25rem;
 }
 
-.exp-list li {
+.exp-list li,
+.workshop-list li {
   margin-bottom: 1.25rem;
 }
 

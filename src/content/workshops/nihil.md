@@ -1,6 +1,5 @@
 ---
 title: The NihiL Workshop
-nav_label: Nihil workshop
 date: 2024-01-31
 date_label: 31 January - 2 February 2024
 location: 'Room 0.01, [Bushuis](https://www.google.com/maps/place/Bushuis+-+Oost-Indisch+Huis/@52.3708333,4.8980556,17z/data=!3m1!4b1!4m6!3m5!1s0x47c609bf26a5d7a7:0xbc2cc49beec099ae!8m2!3d52.3708333!4d4.8980556!16s%2Fm%2F05m_640?entry=ttu), Kloveniersburgwal 48, Amsterdam'

@@ -1,7 +1,6 @@
 ---
 title: Nihil meets AI
 heading: Midterm reflection on AI
-nav_label: Nihil meets AI
 date: 2025-02-06
 date_label: 06 February 2025
 location: SP107 Room F1.15, Science Park 107, Amsterdam

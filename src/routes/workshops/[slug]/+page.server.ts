@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
-import { allWorkshops, getWorkshopBySlug, workshopIsPast } from '#lib/content.ts';
+import { getWorkshopBySlug, workshopIsPast, workshopPages } from '#lib/content.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () =>
-  allWorkshops.map((workshop) => ({ slug: workshop.slug }));
+  workshopPages.map((workshop) => ({ slug: workshop.slug }));
 
 export const load: PageServerLoad = ({ params }) => {
   const workshop = getWorkshopBySlug(params.slug);

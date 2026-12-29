@@ -1,5 +1,6 @@
 import rawContactDoc from '#content/pages/contact.md';
 import rawExperimentsDoc from '#content/pages/experiments.md';
+import rawWorkshopsDoc from '#content/pages/workshops.md';
 import rawHomeDoc from '#content/pages/home.md';
 import rawPeopleDoc from '#content/pages/people.md';
 import rawPublicationsDoc from '#content/pages/publications.md';
@@ -147,7 +148,8 @@ export interface WorkshopItem {
   slug: string;
   title: string;
   heading: string;
-  navLabel: string;
+  hasSubpage: boolean;
+  moreUrl: string;
   date: string;
   timestamp: number;
   dateLabel: string;
@@ -441,6 +443,11 @@ export const experimentsPage: PageIntroContent = {
   bodyHtml: rawExperimentsDoc.bodyHtml
 };
 
+export const workshopsPage: PageIntroContent = {
+  heading: asString(rawWorkshopsDoc.data.heading),
+  bodyHtml: rawWorkshopsDoc.bodyHtml
+};
+
 export const publicationsPage: PageIntroContent = {
   heading: asString(rawPublicationsDoc.data.heading),
   bodyHtml: rawPublicationsDoc.bodyHtml
@@ -558,11 +565,14 @@ export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
     const slug = slugFromPath(filePath);
     const { timestamp, formatted, iso } = formatDate(data.date, false);
     const title = asString(data.title);
+    const days = parseWorkshopDays(data.days, filePath);
+    const hasSubpage = Boolean(bodyHtml || days.length > 0);
     return {
       slug,
       title,
       heading: asString(data.heading) || title,
-      navLabel: asString(data.nav_label) || title,
+      hasSubpage,
+      moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
       date: iso,
       timestamp,
       dateLabel: asString(data.date_label) || formatted,
@@ -574,14 +584,16 @@ export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
       contactName: asString(data.contact_name),
       contactEmail: asString(data.contact_email),
       sponsors: asSponsorVariant(data.sponsors, filePath),
-      days: parseWorkshopDays(data.days, filePath),
+      days,
       bodyHtml
     };
   })
   .sort((a, b) => b.timestamp - a.timestamp);
 
+export const workshopPages: WorkshopItem[] = allWorkshops.filter((workshop) => workshop.hasSubpage);
+
 export function getWorkshopBySlug(slug: string): WorkshopItem | undefined {
-  return allWorkshops.find((w) => w.slug === slug);
+  return workshopPages.find((w) => w.slug === slug);
 }
 
 export const allPublications: PublicationEntry[] = rawPapers;

@@ -23,7 +23,9 @@ import {
   publicationsByYear,
   publicationsPage,
   seminarPage,
-  workshopIsPast
+  workshopIsPast,
+  workshopPages,
+  workshopsPage
 } from './content.ts';
 import { SITE_BASE } from './site-config.ts';
 
@@ -57,6 +59,7 @@ describe('content collections', () => {
       ['seminar', seminarPage],
       ['people', peoplePage],
       ['experiments', experimentsPage],
+      ['workshops', workshopsPage],
       ['publications', publicationsPage]
     ] as const) {
       expect(doc.heading.length, `page "${name}" missing heading`).toBeGreaterThan(0);
@@ -176,10 +179,16 @@ describe('content collections', () => {
       expect(w.slug.length, `workshop[${i}] missing slug`).toBeGreaterThan(0);
       expect(w.title.length, `workshop "${w.slug}" missing title`).toBeGreaterThan(0);
       expect(w.heading.length, `workshop "${w.slug}" missing heading`).toBeGreaterThan(0);
-      expect(w.navLabel.length, `workshop "${w.slug}" missing navLabel`).toBeGreaterThan(0);
       expect(w.dateLabel.length, `workshop "${w.slug}" missing dateLabel`).toBeGreaterThan(0);
       expect(w.timestamp, `workshop "${w.slug}" (${w.date}) has invalid date`).toBeGreaterThan(0);
-      expect(getWorkshopBySlug(w.slug)).toEqual(w);
+      expect(w.hasSubpage).toBe(Boolean(w.bodyHtml || w.days.length > 0));
+      if (w.hasSubpage) {
+        expect(w.moreUrl).toBe(`${SITE_BASE}/workshops/${w.slug}/`);
+        expect(getWorkshopBySlug(w.slug)).toEqual(w);
+      } else {
+        expect(w.moreUrl).toBe('');
+        expect(getWorkshopBySlug(w.slug)).toBeUndefined();
+      }
       for (const day of w.days) {
         expect(day.rows.length, `workshop "${w.slug}" day "${day.label}" has no rows`).toBeGreaterThan(
           0
@@ -190,6 +199,7 @@ describe('content collections', () => {
       }
     }
 
+    expect(workshopPages.length).toBeGreaterThan(0);
     expect(getWorkshopBySlug('non-existent-slug')).toBeUndefined();
   });
 
@@ -218,12 +228,14 @@ describe('content collections', () => {
     assertHtmlAssetsExist(seminarPage.bodyHtml, 'page "seminar"');
     assertHtmlAssetsExist(peoplePage.bodyHtml, 'page "people"');
     assertHtmlAssetsExist(experimentsPage.bodyHtml, 'page "experiments"');
+    assertHtmlAssetsExist(workshopsPage.bodyHtml, 'page "workshops"');
     assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
     assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
     assertImagesHaveAlt(homePage.bodyHtml, 'page "home"');
     assertImagesHaveAlt(seminarPage.bodyHtml, 'page "seminar"');
     assertImagesHaveAlt(peoplePage.bodyHtml, 'page "people"');
     assertImagesHaveAlt(experimentsPage.bodyHtml, 'page "experiments"');
+    assertImagesHaveAlt(workshopsPage.bodyHtml, 'page "workshops"');
     assertImagesHaveAlt(publicationsPage.bodyHtml, 'page "publications"');
     assertImagesHaveAlt(contactPage.bodyHtml, 'page "contact"');
     for (const colHtml of contactPage.columnsHtml) {

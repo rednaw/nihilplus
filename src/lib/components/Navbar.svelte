@@ -2,23 +2,10 @@
   import { page } from '$app/state';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
 
-  interface WorkshopNavItem {
-    slug: string;
-    navLabel: string;
-  }
-
-  interface Props {
-    workshops: WorkshopNavItem[];
-  }
-
-  let { workshops }: Props = $props();
-
   let menuOpen = $state(false);
-  let workshopsOpen = $state(false);
 
   function closeMenus() {
     menuOpen = false;
-    workshopsOpen = false;
   }
 
   function isActive(route: string, prefix = false): boolean {
@@ -73,29 +60,15 @@
             Seminar
           </a>
         </li>
-        {#if workshops.length > 0}
-          <li class="nav-item dropdown">
-            <button
-              class="nav-link"
-              type="button"
-              aria-expanded={workshopsOpen}
-              onclick={() => (workshopsOpen = !workshopsOpen)}
-            >
-              Workshops <span class="caret" aria-hidden="true"></span>
-            </button>
-            <div class={['dropdown-menu', workshopsOpen && 'open']}>
-              {#each workshops as workshop (workshop.slug)}
-                <a
-                  class={['dropdown-item', isActive(`/workshops/${workshop.slug}/`) && 'active']}
-                  href={sitePath(`/workshops/${workshop.slug}/`)}
-                  onclick={closeMenus}
-                >
-                  {workshop.navLabel}
-                </a>
-              {/each}
-            </div>
-          </li>
-        {/if}
+        <li class="nav-item">
+          <a
+            class={['nav-link', isActive('/workshops/', true) && 'active']}
+            href={sitePath('/workshops/')}
+            onclick={closeMenus}
+          >
+            Workshops
+          </a>
+        </li>
         <li class="nav-item">
           <a
             class={['nav-link', isActive('/exps/', true) && 'active']}
