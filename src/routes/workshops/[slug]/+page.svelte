@@ -1,6 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Sponsors from '#lib/components/Sponsors.svelte';
+  import { eventIsPast } from '#lib/content.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -9,7 +11,13 @@
 
   let { data }: Props = $props();
   const workshop = $derived(data.workshop);
-  const past = $derived(data.past);
+
+  let mountedNow = $state<number | undefined>(undefined);
+  const now = $derived(mountedNow ?? data.builtAt);
+  const past = $derived(eventIsPast(workshop.date, workshop.end, now));
+  onMount(() => {
+    mountedNow = Date.now();
+  });
 
   let selectedDayKey = $state<string | null>(null);
   const activeDay = $derived(
