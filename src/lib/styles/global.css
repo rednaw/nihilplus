@@ -342,6 +342,10 @@ hr {
   font-size: 1.75rem;
 }
 
+.news-band[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .section-heading {
   font-size: 1.75rem;
 }

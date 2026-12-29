@@ -23,7 +23,7 @@
 {/if}
 
 {#each allNews as item (item.slug)}
-  <article class="band news-band">
+  <article class="band news-band" id={item.slug}>
     <h2>{@html item.titleHtml}</h2>
     <p class="latnews-date">{item.formattedDate}</p>
     {#if item.bodyHtml}
@@ -36,7 +36,7 @@
           target={item.isExternal ? '_blank' : undefined}
           rel={item.isExternal ? 'noopener noreferrer' : undefined}
         >
-          {@html item.titleHtml}
+          More info
         </a>
       </p>
     {/if}

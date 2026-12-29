@@ -35,7 +35,7 @@
       {#each latestNews as item (item.slug)}
         <article class="latnews">
           <h3>
-            <a class="latnews-card-link" href={sitePath('/news/')}>{@html item.titleHtml}</a>
+            <a class="latnews-card-link" href={sitePath(`/news/#${item.slug}`)}>{@html item.titleHtml}</a>
           </h3>
           <p class="latnews-date">{item.formattedDate}</p>
           <hr />
@@ -49,7 +49,7 @@
                 target={item.isExternal ? '_blank' : undefined}
                 rel={item.isExternal ? 'noopener noreferrer' : undefined}
               >
-                {@html item.titleHtml}
+                More info
               </a>
             </p>
           {/if}
