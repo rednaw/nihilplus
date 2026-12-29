@@ -88,7 +88,7 @@
   {/if}
 </section>
 
-{#if activeDay}
+{#if workshop.days.length}
   <section class="band tight-vertical" id="schedule">
     {#if workshop.days.length > 1}
       <h2 class="section-heading"><strong>Workshop schedule:</strong></h2>
@@ -114,64 +114,67 @@
       <hr />
     {/if}
 
-    <div
-      id={workshop.days.length > 1 ? `day-panel-${activeDay.key}` : undefined}
-      role={workshop.days.length > 1 ? 'tabpanel' : undefined}
-      aria-labelledby={workshop.days.length > 1 ? `day-tab-${activeDay.key}` : undefined}
-    >
-      {#if activeDay.heading}
-        <h3 class="section-heading">{@html activeDay.headingHtml}</h3>
-      {/if}
-      <table class="schedule-table">
-        <tbody>
-          {#each activeDay.rows as row, i (i)}
-            <tr
-              class={[
-                row.kind === 'talk' && 'talk-tr',
-                row.kind === 'break' && 'break-tr'
-              ]}
-            >
-              <th scope="row">
-                {#if row.kind === 'session'}
-                  <strong>{row.time}</strong>
-                {:else}
-                  {row.time}
-                {/if}
-              </th>
-              <td>
-                {#if row.speaker}
-                  <strong>{row.speaker}</strong>
-                  {#if row.title || row.text || row.linkUrl}<br />{/if}
-                {/if}
-                {#if row.title}
-                  {#if row.linkUrl}
-                    <em>
-                      <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                        {@html row.titleHtml}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
-                      </a>
-                    </em>
+    {#each workshop.days as day (day.key)}
+      <div
+        id={workshop.days.length > 1 ? `day-panel-${day.key}` : undefined}
+        role={workshop.days.length > 1 ? 'tabpanel' : undefined}
+        aria-labelledby={workshop.days.length > 1 ? `day-tab-${day.key}` : undefined}
+        hidden={workshop.days.length > 1 && activeDay.key !== day.key}
+      >
+        {#if day.heading}
+          <h3 class="section-heading">{@html day.headingHtml}</h3>
+        {/if}
+        <table class="schedule-table">
+          <tbody>
+            {#each day.rows as row, i (i)}
+              <tr
+                class={[
+                  row.kind === 'talk' && 'talk-tr',
+                  row.kind === 'break' && 'break-tr'
+                ]}
+              >
+                <th scope="row">
+                  {#if row.kind === 'session'}
+                    <strong>{row.time}</strong>
                   {:else}
-                    <em>{@html row.titleHtml}</em>
+                    {row.time}
                   {/if}
-                {:else if row.text && row.linkUrl}
-                  {row.text}
-                  {' '}
-                  <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                    {row.linkLabel || row.linkUrl}
-                  </a>
-                {:else if row.linkUrl}
-                  <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                    {row.linkLabel || row.linkUrl}
-                  </a>
-                {:else}
-                  {row.text}
-                {/if}
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
+                </th>
+                <td>
+                  {#if row.speaker}
+                    <strong>{row.speaker}</strong>
+                    {#if row.title || row.text || row.linkUrl}<br />{/if}
+                  {/if}
+                  {#if row.title}
+                    {#if row.linkUrl}
+                      <em>
+                        <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
+                          {@html row.titleHtml}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
+                        </a>
+                      </em>
+                    {:else}
+                      <em>{@html row.titleHtml}</em>
+                    {/if}
+                  {:else if row.text && row.linkUrl}
+                    {row.text}
+                    {' '}
+                    <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
+                      {row.linkLabel || row.linkUrl}
+                    </a>
+                  {:else if row.linkUrl}
+                    <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
+                      {row.linkLabel || row.linkUrl}
+                    </a>
+                  {:else}
+                    {row.text}
+                  {/if}
+                </td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    {/each}
   </section>
 {/if}
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { workshopIsPast } from '#lib/content.ts';
+  import { eventIsPast } from '#lib/content.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -18,12 +18,11 @@
     mountedNow = Date.now();
   });
 
-  const todayIso = $derived(new Date(now).toISOString().slice(0, 10));
   const upcomingWorkshops = $derived(
-    allWorkshops.filter((workshop) => !workshopIsPast(workshop.date, todayIso)).reverse()
+    allWorkshops.filter((workshop) => !eventIsPast(workshop.date, workshop.end, now)).reverse()
   );
   const pastWorkshops = $derived(
-    allWorkshops.filter((workshop) => workshopIsPast(workshop.date, todayIso))
+    allWorkshops.filter((workshop) => eventIsPast(workshop.date, workshop.end, now))
   );
 </script>
 

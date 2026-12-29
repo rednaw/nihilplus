@@ -73,13 +73,22 @@ collections:
         direction: descending
     fields:
       - name: date
-        label: Date & Time
+        label: Start Date & Time
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: HH:mm
         format: YYYY-MM-DD HH:mm
         picker_utc: true
         required: true
+      - name: end
+        label: End Date & Time
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: HH:mm
+        format: YYYY-MM-DD HH:mm
+        picker_utc: true
+        required: false
+        hint: Optional. Past after this time. When empty, past after the start.
       - name: author
         label: Speaker
         widget: string
@@ -298,13 +307,23 @@ collections:
         required: false
         hint: Defaults to Title if omitted.
       - name: date
-        label: Start Date
+        label: Start Date & Time
         widget: datetime
         date_format: YYYY-MM-DD
-        time_format: false
-        format: YYYY-MM-DD
+        time_format: HH:mm
+        format: YYYY-MM-DD HH:mm
+        picker_utc: true
         required: true
-        hint: Used to sort workshops newest first.
+        hint: Used to sort workshops newest first. Past after this time when End is empty.
+      - name: end
+        label: End Date & Time
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: HH:mm
+        format: YYYY-MM-DD HH:mm
+        picker_utc: true
+        required: false
+        hint: Optional. Past after this time. When empty, past after the start.
       - name: date_label
         label: Display Date(s)
         widget: string

@@ -14,6 +14,7 @@ import {
   asSponsorVariant,
   contactPage,
   experimentItemFromDoc,
+  eventIsPast,
   experimentPages,
   experimentsPage,
   formatDate,
@@ -33,7 +34,6 @@ import {
   seminarItemFromDoc,
   seminarPage,
   seminarPages,
-  workshopIsPast,
   workshopItemFromDoc,
   workshopPages,
   workshopsPage
@@ -100,6 +100,37 @@ describe('sample content behaviour', () => {
     expect(winter.timestamp).toBe(Date.UTC(2026, 10, 13, 15, 0));
     expect(summer.timestamp).toBe(Date.UTC(2026, 5, 22, 14, 0));
     expect(formatDate('2026-11-13 16:00', true, SEMINAR_TIME_ZONE).timestamp).toBe(winter.timestamp);
+  });
+
+  it('formats an optional seminar end and keeps workshop clock times in Europe/Amsterdam', () => {
+    const seminar = seminarItemFromDoc(
+      'seminars/sample-range.md',
+      doc({
+        data: {
+          date: '2026-11-13 16:00',
+          end: '2026-11-13 18:00',
+          author: 'Ada',
+          title: 'Range talk'
+        },
+        titleHtml: 'Range talk'
+      })
+    );
+    expect(seminar.formattedDate).toBe('13 November 2026 16:00 – 13 November 2026 18:00');
+    expect(seminar.end).toBe('2026-11-13 18:00');
+
+    const workshop = workshopItemFromDoc(
+      'workshops/sample-time.md',
+      doc({
+        data: {
+          date: '2026-11-13 10:00',
+          end: '2026-11-15 17:00',
+          title: 'Timed workshop'
+        }
+      })
+    );
+    expect(workshop.timestamp).toBe(Date.UTC(2026, 10, 13, 9, 0));
+    expect(workshop.dateLabel).toBe('13 November 2026 10:00 – 15 November 2026 17:00');
+    expect(workshop.end).toBe('2026-11-15 17:00');
   });
 
   it('gives a seminar its own page only when it has a schedule or a body', () => {
@@ -280,11 +311,23 @@ describe('sample content behaviour', () => {
     expect(days[0]?.rows[0]?.kind).toBe('talk');
   });
 
-  it('treats a workshop as past only after its start date', () => {
-    expect(workshopIsPast('2024-01-31', '2026-12-28')).toBe(true);
-    expect(workshopIsPast('2026-12-28', '2026-12-28')).toBe(false);
-    expect(workshopIsPast('2027-01-15', '2026-12-28')).toBe(false);
-    expect(workshopIsPast('', '2026-12-28')).toBe(false);
+  it('marks an event past after its end, or after its start when the end is missing', () => {
+    const start = '2026-11-13 16:00';
+    const end = '2026-11-13 18:00';
+    const startTs = formatDate(start, true, SEMINAR_TIME_ZONE).timestamp;
+    const endTs = formatDate(end, true, SEMINAR_TIME_ZONE).timestamp;
+
+    expect(eventIsPast(start, '', startTs - 1)).toBe(false);
+    expect(eventIsPast(start, '', startTs)).toBe(true);
+    expect(eventIsPast(start, end, startTs)).toBe(false);
+    expect(eventIsPast(start, end, endTs - 1)).toBe(false);
+    expect(eventIsPast(start, end, endTs)).toBe(true);
+
+    const noonOnStartDay = Date.UTC(2026, 11, 28, 12, 0);
+    expect(eventIsPast('2026-12-28', '', noonOnStartDay)).toBe(false);
+    expect(eventIsPast('2026-12-27', '', noonOnStartDay)).toBe(true);
+    expect(eventIsPast('2026-12-29', '', noonOnStartDay)).toBe(false);
+    expect(eventIsPast('', '', noonOnStartDay)).toBe(false);
   });
 
   it('rejects unknown role, sponsor, and schedule-row values with the file name', () => {
@@ -331,6 +374,9 @@ describe('live content checks', () => {
     }
     for (const item of allSeminars) {
       assertValidDate(item.timestamp, `seminar "${item.slug}" (${item.date})`);
+      if (item.end) {
+        assertValidDate(formatDate(item.end, true, SEMINAR_TIME_ZONE).timestamp, `seminar "${item.slug}" end (${item.end})`);
+      }
       expect(item.hasSubpage).toBe(Boolean(item.abstractHtml || item.days.length > 0));
       if (item.hasSubpage) {
         expect(item.moreUrl).toBe(`${SITE_BASE}/seminars/${item.slug}/`);
@@ -353,6 +399,9 @@ describe('live content checks', () => {
 
     for (const w of allWorkshops) {
       assertValidDate(w.timestamp, `workshop "${w.slug}" (${w.date})`);
+      if (w.end) {
+        assertValidDate(formatDate(w.end, true, SEMINAR_TIME_ZONE).timestamp, `workshop "${w.slug}" end (${w.end})`);
+      }
       expect(w.hasSubpage).toBe(Boolean(w.bodyHtml || w.days.length > 0));
       if (w.hasSubpage) {
         expect(w.moreUrl).toBe(`${SITE_BASE}/workshops/${w.slug}/`);
@@ -493,7 +542,7 @@ describe('live content checks', () => {
         name: string;
         folder?: string;
         files?: Array<{ name?: string; file: string; format?: string }>;
-        fields?: unknown[];
+        fields?: Array<{ name?: string; time_format?: unknown; required?: boolean; fields?: unknown[] }>;
       }>;
     };
 
@@ -502,6 +551,16 @@ describe('live content checks', () => {
     expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
     expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
     expect(cfg.media_libraries?.default?.config?.slugify_filename).toBe(true);
+
+    for (const name of ['seminars', 'workshops'] as const) {
+      const fields = cfg.collections.find((c) => c.name === name)?.fields;
+      const start = fields?.find((f) => f.name === 'date');
+      const end = fields?.find((f) => f.name === 'end');
+      expect(start?.time_format, `${name} start should include a time`).toBe('HH:mm');
+      expect(end, `${name} should have an optional end`).toBeTruthy();
+      expect(end?.required).not.toBe(true);
+      expect(end?.time_format, `${name} end should include a time`).toBe('HH:mm');
+    }
 
     const collectionNames = cfg.collections.map((c) => c.name);
     expect(collectionNames).toEqual(

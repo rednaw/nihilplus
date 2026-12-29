@@ -81,6 +81,7 @@ export interface NewsItem {
 export interface SeminarItem {
   slug: string;
   date: string;
+  end: string;
   timestamp: number;
   formattedDate: string;
   author: string;
@@ -165,6 +166,7 @@ export interface WorkshopItem {
   hasSubpage: boolean;
   moreUrl: string;
   date: string;
+  end: string;
   timestamp: number;
   dateLabel: string;
   locationHtml: string;
@@ -435,9 +437,50 @@ export function parseMailingList(data: Record<string, unknown>): MailingListInfo
   };
 }
 
-/** True when a date-only workshop start (`YYYY-MM-DD`) is before today's UTC date. */
-export function workshopIsPast(dateIso: string, todayIso = new Date().toISOString().slice(0, 10)): boolean {
-  return Boolean(dateIso) && dateIso < todayIso;
+function calendarDateInZone(now: number, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date(now));
+}
+
+function formatEventWhen(
+  startRaw: unknown,
+  endRaw: unknown,
+  timeZone = SEMINAR_TIME_ZONE
+): { timestamp: number; formatted: string; iso: string; end: string } {
+  const startParsed = parseDateValue(startRaw, timeZone);
+  const start = formatDate(startRaw, startParsed.hasTime, timeZone);
+  const endValue = asString(endRaw);
+  if (!endValue) {
+    return { timestamp: start.timestamp, formatted: start.formatted, iso: start.iso, end: '' };
+  }
+  const endParsed = parseDateValue(endRaw, timeZone);
+  const end = formatDate(endRaw, startParsed.hasTime || endParsed.hasTime, timeZone);
+  return {
+    timestamp: start.timestamp,
+    formatted:
+      start.formatted && end.formatted ? `${start.formatted} – ${end.formatted}` : start.formatted,
+    iso: start.iso,
+    end: end.iso
+  };
+}
+
+/**
+ * Past after the end instant, or after the start when the end is missing.
+ * A date-only deciding value stays current for that calendar day in Europe/Amsterdam.
+ */
+export function eventIsPast(start: unknown, end?: unknown, now = Date.now()): boolean {
+  const deciding = asString(end) ? end : start;
+  const parsed = parseDateValue(deciding, SEMINAR_TIME_ZONE);
+  if (!parsed.year) return false;
+  if (!parsed.hasTime) {
+    const dateIso = `${parsed.year}-${String(parsed.month).padStart(2, '0')}-${String(parsed.day).padStart(2, '0')}`;
+    return dateIso < calendarDateInZone(now, SEMINAR_TIME_ZONE);
+  }
+  return parsed.timestamp <= now;
 }
 
 export const homePage: PageIntroContent = {
@@ -518,12 +561,13 @@ export function seminarItemFromDoc(
   { data, bodyHtml, titleHtml, locationHtml }: CompiledMarkdownDocument
 ): SeminarItem {
   const slug = slugFromPath(filePath);
-  const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
+  const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
   const days = parseWorkshopDays(data.days, filePath);
   const hasSubpage = Boolean(bodyHtml || days.length > 0);
   return {
     slug,
     date: iso,
+    end,
     timestamp,
     formattedDate: formatted,
     author: asString(data.author),
@@ -621,7 +665,7 @@ export function workshopItemFromDoc(
   { data, bodyHtml, titleHtml, headingHtml, locationHtml, registrationNoteHtml }: CompiledMarkdownDocument
 ): WorkshopItem {
   const slug = slugFromPath(filePath);
-  const { timestamp, formatted, iso } = formatDate(data.date, false);
+  const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
   const title = asString(data.title);
   const heading = asString(data.heading) || title;
   const days = parseWorkshopDays(data.days, filePath);
@@ -635,6 +679,7 @@ export function workshopItemFromDoc(
     hasSubpage,
     moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
     date: iso,
+    end,
     timestamp,
     dateLabel: asString(data.date_label) || formatted,
     locationHtml,
