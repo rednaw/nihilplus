@@ -40,6 +40,7 @@ export type ScheduleRowKind = 'talk' | 'break' | 'session' | 'other';
 
 export interface PageIntroContent {
   heading: string;
+  headingHtml: string;
   bodyHtml: string;
 }
 
@@ -57,7 +58,9 @@ export interface SeminarPageContent extends PageIntroContent {
 
 export interface ContactPageContent {
   heading: string;
+  headingHtml: string;
   subtitle: string;
+  subtitleHtml: string;
   columnsHtml: string[];
   bodyHtml: string;
   mailingList: MailingListInfo | null;
@@ -105,6 +108,7 @@ export interface PersonItem {
 
 export interface EmbedItem {
   title: string;
+  titleHtml: string;
   url: string;
   height: number;
 }
@@ -122,7 +126,9 @@ export interface ExperimentItem {
   moreUrl: string;
   moreIsExternal: boolean;
   hasSubpage: boolean;
+  nameHtml: string;
   pageTitle: string;
+  pageTitleHtml: string;
   contactName: string;
   contactEmail: string;
   sponsors: SponsorVariant;
@@ -135,6 +141,7 @@ export interface WorkshopScheduleRow {
   kind: ScheduleRowKind;
   speaker: string;
   title: string;
+  titleHtml: string;
   text: string;
   linkUrl: string;
   linkLabel: string;
@@ -145,13 +152,16 @@ export interface WorkshopScheduleDay {
   label: string;
   shortLabel: string;
   heading: string;
+  headingHtml: string;
   rows: WorkshopScheduleRow[];
 }
 
 export interface WorkshopItem {
   slug: string;
   title: string;
+  titleHtml: string;
   heading: string;
+  headingHtml: string;
   hasSubpage: boolean;
   moreUrl: string;
   date: string;
@@ -360,8 +370,10 @@ export function parseEmbeds(raw: unknown): EmbedItem[] {
     const url = asString(obj.url);
     if (!url) continue;
     const heightNum = Number(obj.height);
+    const title = asString(obj.title) || 'Embedded content';
     embeds.push({
-      title: asString(obj.title) || 'Embedded content',
+      title,
+      titleHtml: asString(obj.titleHtml) || title,
       url,
       height: Number.isFinite(heightNum) && heightNum > 0 ? heightNum : 400
     });
@@ -389,6 +401,7 @@ export function parseWorkshopDays(raw: unknown, filePath: string): WorkshopSched
         kind: asRowKind(row.kind, filePath),
         speaker: asString(row.speaker),
         title: asString(row.title),
+        titleHtml: asString(row.titleHtml) || asString(row.title),
         text: asString(row.text),
         linkUrl: resolveMaybeAsset(asString(row.link_url)),
         linkLabel: asString(row.link_label)
@@ -399,6 +412,7 @@ export function parseWorkshopDays(raw: unknown, filePath: string): WorkshopSched
       label,
       shortLabel,
       heading,
+      headingHtml: asString(obj.headingHtml) || heading,
       rows
     });
   }
@@ -428,38 +442,46 @@ export function workshopIsPast(dateIso: string, todayIso = new Date().toISOStrin
 
 export const homePage: PageIntroContent = {
   heading: asString(rawHomeDoc.data.heading),
+  headingHtml: rawHomeDoc.headingHtml || asString(rawHomeDoc.data.heading),
   bodyHtml: rawHomeDoc.bodyHtml
 };
 
 export const seminarPage: SeminarPageContent = {
   heading: asString(rawSeminarDoc.data.heading),
+  headingHtml: rawSeminarDoc.headingHtml || asString(rawSeminarDoc.data.heading),
   bodyHtml: rawSeminarDoc.bodyHtml,
   mailingList: parseMailingList(rawSeminarDoc.data)
 };
 
 export const peoplePage: PageIntroContent = {
   heading: asString(rawPeopleDoc.data.heading),
+  headingHtml: rawPeopleDoc.headingHtml || asString(rawPeopleDoc.data.heading),
   bodyHtml: rawPeopleDoc.bodyHtml
 };
 
 export const experimentsPage: PageIntroContent = {
   heading: asString(rawExperimentsDoc.data.heading),
+  headingHtml: rawExperimentsDoc.headingHtml || asString(rawExperimentsDoc.data.heading),
   bodyHtml: rawExperimentsDoc.bodyHtml
 };
 
 export const workshopsPage: PageIntroContent = {
   heading: asString(rawWorkshopsDoc.data.heading),
+  headingHtml: rawWorkshopsDoc.headingHtml || asString(rawWorkshopsDoc.data.heading),
   bodyHtml: rawWorkshopsDoc.bodyHtml
 };
 
 export const publicationsPage: PageIntroContent = {
   heading: asString(rawPublicationsDoc.data.heading),
+  headingHtml: rawPublicationsDoc.headingHtml || asString(rawPublicationsDoc.data.heading),
   bodyHtml: rawPublicationsDoc.bodyHtml
 };
 
 export const contactPage: ContactPageContent = {
   heading: asString(rawContactDoc.data.heading),
+  headingHtml: rawContactDoc.headingHtml || asString(rawContactDoc.data.heading),
   subtitle: asString(rawContactDoc.data.subtitle),
+  subtitleHtml: rawContactDoc.subtitleHtml || asString(rawContactDoc.data.subtitle),
   columnsHtml: rawContactDoc.columnsHtml ?? [],
   bodyHtml: rawContactDoc.bodyHtml,
   mailingList: parseMailingList(rawContactDoc.data)
@@ -550,7 +572,7 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
 
 export function experimentItemFromDoc(
   filePath: string,
-  { data, bodyHtml, summaryHtml }: CompiledMarkdownDocument
+  { data, bodyHtml, summaryHtml, nameHtml, pageTitleHtml }: CompiledMarkdownDocument
 ): ExperimentItem {
   const slug = slugFromPath(filePath);
   const { timestamp, iso } = formatDate(data.date, false);
@@ -573,7 +595,9 @@ export function experimentItemFromDoc(
     moreUrl,
     moreIsExternal,
     hasSubpage,
+    nameHtml: nameHtml || name,
     pageTitle: asString(data.page_title) || name,
+    pageTitleHtml: pageTitleHtml || nameHtml || asString(data.page_title) || name,
     contactName: asString(data.contact_name),
     contactEmail: asString(data.contact_email),
     sponsors: asSponsorVariant(data.sponsors, filePath),
@@ -594,17 +618,20 @@ export function getExperimentBySlug(slug: string): ExperimentItem | undefined {
 
 export function workshopItemFromDoc(
   filePath: string,
-  { data, bodyHtml, locationHtml, registrationNoteHtml }: CompiledMarkdownDocument
+  { data, bodyHtml, titleHtml, headingHtml, locationHtml, registrationNoteHtml }: CompiledMarkdownDocument
 ): WorkshopItem {
   const slug = slugFromPath(filePath);
   const { timestamp, formatted, iso } = formatDate(data.date, false);
   const title = asString(data.title);
+  const heading = asString(data.heading) || title;
   const days = parseWorkshopDays(data.days, filePath);
   const hasSubpage = Boolean(bodyHtml || days.length > 0);
   return {
     slug,
     title,
-    heading: asString(data.heading) || title,
+    titleHtml: titleHtml || title,
+    heading,
+    headingHtml: headingHtml || titleHtml || heading,
     hasSubpage,
     moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
     date: iso,

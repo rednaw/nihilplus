@@ -29,7 +29,7 @@
 <SeoHead title="People" description={peoplePage.bodyHtml} path="/people/" />
 
 <section class="band title-band">
-  <h1>{peoplePage.heading}</h1>
+  <h1>{@html peoplePage.headingHtml}</h1>
 </section>
 
 {#if peoplePage.bodyHtml}

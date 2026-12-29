@@ -1,6 +1,5 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { plainText } from '#lib/seo.ts';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
   import type { PageData } from './$types';
 
@@ -16,7 +15,7 @@
 <SeoHead title={SITE_TITLE} description={homePage.bodyHtml} path="/" />
 
 <section class="band title-band">
-  <h1>{homePage.heading}</h1>
+  <h1>{@html homePage.headingHtml}</h1>
 </section>
 
 <section class="band prose">
@@ -50,7 +49,7 @@
                 target={item.isExternal ? '_blank' : undefined}
                 rel={item.isExternal ? 'noopener noreferrer' : undefined}
               >
-                {plainText(item.titleHtml)}
+                {@html item.titleHtml}
               </a>
             </p>
           {/if}

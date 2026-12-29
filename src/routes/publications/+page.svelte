@@ -60,7 +60,7 @@
 <SeoHead title="Publications" description={publicationsPage.bodyHtml} path="/publications/" />
 
 <section class="band title-band publications-band">
-  <h1>{publicationsPage.heading}</h1>
+  <h1>{@html publicationsPage.headingHtml}</h1>
 </section>
 
 {#if publicationsPage.bodyHtml}
@@ -100,22 +100,22 @@
             <div class="pub-actions">
               {#if entry.urlPaper}
                 <a class="pub-pill" href={entry.urlPaper} target="_blank" rel="noopener noreferrer">
-                  Paper: {entry.title}
+                  Paper: {@html entry.titleHtml}
                 </a>
               {/if}
               {#if entry.urlLink}
                 <a class="pub-pill" href={entry.urlLink} target="_blank" rel="noopener noreferrer">
-                  Link: {entry.title}
+                  Link: {@html entry.titleHtml}
                 </a>
               {/if}
               {#if entry.urlSlides}
                 <a class="pub-pill" href={entry.urlSlides} target="_blank" rel="noopener noreferrer">
-                  Slides: {entry.title}
+                  Slides: {@html entry.titleHtml}
                 </a>
               {/if}
               {#if entry.doi}
                 <a class="pub-pill" href={entry.doi} target="_blank" rel="noopener noreferrer">
-                  DOI: {entry.title}
+                  DOI: {@html entry.titleHtml}
                 </a>
               {/if}
               {#if entry.abstract}

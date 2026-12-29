@@ -1,6 +1,5 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { plainText } from '#lib/seo.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -37,7 +36,7 @@
           target={item.isExternal ? '_blank' : undefined}
           rel={item.isExternal ? 'noopener noreferrer' : undefined}
         >
-          {plainText(item.titleHtml)}
+          {@html item.titleHtml}
         </a>
       </p>
     {/if}

@@ -9,6 +9,10 @@ export interface CompiledMarkdownDocument {
   data: Record<string, unknown>;
   bodyHtml: string;
   titleHtml: string;
+  headingHtml: string;
+  nameHtml: string;
+  pageTitleHtml: string;
+  subtitleHtml: string;
   locationHtml: string;
   summaryHtml: string;
   registrationNoteHtml: string;

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { canonicalUrl, SITE_TITLE } from '#lib/site-config.ts';
-  import { metaDescription } from '#lib/seo.ts';
+  import { metaDescription, plainText } from '#lib/seo.ts';
 
   interface Props {
     title: string;
@@ -9,7 +9,8 @@
   }
 
   let { title, description, path }: Props = $props();
-  const fullTitle = $derived(title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`);
+  const plainTitle = $derived(plainText(title) || SITE_TITLE);
+  const fullTitle = $derived(plainTitle === SITE_TITLE ? SITE_TITLE : `${plainTitle} — ${SITE_TITLE}`);
   const summary = $derived(metaDescription(description));
   const url = $derived(canonicalUrl(path));
 </script>

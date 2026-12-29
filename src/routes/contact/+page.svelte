@@ -17,12 +17,12 @@
 />
 
 <section class="band title-band">
-  <h1>{contactPage.heading}</h1>
+  <h1>{@html contactPage.headingHtml}</h1>
 </section>
 
 {#if contactPage.subtitle}
   <section class="band contact-head-band">
-    <h2>{contactPage.subtitle}</h2>
+    <h2>{@html contactPage.subtitleHtml}</h2>
   </section>
 {/if}
 

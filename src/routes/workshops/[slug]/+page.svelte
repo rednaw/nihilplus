@@ -43,13 +43,13 @@
 </script>
 
 <SeoHead
-  title={workshop.title}
-  description={workshop.bodyHtml || workshop.heading}
+  title={workshop.titleHtml}
+  description={workshop.bodyHtml || workshop.headingHtml}
   path={`/workshops/${workshop.slug}/`}
 />
 
 <section class="band title-band">
-  <h1>{workshop.heading}</h1>
+  <h1>{@html workshop.headingHtml}</h1>
 </section>
 
 <section class="band prose">
@@ -62,7 +62,7 @@
     <p>
       Zoom link:
       <a href={workshop.zoomUrl} target="_blank" rel="noopener noreferrer">
-        {workshop.title} Zoom meeting
+        {@html workshop.titleHtml} Zoom meeting
       </a>
     </p>
   {/if}
@@ -81,7 +81,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Register for {workshop.title}
+          Register for {@html workshop.titleHtml}
         </a>
       </p>
     {/if}
@@ -120,7 +120,7 @@
       aria-labelledby={workshop.days.length > 1 ? `day-tab-${activeDay.key}` : undefined}
     >
       {#if activeDay.heading}
-        <h3 class="section-heading">{activeDay.heading}</h3>
+        <h3 class="section-heading">{@html activeDay.headingHtml}</h3>
       {/if}
       <table class="schedule-table">
         <tbody>
@@ -147,11 +147,11 @@
                   {#if row.linkUrl}
                     <em>
                       <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                        {row.title}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
+                        {@html row.titleHtml}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
                       </a>
                     </em>
                   {:else}
-                    <em>{row.title}</em>
+                    <em>{@html row.titleHtml}</em>
                   {/if}
                 {:else if row.text && row.linkUrl}
                   {row.text}
@@ -180,7 +180,7 @@
     <p>
       Poster:
       <a href={workshop.posterUrl} target="_blank" rel="noopener noreferrer">
-        {workshop.title} poster
+        {@html workshop.titleHtml} poster
       </a>
     </p>
   </section>

@@ -30,7 +30,7 @@
 <SeoHead title="Workshops" description={workshopsPage.bodyHtml} path="/workshops/" />
 
 <section class="band title-band">
-  <h1>{workshopsPage.heading}</h1>
+  <h1>{@html workshopsPage.headingHtml}</h1>
 </section>
 
 {#if workshopsPage.bodyHtml}
@@ -58,7 +58,7 @@
       {#each upcomingWorkshops as workshop (workshop.slug)}
         <li>
           <p class="description">
-            <strong>{workshop.title}</strong>
+            <strong>{@html workshop.titleHtml}</strong>
           </p>
           <p>{workshop.dateLabel}</p>
           {#if workshop.locationHtml}
@@ -66,7 +66,7 @@
           {/if}
           {#if workshop.moreUrl}
             <p>
-              <a href={workshop.moreUrl}>{workshop.title}</a>
+              <a href={workshop.moreUrl}>{@html workshop.titleHtml}</a>
             </p>
           {/if}
         </li>
@@ -92,7 +92,7 @@
         {#each pastWorkshops as workshop (workshop.slug)}
           <li>
             <p class="description">
-              <strong>{workshop.title}</strong>
+              <strong>{@html workshop.titleHtml}</strong>
             </p>
             <p>{workshop.dateLabel}</p>
             {#if workshop.locationHtml}
@@ -100,7 +100,7 @@
             {/if}
             {#if workshop.moreUrl}
               <p>
-                <a href={workshop.moreUrl}>{workshop.title}</a>
+                <a href={workshop.moreUrl}>{@html workshop.titleHtml}</a>
               </p>
             {/if}
           </li>

@@ -14,7 +14,7 @@
 <SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/experiments/" />
 
 <section class="band title-band">
-  <h1>{experimentsPage.heading}</h1>
+  <h1>{@html experimentsPage.headingHtml}</h1>
 </section>
 
 {#if experimentsPage.bodyHtml}
@@ -31,24 +31,24 @@
       {#each allExperiments as exp (exp.slug)}
         <li>
           <p class="description">
-            <strong>{exp.name}</strong> by <em>{exp.authors}</em>
+            <strong>{@html exp.nameHtml}</strong> by <em>{exp.authors}</em>
           </p>
 
           {#if exp.slides || exp.paper || exp.directory}
             <p>
               {#if exp.slides}
                 <a href={exp.slides} target="_blank" rel="noopener noreferrer">
-                  Slides: {exp.name}
+                  Slides: {@html exp.nameHtml}
                 </a>
               {/if}
               {#if exp.paper}
                 {#if exp.slides} | {/if}
-                <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper: {exp.name}</a>
+                <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper: {@html exp.nameHtml}</a>
               {/if}
               {#if exp.directory}
                 {#if exp.slides || exp.paper} | {/if}
                 <a href={exp.directory} target="_blank" rel="noopener noreferrer">
-                  Data and analysis: {exp.name}
+                  Data and analysis: {@html exp.nameHtml}
                 </a>
               {/if}
             </p>
@@ -65,7 +65,7 @@
                 target={exp.moreIsExternal ? '_blank' : undefined}
                 rel={exp.moreIsExternal ? 'noopener noreferrer' : undefined}
               >
-                {exp.name}
+                {@html exp.nameHtml}
               </a>
             </p>
           {/if}

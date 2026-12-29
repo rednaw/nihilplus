@@ -24,7 +24,7 @@
 <SeoHead title="Seminars" description={seminarPage.bodyHtml} path="/seminars/" />
 
 <section class="band title-band">
-  <h1>{seminarPage.heading}</h1>
+  <h1>{@html seminarPage.headingHtml}</h1>
 </section>
 
 {#if seminarPage.bodyHtml}
@@ -61,7 +61,7 @@
           {/if}
           {#if seminar.moreUrl}
             <p>
-              <a href={seminar.moreUrl}>{seminar.title}</a>
+              <a href={seminar.moreUrl}>{@html seminar.titleHtml}</a>
             </p>
           {/if}
         </li>
@@ -96,7 +96,7 @@
             {/if}
             {#if seminar.moreUrl}
               <p>
-                <a href={seminar.moreUrl}>{seminar.title}</a>
+                <a href={seminar.moreUrl}>{@html seminar.titleHtml}</a>
               </p>
             {/if}
           </li>

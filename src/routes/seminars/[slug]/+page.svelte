@@ -1,6 +1,5 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { plainText } from '#lib/seo.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -42,8 +41,8 @@
 </script>
 
 <SeoHead
-  title={seminar.title}
-  description={seminar.abstractHtml || seminar.title}
+  title={seminar.titleHtml}
+  description={seminar.abstractHtml || seminar.titleHtml}
   path={`/seminars/${seminar.slug}/`}
 />
 
@@ -61,7 +60,7 @@
   {#if seminar.slidesUrl}
     <p>
       <a href={seminar.slidesUrl} target="_blank" rel="noopener noreferrer">
-        Slides: {plainText(seminar.titleHtml)}
+        Slides: {@html seminar.titleHtml}
       </a>
     </p>
   {/if}
@@ -99,7 +98,7 @@
       aria-labelledby={seminar.days.length > 1 ? `day-tab-${activeDay.key}` : undefined}
     >
       {#if activeDay.heading}
-        <h3 class="section-heading">{activeDay.heading}</h3>
+        <h3 class="section-heading">{@html activeDay.headingHtml}</h3>
       {/if}
       <table class="schedule-table">
         <tbody>
@@ -126,11 +125,11 @@
                   {#if row.linkUrl}
                     <em>
                       <a href={row.linkUrl} target="_blank" rel="noopener noreferrer">
-                        {row.title}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
+                        {@html row.titleHtml}{#if /\.pdf($|\?)/i.test(row.linkUrl)} slides{/if}
                       </a>
                     </em>
                   {:else}
-                    <em>{row.title}</em>
+                    <em>{@html row.titleHtml}</em>
                   {/if}
                 {:else if row.text && row.linkUrl}
                   {row.text}

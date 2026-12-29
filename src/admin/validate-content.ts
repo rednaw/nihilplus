@@ -38,14 +38,43 @@ export function validateRenderedContent(
 ): FieldErrors | undefined {
   const errors: FieldErrors = {};
 
-  if (collection === 'news' || collection === 'seminars') {
+  if (collection === 'news' || collection === 'seminars' || collection === 'workshops') {
     addError(errors, 'title', renderError(renderInlineMarkdown, asText(data.title)));
+  }
+  if (collection === 'workshops') {
+    addError(errors, 'heading', renderError(renderInlineMarkdown, asText(data.heading)));
+  }
+  if (collection === 'experiments') {
+    addError(errors, 'name', renderError(renderInlineMarkdown, asText(data.name)));
+    addError(errors, 'page_title', renderError(renderInlineMarkdown, asText(data.page_title)));
+    addError(errors, 'summary', renderError(renderMarkdown, asText(data.summary)));
+  }
+  if (collection === 'pages') {
+    addError(errors, 'heading', renderError(renderInlineMarkdown, asText(data.heading)));
+    addError(errors, 'subtitle', renderError(renderInlineMarkdown, asText(data.subtitle)));
   }
   if (collection === 'seminars' || collection === 'workshops') {
     addError(errors, 'location', renderError(renderInlineMarkdown, asText(data.location)));
-  }
-  if (collection === 'experiments') {
-    addError(errors, 'summary', renderError(renderMarkdown, asText(data.summary)));
+    if (Array.isArray(data.days)) {
+      data.days.forEach((day, dayIndex) => {
+        if (!day || typeof day !== 'object') return;
+        const item = day as { heading?: unknown; rows?: unknown };
+        addError(
+          errors,
+          `days.${dayIndex}.heading`,
+          renderError(renderInlineMarkdown, asText(item.heading))
+        );
+        if (!Array.isArray(item.rows)) return;
+        item.rows.forEach((row, rowIndex) => {
+          if (!row || typeof row !== 'object') return;
+          addError(
+            errors,
+            `days.${dayIndex}.rows.${rowIndex}.title`,
+            renderError(renderInlineMarkdown, asText((row as { title?: unknown }).title))
+          );
+        });
+      });
+    }
   }
   if (collection === 'workshops') {
     addError(
@@ -53,6 +82,16 @@ export function validateRenderedContent(
       'registration_note',
       renderError(renderInlineMarkdown, asText(data.registration_note))
     );
+  }
+  if (collection === 'experiments' && Array.isArray(data.embeds)) {
+    data.embeds.forEach((embed, index) => {
+      if (!embed || typeof embed !== 'object') return;
+      addError(
+        errors,
+        `embeds.${index}.title`,
+        renderError(renderInlineMarkdown, asText((embed as { title?: unknown }).title))
+      );
+    });
   }
   if (collection !== 'publications') {
     addError(errors, 'body', renderError(renderMarkdown, asText(data.body)));
