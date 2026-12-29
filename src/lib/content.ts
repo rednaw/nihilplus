@@ -81,10 +81,14 @@ export interface SeminarItem {
   timestamp: number;
   formattedDate: string;
   author: string;
+  title: string;
   titleHtml: string;
   locationHtml: string;
   slidesUrl: string;
   abstractHtml: string;
+  hasSubpage: boolean;
+  moreUrl: string;
+  days: WorkshopScheduleDay[];
 }
 
 export interface PersonItem {
@@ -484,20 +488,33 @@ export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
 export const allSeminars: SeminarItem[] = Object.entries(rawSeminarDocs)
   .map(([filePath, { data, bodyHtml, titleHtml, locationHtml }]) => {
+    const slug = slugFromPath(filePath);
     const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
+    const days = parseWorkshopDays(data.days, filePath);
+    const hasSubpage = Boolean(bodyHtml || days.length > 0);
     return {
-      slug: slugFromPath(filePath),
+      slug,
       date: iso,
       timestamp,
       formattedDate: formatted,
       author: asString(data.author),
+      title: asString(data.title),
       titleHtml,
       locationHtml,
       slidesUrl: resolveMaybeAsset(asString(data.slides)),
-      abstractHtml: bodyHtml
+      abstractHtml: bodyHtml,
+      hasSubpage,
+      moreUrl: hasSubpage ? sitePath(`/seminars/${slug}/`) : '',
+      days
     };
   })
   .sort((a, b) => a.timestamp - b.timestamp);
+
+export const seminarPages: SeminarItem[] = allSeminars.filter((seminar) => seminar.hasSubpage);
+
+export function getSeminarBySlug(slug: string): SeminarItem | undefined {
+  return seminarPages.find((seminar) => seminar.slug === slug);
+}
 
 const byLastName = (a: PersonItem, b: PersonItem) =>
   a.lastname.localeCompare(b.lastname, 'en', { sensitivity: 'base' });

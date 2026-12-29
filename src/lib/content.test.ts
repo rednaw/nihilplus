@@ -16,6 +16,7 @@ import {
   experimentPages,
   experimentsPage,
   getExperimentBySlug,
+  getSeminarBySlug,
   getWorkshopBySlug,
   homePage,
   latestNews,
@@ -23,6 +24,7 @@ import {
   publicationsByYear,
   publicationsPage,
   seminarPage,
+  seminarPages,
   workshopIsPast,
   workshopPages,
   workshopsPage
@@ -107,10 +109,21 @@ describe('content collections', () => {
       expect(item.titleHtml.length, `seminar[${i}] (${item.date}) missing title`).toBeGreaterThan(
         0
       );
+      expect(item.hasSubpage).toBe(Boolean(item.abstractHtml || item.days.length > 0));
+      if (item.hasSubpage) {
+        expect(item.moreUrl).toBe(`${SITE_BASE}/seminars/${item.slug}/`);
+        expect(getSeminarBySlug(item.slug)).toEqual(item);
+      } else {
+        expect(item.moreUrl).toBe('');
+        expect(getSeminarBySlug(item.slug)).toBeUndefined();
+      }
       if (i > 0) {
         expect(allSeminars[i - 1].timestamp).toBeLessThanOrEqual(item.timestamp);
       }
     }
+
+    expect(seminarPages.length).toBeGreaterThan(0);
+    expect(getSeminarBySlug('non-existent-slug')).toBeUndefined();
   });
 
   it('treats seminar clock times as Europe/Amsterdam', () => {

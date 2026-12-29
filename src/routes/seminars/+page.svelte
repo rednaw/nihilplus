@@ -1,6 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { plainText } from '#lib/seo.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -11,12 +11,17 @@
   const seminarPage = $derived(data.seminarPage);
   const allSeminars = $derived(data.allSeminars);
 
-  const now = Date.now();
+  let mountedNow = $state<number | undefined>(undefined);
+  const now = $derived(mountedNow ?? data.builtAt);
+  onMount(() => {
+    mountedNow = Date.now();
+  });
+
   const upcomingSeminars = $derived(allSeminars.filter((s) => s.timestamp > now));
   const pastSeminars = $derived(allSeminars.filter((s) => s.timestamp <= now).reverse());
 </script>
 
-<SeoHead title="Seminar" description={seminarPage.bodyHtml} path="/seminar/" />
+<SeoHead title="Seminars" description={seminarPage.bodyHtml} path="/seminars/" />
 
 <section class="band title-band">
   <h1>{seminarPage.heading}</h1>
@@ -33,30 +38,36 @@
   <hr />
 </section>
 
-{#if upcomingSeminars.length === 0}
+{#if allSeminars.length === 0}
+  <section class="band">
+    <p>No seminars yet.</p>
+  </section>
+{:else if upcomingSeminars.length === 0}
   <section class="band">
     <p>Nothing scheduled.</p>
   </section>
 {:else}
-  {#each upcomingSeminars as sem (sem.date + sem.author)}
-    <article class="band meeting">
-      <h3><strong>{sem.author}</strong></h3>
-      <h3>{sem.formattedDate}</h3>
-      <h4>{@html sem.locationHtml}</h4>
-      <hr />
-      <h3><em>{@html sem.titleHtml}</em></h3>
-      {#if sem.slidesUrl}
-        <p>
-          <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">
-            Slides: {plainText(sem.titleHtml)}
-          </a>
-        </p>
-      {/if}
-      {#if sem.abstractHtml}
-        <div class="markdown-body">{@html sem.abstractHtml}</div>
-      {/if}
-    </article>
-  {/each}
+  <section class="band">
+    <ul class="seminar-list">
+      {#each upcomingSeminars as seminar (seminar.slug)}
+        <li>
+          <p class="description">
+            <strong>{seminar.author}</strong>
+          </p>
+          <p>{@html seminar.titleHtml}</p>
+          <p>{seminar.formattedDate}</p>
+          {#if seminar.locationHtml}
+            <p>{@html seminar.locationHtml}</p>
+          {/if}
+          {#if seminar.moreUrl}
+            <p>
+              <a href={seminar.moreUrl}>{seminar.title}</a>
+            </p>
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  </section>
 {/if}
 
 <section class="band past-band">
@@ -71,25 +82,27 @@
         </svg>
       </h2>
     </summary>
-    {#each pastSeminars as sem (sem.date + sem.author)}
-      <article class="band meeting">
-        <h3><strong>{sem.author}</strong></h3>
-        <h3>{sem.formattedDate}</h3>
-        <h4>{@html sem.locationHtml}</h4>
-        <hr />
-        <h3><em>{@html sem.titleHtml}</em></h3>
-        {#if sem.slidesUrl}
-          <p>
-            <a href={sem.slidesUrl} target="_blank" rel="noopener noreferrer">
-              Slides: {plainText(sem.titleHtml)}
-            </a>
-          </p>
-        {/if}
-        {#if sem.abstractHtml}
-          <div class="markdown-body">{@html sem.abstractHtml}</div>
-        {/if}
-      </article>
-    {/each}
+    {#if pastSeminars.length > 0}
+      <ul class="seminar-list">
+        {#each pastSeminars as seminar (seminar.slug)}
+          <li>
+            <p class="description">
+              <strong>{seminar.author}</strong>
+            </p>
+            <p>{@html seminar.titleHtml}</p>
+            <p>{seminar.formattedDate}</p>
+            {#if seminar.locationHtml}
+              <p>{@html seminar.locationHtml}</p>
+            {/if}
+            {#if seminar.moreUrl}
+              <p>
+                <a href={seminar.moreUrl}>{seminar.title}</a>
+              </p>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    {/if}
   </details>
   <hr />
 </section>

@@ -53,11 +53,11 @@
         </li>
         <li class="nav-item">
           <a
-            class={['nav-link', isActive('/seminar/') && 'active']}
-            href={sitePath('/seminar/')}
+            class={['nav-link', isActive('/seminars/', true) && 'active']}
+            href={sitePath('/seminars/')}
             onclick={closeMenus}
           >
-            Seminar
+            Seminars
           </a>
         </li>
         <li class="nav-item">

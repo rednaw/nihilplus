@@ -97,11 +97,73 @@ collections:
         media_folder: /static/assets/slides
         public_folder: assets/slides
         hint: Upload a PDF or paste an external URL.
+      - name: days
+        label: Schedule Days
+        widget: list
+        required: false
+        hint: 1 day renders a single table; 2+ days renders interactive day tabs.
+        fields:
+          - name: label
+            label: Day Label
+            widget: string
+            required: true
+            hint: e.g. Friday (or Schedule for a single-day seminar)
+          - name: short_label
+            label: Short Mobile Label
+            widget: string
+            required: false
+            hint: e.g. FRI (defaults to first 3 letters of Day Label)
+          - name: heading
+            label: Day Heading
+            widget: string
+            required: false
+            hint: e.g. Friday 13.11.2026
+          - name: rows
+            label: Schedule Rows
+            widget: list
+            required: true
+            fields:
+              - name: time
+                label: Time / Session Label
+                widget: string
+                required: true
+              - name: kind
+                label: Row Style
+                widget: select
+                options:
+                  - { label: Talk, value: talk }
+                  - { label: Break, value: break }
+                  - { label: Session Header, value: session }
+                  - { label: Other, value: other }
+                default: talk
+                required: true
+              - name: speaker
+                label: Speaker
+                widget: string
+                required: false
+              - name: title
+                label: Talk Title
+                widget: string
+                required: false
+              - name: text
+                label: Text / Note
+                widget: string
+                required: false
+              - name: link_url
+                label: Slides / Link URL
+                widget: file
+                required: false
+                media_folder: /static/assets/slides
+                public_folder: assets/slides
+              - name: link_label
+                label: Link Label
+                widget: string
+                required: false
       - name: body
         label: Abstract
         widget: markdown
         required: false
-        hint: Supports $...$ and $$...$$ LaTeX math.
+        hint: Filling this (or a schedule) creates a page at /seminars/<slug>/. Supports $...$ and $$...$$ LaTeX math.
 
   - name: experiments
     label: Experiments
@@ -435,7 +497,7 @@ collections:
             widget: markdown
             required: true
       - name: seminar
-        label: Seminar Page
+        label: Seminars Page
         file: src/content/pages/seminar.md
         fields:
           - name: heading

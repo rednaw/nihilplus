@@ -133,7 +133,7 @@ export default defineConfig({
       prerender: {
         entries: ['*'],
         handleUnseenRoutes: ({ routes }) => {
-          const allowed = new Set(['/experiments/[slug]', '/workshops/[slug]']);
+          const allowed = new Set(['/experiments/[slug]', '/seminars/[slug]', '/workshops/[slug]']);
           const unexpected = routes.filter((route) => !allowed.has(route));
           if (unexpected.length > 0) {
             throw new Error(
