@@ -30,7 +30,6 @@
 </section>
 
 <section class="band prose">
-  <h2 class="section-heading">When &amp; Where</h2>
   <p><strong>{seminar.author}</strong></p>
   <p>{seminar.formattedDate}</p>
   {#if seminar.locationHtml}
@@ -43,9 +42,7 @@
   {/if}
   {#if seminar.slidesUrl}
     <p>
-      <a href={seminar.slidesUrl} target="_blank" rel="noopener noreferrer">
-        Slides: {@html seminar.titleHtml}
-      </a>
+      <a href={seminar.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a>
     </p>
   {/if}
 </section>
