@@ -83,6 +83,26 @@ describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
     expect(html).toContain('<p>Second</p>');
     expect(html).not.toBe('<p>First<br>Second</p>');
   });
+
+  it('keeps trailing-backslash hard breaks across CRLF', () => {
+    expect(renderMarkdown('Ada Example\\\r\nAssociate Professor')).toBe(
+      '<p>Ada Example<br>Associate Professor</p>'
+    );
+  });
+
+  it('leaves hard-break backslashes inside fenced and inline code', () => {
+    const fenced = renderMarkdown('```\nAda Example\\\nAssociate Professor\n```');
+    expect(fenced).toContain('Ada Example\\');
+    expect(fenced).not.toContain('<br>');
+
+    const tilde = renderMarkdown('~~~\nAda Example\\\nAssociate Professor\n~~~');
+    expect(tilde).toContain('Ada Example\\');
+    expect(tilde).not.toContain('<br>');
+
+    const inline = renderMarkdown('Use `Ada Example\\\nAssociate` then more');
+    expect(inline).toContain('Ada Example\\');
+    expect(inline).not.toContain('<br>');
+  });
 });
 
 describe('renderMathInText', () => {

@@ -65,6 +65,27 @@ function asString(value: unknown): string {
   return value === undefined || value === null ? '' : String(value).trim();
 }
 
+function isLeapYear(year: number): boolean {
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+}
+
+function daysInMonth(year: number, month: number): number {
+  return [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 0;
+}
+
+function isValidCivilDate(year: number, month: number, day: number, hour: number, minute: number): boolean {
+  return (
+    month >= 1 &&
+    month <= 12 &&
+    day >= 1 &&
+    day <= daysInMonth(year, month) &&
+    hour >= 0 &&
+    hour <= 23 &&
+    minute >= 0 &&
+    minute <= 59
+  );
+}
+
 function tzOffsetMs(instant: number, timeZone: string): number {
   const parts = getDateTimeFormatter(timeZone).formatToParts(new Date(instant));
   const value = (type: Intl.DateTimeFormatPartTypes) =>
@@ -117,7 +138,7 @@ export function parseDateValue(raw: unknown, timeZone?: string): ParsedDateValue
     };
   }
   const str = asString(raw);
-  const match = str.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  const match = str.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?$/);
   if (!match) {
     return { ...empty, iso: str };
   }
@@ -127,6 +148,9 @@ export function parseDateValue(raw: unknown, timeZone?: string): ParsedDateValue
   const hasTime = Boolean(match[4] && match[5]);
   const hour = hasTime ? Number(match[4]) : 0;
   const minute = hasTime ? Number(match[5]) : 0;
+  if (!isValidCivilDate(year, month, day, hour, minute)) {
+    return { ...empty, iso: str };
+  }
   const timestamp = timeZone
     ? zonedLocalToUtcMs(year, month, day, hour, minute, timeZone)
     : Date.UTC(year, month - 1, day, hour, minute);
@@ -139,7 +163,7 @@ export function formatDate(
   timeZone?: string
 ): { timestamp: number; formatted: string; iso: string } {
   const parsed = parseDateValue(raw, timeZone);
-  if (!parsed.timestamp) return { timestamp: 0, formatted: parsed.iso, iso: parsed.iso };
+  if (!parsed.year) return { timestamp: 0, formatted: parsed.iso, iso: parsed.iso };
   const month = MONTHS[parsed.month - 1];
   if (includeTime) {
     const hh = String(parsed.hasTime ? parsed.hour : 0).padStart(2, '0');

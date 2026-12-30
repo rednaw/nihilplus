@@ -327,6 +327,64 @@ describe('parseBibtex', () => {
       }
     ]);
   });
+
+  it('parses @comment(...) entries and escaped braces inside values', () => {
+    const sample = [
+      '@comment(ignored { brace)',
+      '@article{escaped2026,',
+      '  title = {Set \\{A\\} and \\} leftover},',
+      '  year = {2026}',
+      '}'
+    ].join('\n');
+    const res = parseBibtexWithDiagnostics(sample);
+    expect(res.diagnostics).toEqual([]);
+    expect(res.entries).toHaveLength(1);
+    expect(res.entries[0].title).toBe('Set {A} and } leftover');
+  });
+
+  it('reports trailing empty fields and duplicate field names', () => {
+    const trailing = '@article{empty2026,\n  title =\n}';
+    expect(parseBibtexWithDiagnostics(trailing).diagnostics).toEqual([
+      {
+        line: 2,
+        key: 'empty2026',
+        message: 'Missing value in field "title"'
+      }
+    ]);
+
+    const duplicate = [
+      '@article{dupfield2026,',
+      '  title = {First},',
+      '  title = {Second},',
+      '  year = {2026}',
+      '}'
+    ].join('\n');
+    const res = parseBibtexWithDiagnostics(duplicate);
+    expect(res.diagnostics).toEqual([
+      {
+        line: 3,
+        key: 'dupfield2026',
+        message: 'Duplicate field "title"'
+      }
+    ]);
+    expect(res.entries[0].title).toBe('Second');
+  });
+
+  it('falls back venue to institution or howpublished', () => {
+    const tech = parseBibtex(
+      '@techreport{rep2026, title={Report}, institution={Example Lab}, year={2026}}'
+    );
+    expect(tech[0].venue).toBe('Example Lab');
+    const misc = parseBibtex(
+      '@misc{note2026, title={Note}, howpublished={Online note}, year={2026}}'
+    );
+    expect(misc[0].venue).toBe('Online note');
+  });
+
+  it('keeps currency-like dollar spans out of math, matching Markdown', () => {
+    expect(decodeLatex('Costs $5 and $10')).toBe('Costs $5 and $10');
+    expect(decodeLatex('On $\\mathbf{XYZ}$ and $x^{10}$')).toBe('On $\\mathbf{XYZ}$ and $x^{10}$');
+  });
 });
 
 describe('src/content/papers.bib invariants', () => {

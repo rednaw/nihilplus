@@ -1,3 +1,5 @@
+import { matchInlineMath } from './markdown.ts';
+
 export interface BibEntry {
   key: string;
   type: string;
@@ -12,7 +14,6 @@ export interface BibEntry {
   pages: string;
   publisher: string;
   series: string;
-  address: string;
   note: string;
   abstract: string;
   doi: string;
@@ -70,7 +71,6 @@ const TEXT_WRAPPERS = new Set([
 ]);
 const TEXT_SWITCHES = new Set(['em', 'it', 'bf', 'tt', 'sc', 'rm', 'sf', 'sl']);
 
-const MATH_SPAN_RE = /\$\$[\s\S]+?\$\$|(?<!\\)\$(?!\s)(?:\\.|[^$\\\n])+(?<!\s)\$/g;
 const UNKNOWN_LATEX_RE = /\\(?:[a-zA-Z]+|[^a-zA-Z\s]|$)/g;
 
 function findMatchingBrace(text: string, openIdx: number): number {
@@ -145,11 +145,37 @@ function finalizeEscapes(
   return { text, unknownCommands };
 }
 
+function stashMathSpans(input: string, mathSpans: string[]): string {
+  let out = '';
+  let i = 0;
+  while (i < input.length) {
+    if (input.startsWith('$$', i)) {
+      const close = input.indexOf('$$', i + 2);
+      if (close !== -1) {
+        mathSpans.push(input.slice(i, close + 2));
+        out += `\uE000M${mathSpans.length - 1}\uE001`;
+        i = close + 2;
+        continue;
+      }
+    }
+    if (input[i] === '$' && input[i - 1] !== '\\') {
+      const matched = matchInlineMath(input.slice(i));
+      if (matched) {
+        mathSpans.push(matched.raw);
+        out += `\uE000M${mathSpans.length - 1}\uE001`;
+        i += matched.raw.length;
+        continue;
+      }
+    }
+    out += input[i];
+    i++;
+  }
+  return out;
+}
+
 function decodeLatexInternal(input: string): { text: string; unknownCommands: string[] } {
   const mathSpans: string[] = [];
-  const prepared = unwrapTextCommands(
-    input.trim().replace(MATH_SPAN_RE, (m) => `\uE000M${mathSpans.push(m) - 1}\uE001`)
-  )
+  const prepared = unwrapTextCommands(stashMathSpans(input.trim(), mathSpans))
     .replace(
       /\{\\(["'`^~=.])(?:\{(\\?[a-zA-Z])\}|(\\?[a-zA-Z]))\}|\\(["'`^~=.])(?:\{(\\?[a-zA-Z])\}|([a-zA-Z]))/g,
       (m, a1?: string, l1?: string, l2?: string, a2?: string, l3?: string, l4?: string) =>
@@ -268,12 +294,23 @@ export function formatAuthors(authors: string[]): string {
   return `${authors.slice(0, -1).join(', ')}, and ${authors[authors.length - 1]}`;
 }
 
-function lineAt(source: string, index: number): number {
-  let line = 1;
-  for (let i = 0; i < index && i < source.length; i++) {
-    if (source[i] === '\n') line++;
+function lineStarts(source: string): number[] {
+  const starts = [0];
+  for (let i = 0; i < source.length; i++) {
+    if (source[i] === '\n') starts.push(i + 1);
   }
-  return line;
+  return starts;
+}
+
+function lineAt(starts: number[], index: number): number {
+  let lo = 0;
+  let hi = starts.length - 1;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (starts[mid] <= index) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo + 1;
 }
 
 function isEscaped(text: string, index: number): boolean {
@@ -294,12 +331,16 @@ function skipIgnored(input: string, i: number, includeCommas = false): number {
 /** Find index just past closing `}` or `)` of an entry, honoring field-level `%` comments and literal `%` in values. */
 function scanEntryEnd(source: string, openPos: number, openChar: '{' | '(', isComment: boolean): number {
   const closeChar = openChar === '{' ? '}' : ')';
-  const baseDepth = openChar === '{' ? 1 : 0;
+  const baseDepth = isComment ? 1 : openChar === '{' ? 1 : 0;
   let braceDepth = baseDepth;
   let inQuote = false;
 
   for (let pos = openPos + 1; pos < source.length; pos++) {
     const ch = source[pos];
+    if (ch === '\\' && (source[pos + 1] === '{' || source[pos + 1] === '}')) {
+      pos++;
+      continue;
+    }
     if (isComment) {
       if (ch === openChar) braceDepth++;
       else if (ch === closeChar && --braceDepth === 0) return pos + 1;
@@ -348,9 +389,10 @@ export function parseBibtexWithDiagnostics(source: string): {
   const diagnostics: BibDiagnostic[] = [];
   const seenKeys = new Map<string, number>();
   const macros = new Map<string, string>(Object.entries(STANDARD_MACROS));
+  const starts = lineStarts(source);
 
   const addDiag = (offset: number, message: string, key?: string) => {
-    diagnostics.push({ line: lineAt(source, offset), ...(key !== undefined ? { key } : {}), message });
+    diagnostics.push({ line: lineAt(starts, offset), ...(key !== undefined ? { key } : {}), message });
   };
 
   const parseValue = (
@@ -368,6 +410,10 @@ export function parseBibtexWithDiagnostics(source: string): {
         const start = i++;
         let depth = 1;
         while (i < input.length && depth > 0) {
+          if (input[i] === '\\' && (input[i + 1] === '{' || input[i + 1] === '}')) {
+            i += 2;
+            continue;
+          }
           if (input[i] === '{') depth++;
           else if (input[i] === '}') depth--;
           i++;
@@ -446,10 +492,16 @@ export function parseBibtexWithDiagnostics(source: string): {
         continue;
       }
       i = skipIgnored(input, i + 1);
-      if (i >= input.length) break;
+      if (i >= input.length) {
+        addDiag(baseOffset + start, `Missing value in field "${name}"`, entryKey);
+        break;
+      }
       const { value, nextIndex } = parseValue(input, i, baseOffset, entryKey, `field "${name}"`);
       i = nextIndex;
-      fields[name] = { value, line: lineAt(source, baseOffset + start) };
+      if (fields[name]) {
+        addDiag(baseOffset + start, `Duplicate field "${name}"`, entryKey);
+      }
+      fields[name] = { value, line: lineAt(starts, baseOffset + start) };
     }
     return fields;
   };
@@ -473,7 +525,7 @@ export function parseBibtexWithDiagnostics(source: string): {
     if (ch === '@') {
       justClosedEntry = false;
       const at = i;
-      const entryLine = lineAt(source, at);
+      const entryLine = lineAt(starts, at);
       let pos = at + 1;
       while (pos < source.length && /[a-zA-Z]/.test(source[pos])) pos++;
       const type = source.slice(at + 1, pos).toLowerCase();
@@ -551,15 +603,22 @@ export function parseBibtexWithDiagnostics(source: string): {
         year: yearMatch ? Number(yearMatch[0]) : null,
         month: decodeField('month', fields.month),
         venue: decodeField(
-          fields.journal ? 'journal' : fields.booktitle ? 'booktitle' : 'school',
-          fields.journal ?? fields.booktitle ?? fields.school
+          fields.journal
+            ? 'journal'
+            : fields.booktitle
+              ? 'booktitle'
+              : fields.school
+                ? 'school'
+                : fields.institution
+                  ? 'institution'
+                  : 'howpublished',
+          fields.journal ?? fields.booktitle ?? fields.school ?? fields.institution ?? fields.howpublished
         ),
         volume: decodeField('volume', fields.volume),
         number: decodeField('number', fields.number),
         pages: decodeField('pages', fields.pages),
         publisher: decodeField('publisher', fields.publisher),
         series: decodeField('series', fields.series),
-        address: decodeField(fields.address ? 'address' : 'location', fields.address ?? fields.location),
         note: decodeField('note', fields.note),
         abstract: decodeField('abstract', fields.abstract),
         doi,

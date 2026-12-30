@@ -9,6 +9,7 @@ import {
   allPublications,
   allSeminars,
   allWorkshops,
+  compareNewestFirst,
   contactPage,
   experimentPages,
   experimentsPage,
@@ -64,6 +65,9 @@ describe('live content checks', () => {
     expect(Array.isArray(allWorkshops)).toBe(true);
     expect(Array.isArray(allPublications)).toBe(true);
     expect(latestNews).toEqual(allNews.slice(0, 3));
+    for (const collection of [allNews, allSeminars, allExperiments, allWorkshops]) {
+      expect([...collection].sort(compareNewestFirst)).toEqual(collection);
+    }
     expect(getSeminarBySlug('non-existent-slug')).toBeUndefined();
     expect(getExperimentBySlug('non-existent-slug')).toBeUndefined();
     expect(getWorkshopBySlug('non-existent-slug')).toBeUndefined();

@@ -14,8 +14,10 @@
   const allSeminars = $derived(data.allSeminars);
   const clock = createClientNow(() => data.builtAt);
 
-  const upcomingSeminars = $derived(allSeminars.filter((s) => !eventIsPast(s.date, '', clock.now)));
-  const pastSeminars = $derived(allSeminars.filter((s) => eventIsPast(s.date, '', clock.now)).reverse());
+  const upcomingSeminars = $derived(
+    allSeminars.filter((s) => !eventIsPast(s.date, '', clock.now)).reverse()
+  );
+  const pastSeminars = $derived(allSeminars.filter((s) => eventIsPast(s.date, '', clock.now)));
 </script>
 
 <SeoHead title="Seminars" description={seminarPage.bodyHtml} path="/seminars/" />

@@ -11,7 +11,7 @@ import type { PublicationEntry } from '../bibtex.ts';
 import { eventIsPast, formatDate, formatEventWhen, SEMINAR_TIME_ZONE } from '../dates.ts';
 import type { CompiledMarkdownDocument } from '../frontmatter.ts';
 import type { PersonRole } from '../person.ts';
-import { assetPath, sitePath } from '../site-config.ts';
+import { SITE_BASE, assetPath, sitePath } from '../site-config.ts';
 
 const rawNewsDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/news/*.md', {
   eager: true,
@@ -165,12 +165,32 @@ export function asPersonRole(value: unknown, filePath: string): PersonRole {
   unknownValue(filePath, 'role', asString(value) || '(missing)', 'main, collaborator, or alumni');
 }
 
-function resolveMaybeAsset(raw: string | null | undefined): string {
+function splitPathSuffix(value: string): { path: string; suffix: string } {
+  const index = value.search(/[?#]/);
+  if (index === -1) return { path: value, suffix: '' };
+  return { path: value.slice(0, index), suffix: value.slice(index) };
+}
+
+function alreadyPrefixed(path: string, base = SITE_BASE): boolean {
+  return Boolean(base) && (path === base || path.startsWith(`${base}/`));
+}
+
+export function resolveMaybeAsset(raw: string | null | undefined): string {
   const v = (raw ?? '').trim();
   if (!v) return '';
   if (/^(https?:\/\/|mailto:)/i.test(v)) return v;
-  if (/^(?:\.?\/)?assets[/\\]/i.test(v)) return assetPath(v);
-  return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
+  const { path, suffix } = splitPathSuffix(v);
+  if (/^(?:\.?\/)?assets[/\\]/i.test(path)) {
+    return assetPath(path) + suffix;
+  }
+  const rooted = path.startsWith('/') ? path : `/${path.replace(/^\/+/, '')}`;
+  const normalized = suffix || rooted.endsWith('/') ? rooted : `${rooted}/`;
+  if (alreadyPrefixed(normalized)) return `${normalized}${suffix}`;
+  return `${sitePath(normalized)}${suffix}`;
+}
+
+export function compareNewestFirst<T extends { timestamp: number; slug: string }>(a: T, b: T): number {
+  return b.timestamp - a.timestamp || a.slug.localeCompare(b.slug);
 }
 
 export function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
@@ -263,7 +283,7 @@ export function newsItemFromDoc(
 
 export const allNews: NewsItem[] = Object.entries(rawNewsDocs)
   .map(([filePath, doc]) => newsItemFromDoc(filePath, doc))
-  .sort((a, b) => b.timestamp - a.timestamp);
+  .sort(compareNewestFirst);
 
 export const latestNews: NewsItem[] = allNews.slice(0, 3);
 
@@ -293,7 +313,7 @@ export function seminarItemFromDoc(
 
 export const allSeminars: SeminarItem[] = Object.entries(rawSeminarDocs)
   .map(([filePath, doc]) => seminarItemFromDoc(filePath, doc))
-  .sort((a, b) => a.timestamp - b.timestamp);
+  .sort(compareNewestFirst);
 
 export const seminarPages: SeminarItem[] = allSeminars.filter((seminar) => seminar.hasSubpage);
 
@@ -361,7 +381,7 @@ export function experimentItemFromDoc(
 
 export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs)
   .map(([filePath, doc]) => experimentItemFromDoc(filePath, doc))
-  .sort((a, b) => b.timestamp - a.timestamp);
+  .sort(compareNewestFirst);
 
 export const experimentPages: ExperimentItem[] = allExperiments.filter((exp) => exp.hasSubpage);
 
@@ -394,7 +414,7 @@ export function workshopItemFromDoc(
 
 export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
   .map(([filePath, doc]) => workshopItemFromDoc(filePath, doc))
-  .sort((a, b) => b.timestamp - a.timestamp);
+  .sort(compareNewestFirst);
 
 export const workshopPages: WorkshopItem[] = allWorkshops.filter((workshop) => workshop.hasSubpage);
 

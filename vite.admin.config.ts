@@ -10,8 +10,12 @@ function copyAdminToPreview(): Plugin {
     name: 'copy-admin-preview',
     closeBundle() {
       if (!existsSync('.svelte-kit/output/client')) return;
-      cpSync(`${ADMIN_OUT}/cms.js`, `${PREVIEW_ADMIN}/cms.js`);
-      cpSync(`${ADMIN_OUT}/cms`, `${PREVIEW_ADMIN}/cms`, { recursive: true });
+      if (existsSync(`${ADMIN_OUT}/cms.js`)) {
+        cpSync(`${ADMIN_OUT}/cms.js`, `${PREVIEW_ADMIN}/cms.js`);
+      }
+      if (existsSync(`${ADMIN_OUT}/cms`)) {
+        cpSync(`${ADMIN_OUT}/cms`, `${PREVIEW_ADMIN}/cms`, { recursive: true });
+      }
     }
   };
 }

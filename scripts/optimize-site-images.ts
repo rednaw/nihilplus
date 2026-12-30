@@ -4,7 +4,7 @@
  *
  * Source files under static/ keep the names authors uploaded. Only build
  * output is changed. `vite preview` reads `.svelte-kit/output`, so that tree
- * is rewritten too when it is present.
+ * reuses the WebP files from `build/` and is rewritten without a second Sharp pass.
  *
  * Usage:
  *   node --experimental-strip-types scripts/optimize-site-images.ts [build]
@@ -16,7 +16,9 @@
 
 import { existsSync } from 'node:fs';
 import {
+  mirrorOptimizedImages,
   optimizeSiteImages,
+  rewriteAndRehashSite,
   rewriteBuiltReferences
 } from '../src/lib/optimize-site-images.ts';
 
@@ -34,10 +36,11 @@ try {
   const previewClient = '.svelte-kit/output/client';
   const previewPages = '.svelte-kit/output/prerendered';
   if (siteDir === 'build' && existsSync(`${previewClient}/assets`)) {
-    const preview = await optimizeSiteImages({ siteDir: previewClient });
-    const pages = await rewriteBuiltReferences(previewPages, preview.conversions, preview.renames);
+    await mirrorOptimizedImages(siteDir, previewClient, result.conversions);
+    const preview = await rewriteAndRehashSite(previewClient, result.conversions);
+    const pages = await rewriteBuiltReferences(previewPages, result.conversions, preview.renames);
     console.log(
-      `optimize-site-images: preview client converted=${preview.converted} prerendered rewritten=${pages}`
+      `optimize-site-images: preview client converted=${result.converted} prerendered rewritten=${pages}`
     );
   }
 } catch (err) {

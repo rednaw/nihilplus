@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { eventIsPast, formatDate, SEMINAR_TIME_ZONE } from './dates.ts';
 import {
   asPersonRole,
+  compareNewestFirst,
   experimentItemFromDoc,
   newsItemFromDoc,
   parseMailingList,
+  resolveMaybeAsset,
   seminarItemFromDoc,
   trimPastSeminarForDetail,
   trimPastSeminarForList,
@@ -221,7 +223,22 @@ describe('sample content behaviour', () => {
     expect(item.isExternal).toBe(false);
   });
 
-  it('sorts dated samples in the same order as the collections', () => {
+  it('resolves internal links, fragments, queries, and SITE_BASE prefixes', () => {
+    expect(resolveMaybeAsset('/workshops/meets-ai')).toBe(`${SITE_BASE}/workshops/meets-ai/`);
+    expect(resolveMaybeAsset(`${SITE_BASE}/workshops/meets-ai/`)).toBe(
+      `${SITE_BASE}/workshops/meets-ai/`
+    );
+    expect(resolveMaybeAsset('news/#sample')).toBe(`${SITE_BASE}/news/#sample`);
+    expect(resolveMaybeAsset('/seminars/sample/?from=news')).toBe(
+      `${SITE_BASE}/seminars/sample/?from=news`
+    );
+    expect(resolveMaybeAsset('assets/pdfs/sample.pdf#page=2')).toBe(
+      `${SITE_BASE}/assets/pdfs/sample.pdf#page=2`
+    );
+    expect(resolveMaybeAsset('https://example.org/x')).toBe('https://example.org/x');
+  });
+
+  it('sorts dated samples newest-first with slug tie-breakers', () => {
     const older = newsItemFromDoc(
       'news/older.md',
       doc({ data: { date: '2024-01-01', title: 'Older' }, titleHtml: 'Older' })
@@ -230,7 +247,7 @@ describe('sample content behaviour', () => {
       'news/newer.md',
       doc({ data: { date: '2025-01-01', title: 'Newer' }, titleHtml: 'Newer' })
     );
-    expect([older, newer].sort((a, b) => b.timestamp - a.timestamp).map((item) => item.slug)).toEqual([
+    expect([older, newer].sort(compareNewestFirst).map((item) => item.slug)).toEqual([
       'newer',
       'older'
     ]);
@@ -243,10 +260,20 @@ describe('sample content behaviour', () => {
       'seminars/second.md',
       doc({ data: { date: '2026-02-06 16:00', author: 'Ada', title: 'Second' }, titleHtml: 'Second' })
     );
-    expect([second, first].sort((a, b) => a.timestamp - b.timestamp).map((item) => item.slug)).toEqual([
-      'first',
-      'second'
+    expect([first, second].sort(compareNewestFirst).map((item) => item.slug)).toEqual([
+      'second',
+      'first'
     ]);
+
+    const alpha = newsItemFromDoc(
+      'news/alpha.md',
+      doc({ data: { date: '2025-01-01', title: 'Alpha' }, titleHtml: 'Alpha' })
+    );
+    const beta = newsItemFromDoc(
+      'news/beta.md',
+      doc({ data: { date: '2025-01-01', title: 'Beta' }, titleHtml: 'Beta' })
+    );
+    expect([beta, alpha].sort(compareNewestFirst).map((item) => item.slug)).toEqual(['alpha', 'beta']);
   });
 
   it('marks an event past after its end, or after its start when the end is missing', () => {

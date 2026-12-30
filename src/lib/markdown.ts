@@ -21,7 +21,7 @@ function escapeHtml(text: string): string {
 }
 
 /** Match an inline `$...$` span at the start of `src`, avoiding currency like `$5 and $10`. */
-function matchInlineMath(src: string): { raw: string; expr: string } | null {
+export function matchInlineMath(src: string): { raw: string; expr: string } | null {
   if (!src.startsWith('$') || src.startsWith('$$')) return null;
   if (src.length < 3 || /\s/.test(src[1])) return null;
 
@@ -134,15 +134,90 @@ function rewriteLocalUrls(html: string, base: string): string {
   return rewriteRootRelativeUrls(rewriteAssetUrls(html, base), base);
 }
 
+function atLineStart(source: string, index: number): boolean {
+  return index === 0 || source[index - 1] === '\n';
+}
+
+function consumeFencedBlock(source: string, index: number): number {
+  if (!atLineStart(source, index)) return -1;
+  let i = index;
+  let spaces = 0;
+  while (i < source.length && source[i] === ' ' && spaces < 3) {
+    i++;
+    spaces++;
+  }
+  const fence = source[i];
+  if (fence !== '`' && fence !== '~') return -1;
+  let width = 0;
+  while (source[i + width] === fence) width++;
+  if (width < 3) return -1;
+
+  let cursor = i + width;
+  while (cursor < source.length && source[cursor] !== '\n') cursor++;
+  if (cursor < source.length) cursor++;
+
+  while (cursor < source.length) {
+    let p = cursor;
+    let indent = 0;
+    while (p < source.length && source[p] === ' ' && indent < 3) {
+      p++;
+      indent++;
+    }
+    let close = 0;
+    while (source[p + close] === fence) close++;
+    if (close >= width) {
+      let end = p + close;
+      while (end < source.length && source[end] !== '\n') end++;
+      if (end < source.length) end++;
+      return end;
+    }
+    while (cursor < source.length && source[cursor] !== '\n') cursor++;
+    if (cursor < source.length) cursor++;
+  }
+  return source.length;
+}
+
+function consumeInlineCode(source: string, index: number): number {
+  if (source[index] !== '`') return -1;
+  let width = 0;
+  while (source[index + width] === '`') width++;
+  let i = index + width;
+  while (i < source.length) {
+    if (source[i] === '`') {
+      let close = 0;
+      while (source[i + close] === '`') close++;
+      if (close === width) return i + close;
+      i += close;
+      continue;
+    }
+    i++;
+  }
+  return -1;
+}
+
 /**
- * Turn a trailing `\` hard break into two spaces, without touching math
- * or treating a following blank line as part of the break.
+ * Turn a trailing `\` hard break into two spaces, without touching math,
+ * fenced/inline code, or treating a following blank line as part of the break.
  */
 function rewriteHardLineBreaks(source: string): string {
   let out = '';
   let i = 0;
 
   while (i < source.length) {
+    const fenceEnd = consumeFencedBlock(source, i);
+    if (fenceEnd !== -1) {
+      out += source.slice(i, fenceEnd);
+      i = fenceEnd;
+      continue;
+    }
+
+    const codeEnd = consumeInlineCode(source, i);
+    if (codeEnd !== -1) {
+      out += source.slice(i, codeEnd);
+      i = codeEnd;
+      continue;
+    }
+
     if (source.startsWith('$$', i)) {
       const close = source.indexOf('$$', i + 2);
       if (close !== -1) {
@@ -162,7 +237,7 @@ function rewriteHardLineBreaks(source: string): string {
     }
 
     if (source[i] === '\\') {
-      const hardBreak = source.slice(i).match(/^\\[ \t]*\n/);
+      const hardBreak = source.slice(i).match(/^\\[ \t]*\r?\n/);
       if (hardBreak) {
         out += '  \n';
         i += hardBreak[0].length;
