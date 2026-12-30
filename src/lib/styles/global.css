@@ -298,7 +298,8 @@ hr {
 }
 
 .prose table,
-.markdown-body table {
+.markdown-body table,
+body:not(:has(.page-shell)) table {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0 1.5rem;
@@ -308,7 +309,9 @@ hr {
 .prose th,
 .prose td,
 .markdown-body th,
-.markdown-body td {
+.markdown-body td,
+body:not(:has(.page-shell)) th,
+body:not(:has(.page-shell)) td {
   padding: 0.6rem 0.75rem;
   vertical-align: top;
   text-align: left;
@@ -316,27 +319,31 @@ hr {
 }
 
 .prose thead th,
-.markdown-body thead th {
+.markdown-body thead th,
+body:not(:has(.page-shell)) thead th {
   background-color: rgba(0, 0, 0, 0.05);
   border-bottom: 2px solid var(--color-border-strong);
   font-weight: 600;
 }
 
 .prose tbody tr:hover,
-.markdown-body tbody tr:hover {
+.markdown-body tbody tr:hover,
+body:not(:has(.page-shell)) tbody tr:hover {
   background-color: rgba(0, 0, 0, 0.025);
 }
 
 @media (max-width: 700px) {
   .prose table,
-  .markdown-body table {
+  .markdown-body table,
+  body:not(:has(.page-shell)) table {
     display: block;
     overflow-x: auto;
   }
 }
 
 .prose iframe,
-.markdown-body iframe {
+.markdown-body iframe,
+body:not(:has(.page-shell)) iframe {
   width: 100%;
   max-width: 100%;
   border: 0;
@@ -345,7 +352,8 @@ hr {
 }
 
 .prose details,
-.markdown-body details {
+.markdown-body details,
+body:not(:has(.page-shell)) details {
   margin: 1rem 0;
   padding: 0.75rem 1rem;
   background-color: rgba(0, 0, 0, 0.03);
@@ -354,18 +362,21 @@ hr {
 }
 
 .prose details > summary,
-.markdown-body details > summary {
+.markdown-body details > summary,
+body:not(:has(.page-shell)) details > summary {
   cursor: pointer;
   font-weight: 600;
 }
 
 .prose details[open] > summary,
-.markdown-body details[open] > summary {
+.markdown-body details[open] > summary,
+body:not(:has(.page-shell)) details[open] > summary {
   margin-bottom: 0.5rem;
 }
 
 .prose blockquote,
-.markdown-body blockquote {
+.markdown-body blockquote,
+body:not(:has(.page-shell)) blockquote {
   margin: 1rem 0;
   padding: 0.25rem 0 0.25rem 1rem;
   border-left: 3px solid var(--color-border-strong);

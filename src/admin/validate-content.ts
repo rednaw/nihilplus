@@ -1,11 +1,21 @@
 import { parseBibtexWithDiagnostics } from '../lib/bibtex.ts';
+import { parseDateValue } from '../lib/dates.ts';
 import { renderInlineMarkdown, renderMarkdown, renderMathInText } from '../lib/markdown.ts';
-import { validatePapersBib } from './validate-papers.ts';
+import type { PersonRole } from '../lib/person.ts';
 
 type FieldErrors = Record<string, string>;
 
+const PERSON_ROLES: PersonRole[] = ['main', 'collaborator', 'alumni'];
+const DATED_COLLECTIONS = new Set(['news', 'seminars', 'workshops', 'experiments']);
+
 function asText(value: unknown): string {
   return typeof value === 'string' ? value : '';
+}
+
+function asLabel(value: unknown): string {
+  if (value === undefined || value === null || value === '') return '(missing)';
+  if (value instanceof Date) return value.toISOString();
+  return String(value).trim() || '(missing)';
 }
 
 function renderError(render: (source: string) => string, source: string): string | undefined {
@@ -30,13 +40,48 @@ function papersSource(body: unknown): string {
   return '';
 }
 
-/** Field errors from the site renderer, or `undefined` when every compiled field renders. */
+function dateError(value: unknown, required: boolean): string | undefined {
+  if (value === undefined || value === null || value === '') {
+    return required ? 'Date is required.' : undefined;
+  }
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? `Invalid date "${value.toISOString()}".` : undefined;
+  }
+  const parsed = parseDateValue(value);
+  return parsed.year ? undefined : `Invalid date "${asLabel(value)}". Expected YYYY-MM-DD or YYYY-MM-DD HH:MM.`;
+}
+
+function roleError(value: unknown): string | undefined {
+  const role = asLabel(value).toLowerCase();
+  if (PERSON_ROLES.includes(role as PersonRole)) return undefined;
+  return `Unknown role "${asLabel(value)}". Expected main, collaborator, or alumni.`;
+}
+
+function formatDiagnostics(
+  diagnostics: Array<{ line: number; key?: string; message: string }>
+): string {
+  return diagnostics
+    .map((d) => `${d.line}${d.key ? ` [${d.key}]` : ''}: ${d.message}`)
+    .join('\n');
+}
+
+/** Field errors from the site renderer, dates, and enums, or `undefined` when every compiled field is valid. */
 export function validateRenderedContent(
   collection: string,
   file: string | undefined,
   data: Record<string, unknown>
 ): FieldErrors | undefined {
   const errors: FieldErrors = {};
+
+  if (DATED_COLLECTIONS.has(collection)) {
+    addError(errors, 'date', dateError(data.date, true));
+  }
+  if (collection === 'workshops') {
+    addError(errors, 'end', dateError(data.end, false));
+  }
+  if (collection === 'people') {
+    addError(errors, 'role', roleError(data.role));
+  }
 
   if (collection === 'news' || collection === 'seminars' || collection === 'workshops') {
     addError(errors, 'title', renderError(renderInlineMarkdown, asText(data.title)));
@@ -70,14 +115,16 @@ export function validateRenderedContent(
   return Object.keys(errors).length > 0 ? errors : undefined;
 }
 
-/** BibTeX parse errors, then title/abstract renderer errors, for the CMS papers file. */
+/** BibTeX parse errors, required title/authors/year, then title/abstract renderer errors. */
 export function validatePapersFile(data: { body?: unknown }): { body: string } | undefined {
-  const parseErrors = validatePapersBib(data);
-  if (parseErrors) return parseErrors;
+  const { entries, diagnostics } = parseBibtexWithDiagnostics(papersSource(data.body));
+  if (diagnostics.length > 0) return { body: formatDiagnostics(diagnostics) };
 
-  const { entries } = parseBibtexWithDiagnostics(papersSource(data.body));
   const messages: string[] = [];
   for (const entry of entries) {
+    if (!entry.title) messages.push(`[${entry.key}] missing title`);
+    if (entry.authors.length === 0) messages.push(`[${entry.key}] missing authors`);
+    if (entry.year == null) messages.push(`[${entry.key}] missing year`);
     const titleError = renderError(renderMathInText, entry.title);
     if (titleError) messages.push(`[${entry.key}] title: ${titleError}`);
     const abstractError = renderError(renderMarkdown, entry.abstract);

@@ -15,6 +15,7 @@ function entryData(relPath: string): Record<string, unknown> {
 describe('validateRenderedContent', () => {
   it('rejects the broken seminar title from the CMS check', () => {
     const result = validateRenderedContent('seminars', undefined, {
+      date: '2026-11-13 16:00',
       title: '$\\frac{1$',
       body: 'Abstract.'
     });
@@ -24,6 +25,7 @@ describe('validateRenderedContent', () => {
   it('accepts a seminar title and abstract with valid math', () => {
     expect(
       validateRenderedContent('seminars', undefined, {
+        date: '2026-11-13 16:00',
         title: 'Notes on $\\emptyset$',
         location: 'Room [F1.15](https://example.org)',
         body: 'See $\\Diamond \\varphi$.'
@@ -32,14 +34,20 @@ describe('validateRenderedContent', () => {
   });
 
   it('rejects invalid math in news, experiment, workshop, and page fields', () => {
-    expect(validateRenderedContent('news', undefined, { title: 'Ok', body: 'Broken $\\frac{1$' })?.body).toMatch(
-      /Invalid LaTeX math/
-    );
     expect(
-      validateRenderedContent('experiments', undefined, { summary: 'Broken $\\frac{1$', body: '' })?.summary
+      validateRenderedContent('news', undefined, { date: '2025-09-02', title: 'Ok', body: 'Broken $\\frac{1$' })
+        ?.body
+    ).toMatch(/Invalid LaTeX math/);
+    expect(
+      validateRenderedContent('experiments', undefined, {
+        date: '2024-01-01',
+        summary: 'Broken $\\frac{1$',
+        body: ''
+      })?.summary
     ).toMatch(/Invalid LaTeX math/);
     expect(
       validateRenderedContent('workshops', undefined, {
+        date: '2025-02-06',
         title: 'Ok',
         location: 'Broken $\\frac{1$',
         body: ''
@@ -82,12 +90,70 @@ describe('validateRenderedContent', () => {
       ).toBeUndefined();
     }
   });
+
+  it('rejects missing or invalid dates and unknown people roles', () => {
+    expect(validateRenderedContent('news', undefined, { title: 'Ok', body: '' })?.date).toMatch(/required/i);
+    expect(
+      validateRenderedContent('seminars', undefined, { date: '2026-02-31', title: 'Ok', body: '' })?.date
+    ).toMatch(/Invalid date/);
+    expect(
+      validateRenderedContent('workshops', undefined, {
+        date: '2025-02-06',
+        end: '2025-13-01',
+        title: 'Ok',
+        body: ''
+      })?.end
+    ).toMatch(/Invalid date/);
+    expect(
+      validateRenderedContent('experiments', undefined, { date: new Date('2024-01-01'), body: '' })
+    ).toBeUndefined();
+    expect(validateRenderedContent('people', undefined, { role: 'core', body: '' })?.role).toMatch(
+      /Unknown role/
+    );
+    expect(validateRenderedContent('people', undefined, { role: 'alumni', body: '' })).toBeUndefined();
+  });
 });
 
 describe('validatePapersFile', () => {
+  it('accepts valid BibTeX from string or code-widget object', () => {
+    const valid =
+      '@article{doe2024,\n  author = {Alice Doe},\n  title = {Example Logic},\n  year = {2024}\n}\n';
+    expect(validatePapersFile({ body: valid })).toBeUndefined();
+    expect(validatePapersFile({ body: { code: valid } })).toBeUndefined();
+  });
+
+  it('allows a %-commented entry', () => {
+    const source = [
+      '% @article{draft2026,',
+      '%   author = {Alice Doe},',
+      '%   title = {Draft}',
+      '% }',
+      '@article{ok2025,',
+      '  author = {Alice Doe},',
+      '  title = {Published},',
+      '  year = {2025}',
+      '}'
+    ].join('\n');
+    expect(validatePapersFile({ body: source })).toBeUndefined();
+  });
+
   it('still reports BibTeX parse errors', () => {
-    const result = validatePapersFile({ body: '@article{dup2024, title = {First}}\n@article{dup2024, title = {Second}}' });
+    const result = validatePapersFile({
+      body: '@article{dup2024, title = {First}}\n@article{dup2024, title = {Second}}'
+    });
     expect(result?.body).toMatch(/dup2024/);
+    expect(result?.body).toMatch(/duplicate/i);
+  });
+
+  it('rejects an unclosed entry', () => {
+    const result = validatePapersFile({ body: '@article{unclosed2024,\n  title = {Missing brace}\n' });
+    expect(result?.body).toMatch(/unclosed2024/);
+    expect(result?.body).toMatch(/unclosed/i);
+  });
+
+  it('rejects a missing @ before an entry', () => {
+    const result = validatePapersFile({ body: 'article{noat2024,\n  title = {Missing at}\n}\n' });
+    expect(result?.body).toMatch(/missing.*@|@/i);
   });
 
   it('rejects a publication title the site renderer cannot compile', () => {
@@ -96,6 +162,18 @@ describe('validatePapersFile', () => {
     });
     expect(result?.body).toMatch(/bad2026/);
     expect(result?.body).toMatch(/Invalid LaTeX math/);
+  });
+
+  it('rejects a publication missing title, authors, or year', () => {
+    expect(
+      validatePapersFile({ body: '@article{noyear2026,\n  author = {Ada},\n  title = {Has title}\n}\n' })?.body
+    ).toMatch(/missing year/);
+    expect(
+      validatePapersFile({ body: '@article{noauthor2026,\n  title = {Has title},\n  year = {2026}\n}\n' })?.body
+    ).toMatch(/missing authors/);
+    expect(
+      validatePapersFile({ body: '@article{notitle2026,\n  author = {Ada},\n  year = {2026}\n}\n' })?.body
+    ).toMatch(/missing title/);
   });
 
   it('accepts the current papers.bib file', () => {

@@ -2,12 +2,25 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
+import { validatePapersFile, validateRenderedContent } from './src/admin/validate-content.ts';
 import { parseBibtexWithDiagnostics } from './src/lib/bibtex.ts';
 import { parseFrontmatter } from './src/lib/frontmatter.ts';
 import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './src/lib/markdown.ts';
 import { SITE_BASE } from './src/lib/site-config.ts';
 
 const ADMIN_CMS_PATH = `${SITE_BASE}/admin/cms.js`;
+
+function contentTarget(file: string): { collection: string; file?: string } | undefined {
+  const posix = file.replaceAll('\\', '/');
+  const match = posix.match(/\/src\/content\/([^/]+)\/([^/]+\.md)$/);
+  if (!match) return undefined;
+  const [, folder, name] = match;
+  if (folder === 'pages') return { collection: 'pages', file: name.replace(/\.md$/i, '') };
+  if (folder === 'news' || folder === 'seminars' || folder === 'workshops' || folder === 'experiments' || folder === 'people') {
+    return { collection: folder };
+  }
+  return undefined;
+}
 
 /** Serve the unbundled admin entry at `/admin/cms.js` during `vite dev`. */
 function adminCmsDevPlugin(): Plugin {
@@ -46,6 +59,19 @@ function contentMarkdownPlugin(): Plugin {
       const file = (id.split('\0').pop() ?? id).split('?')[0];
       if (!file.endsWith('.md') || !/[/\\]src[/\\]content[/\\]/.test(file)) return;
       const doc = parseFrontmatter(code, file);
+      const target = contentTarget(file);
+      if (target) {
+        const errors = validateRenderedContent(target.collection, target.file, {
+          ...doc.data,
+          body: doc.body
+        });
+        if (errors) {
+          const details = Object.entries(errors)
+            .map(([field, message]) => `${file}: ${field}: ${message}`)
+            .join('\n');
+          throw new Error(`Invalid content:\n${details}`);
+        }
+      }
       const compiled = {
         data: doc.data,
         bodyHtml: renderMarkdown(doc.body),
@@ -86,25 +112,16 @@ function bibtexDataPlugin(): Plugin {
     transform(code, id) {
       const file = (id.split('\0').pop() ?? id).split('?')[0];
       if (!file.endsWith('.bib')) return;
-      const { entries, diagnostics } = parseBibtexWithDiagnostics(code);
-      if (diagnostics.length > 0) {
-        const details = diagnostics
-          .map((d) => `${file}:${d.line}${d.key ? ` [${d.key}]` : ''}: ${d.message}`)
-          .join('\n');
-        throw new Error(`Invalid BibTeX:\n${details}`);
+      const paperErrors = validatePapersFile({ body: code });
+      if (paperErrors) {
+        throw new Error(`Invalid BibTeX in ${file}:\n${paperErrors.body}`);
       }
-      const compiled = entries.map((entry) => {
-        try {
-          return {
-            ...entry,
-            titleHtml: renderMathInText(entry.title),
-            abstractHtml: renderMarkdown(entry.abstract)
-          };
-        } catch (err) {
-          const message = err instanceof Error ? err.message : String(err);
-          throw new Error(`${file} [${entry.key}]: ${message}`);
-        }
-      });
+      const { entries } = parseBibtexWithDiagnostics(code);
+      const compiled = entries.map((entry) => ({
+        ...entry,
+        titleHtml: renderMathInText(entry.title),
+        abstractHtml: renderMarkdown(entry.abstract)
+      }));
       return {
         code: `export default ${JSON.stringify(compiled)};`,
         map: { mappings: '' }
