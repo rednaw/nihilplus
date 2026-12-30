@@ -189,7 +189,7 @@ describe('sample content behaviour', () => {
           date: '2024-01-01',
           name: 'Listed',
           authors: 'Ada',
-          more_url: 'https://example.org/listed'
+          paper: 'https://example.org/listed'
         }
       })
     );
@@ -202,8 +202,9 @@ describe('sample content behaviour', () => {
     );
 
     expect(listed.hasSubpage).toBe(false);
-    expect(listed.moreUrl).toBe('https://example.org/listed');
-    expect(listed.moreIsExternal).toBe(true);
+    expect(listed.moreUrl).toBe('');
+    expect(listed.paper).toBe('https://example.org/listed');
+    expect(listed.formattedDate).toBe('1 January 2024');
     expect(withBody.hasSubpage).toBe(true);
     expect(withBody.moreUrl).toBe(`${SITE_BASE}/experiments/with-body/`);
   });
@@ -340,6 +341,9 @@ describe('live content checks', () => {
       if (exp.hasSubpage) {
         expect(exp.moreUrl).toBe(`${SITE_BASE}/experiments/${exp.slug}/`);
         expect(getExperimentBySlug(exp.slug)).toEqual(exp);
+      } else {
+        expect(exp.moreUrl).toBe('');
+        expect(getExperimentBySlug(exp.slug)).toBeUndefined();
       }
     }
     expect(experimentPages).toEqual(allExperiments.filter((exp) => exp.hasSubpage));

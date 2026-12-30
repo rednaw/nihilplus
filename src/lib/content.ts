@@ -105,6 +105,7 @@ export interface ExperimentItem {
   slug: string;
   name: string;
   date: string;
+  formattedDate: string;
   timestamp: number;
   authors: string;
   slides: string;
@@ -112,7 +113,6 @@ export interface ExperimentItem {
   directory: string;
   summaryHtml: string;
   moreUrl: string;
-  moreIsExternal: boolean;
   hasSubpage: boolean;
   nameHtml: string;
   bodyHtml: string;
@@ -502,24 +502,21 @@ export function experimentItemFromDoc(
   { data, bodyHtml, summaryHtml, nameHtml }: CompiledMarkdownDocument
 ): ExperimentItem {
   const slug = slugFromPath(filePath);
-  const { timestamp, iso } = formatDate(data.date, false);
+  const { timestamp, formatted, iso } = formatDate(data.date, false);
   const name = asString(data.name);
   const hasSubpage = Boolean(bodyHtml);
-  const externalMore = asString(data.more_url);
-  const moreUrl = hasSubpage ? sitePath(`/experiments/${slug}/`) : resolveMaybeAsset(externalMore);
-  const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
   return {
     slug,
     name,
     date: iso,
+    formattedDate: formatted,
     timestamp,
     authors: asString(data.authors),
     slides: resolveMaybeAsset(asString(data.slides)),
     paper: resolveMaybeAsset(asString(data.paper)),
     directory: resolveMaybeAsset(asString(data.directory)),
     summaryHtml,
-    moreUrl,
-    moreIsExternal,
+    moreUrl: hasSubpage ? sitePath(`/experiments/${slug}/`) : '',
     hasSubpage,
     nameHtml: nameHtml || name,
     bodyHtml

@@ -20,6 +20,29 @@
   <h1>{@html exp.nameHtml}</h1>
 </section>
 
+<section class="band prose">
+  <p><em>{exp.authors}</em></p>
+  <p>{exp.formattedDate}</p>
+  {#if exp.summaryHtml}
+    <div class="markdown-body">{@html exp.summaryHtml}</div>
+  {/if}
+  {#if exp.slides}
+    <p>
+      <a href={exp.slides} target="_blank" rel="noopener noreferrer">Slides</a>
+    </p>
+  {/if}
+  {#if exp.paper}
+    <p>
+      <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper</a>
+    </p>
+  {/if}
+  {#if exp.directory}
+    <p>
+      <a href={exp.directory} target="_blank" rel="noopener noreferrer">Data</a>
+    </p>
+  {/if}
+</section>
+
 {#if exp.bodyHtml}
   <section class="band prose">
     {@html exp.bodyHtml}

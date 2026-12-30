@@ -1,5 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import type { ExperimentItem } from '#lib/content.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -9,6 +10,11 @@
   let { data }: Props = $props();
   const experimentsPage = $derived(data.experimentsPage);
   const allExperiments = $derived(data.allExperiments);
+
+  function nameHref(exp: ExperimentItem): string {
+    if (exp.moreUrl) return exp.moreUrl;
+    return exp.paper;
+  }
 </script>
 
 <SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/experiments/" />
@@ -31,42 +37,37 @@
       {#each allExperiments as exp (exp.slug)}
         <li>
           <p class="description">
-            <strong>{@html exp.nameHtml}</strong> by <em>{exp.authors}</em>
+            {#if nameHref(exp)}
+              <a
+                href={nameHref(exp)}
+                target={exp.moreUrl ? undefined : '_blank'}
+                rel={exp.moreUrl ? undefined : 'noopener noreferrer'}
+              >
+                <strong>{@html exp.nameHtml}</strong>
+              </a>
+            {:else}
+              <strong>{@html exp.nameHtml}</strong>
+            {/if}
           </p>
-
-          {#if exp.slides || exp.paper || exp.directory}
-            <p>
-              {#if exp.slides}
-                <a href={exp.slides} target="_blank" rel="noopener noreferrer">
-                  Slides: {@html exp.nameHtml}
-                </a>
-              {/if}
-              {#if exp.paper}
-                {#if exp.slides} | {/if}
-                <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper: {@html exp.nameHtml}</a>
-              {/if}
-              {#if exp.directory}
-                {#if exp.slides || exp.paper} | {/if}
-                <a href={exp.directory} target="_blank" rel="noopener noreferrer">
-                  Data and analysis: {@html exp.nameHtml}
-                </a>
-              {/if}
-            </p>
-          {/if}
+          <p><em>{exp.authors}</em></p>
 
           {#if exp.summaryHtml}
             <div class="markdown-body">{@html exp.summaryHtml}</div>
           {/if}
 
-          {#if exp.moreUrl}
+          {#if exp.slides || (exp.paper && exp.moreUrl) || exp.directory}
             <p>
-              <a
-                href={exp.moreUrl}
-                target={exp.moreIsExternal ? '_blank' : undefined}
-                rel={exp.moreIsExternal ? 'noopener noreferrer' : undefined}
-              >
-                {@html exp.nameHtml}
-              </a>
+              {#if exp.slides}
+                <a href={exp.slides} target="_blank" rel="noopener noreferrer">Slides</a>
+              {/if}
+              {#if exp.paper && exp.moreUrl}
+                {#if exp.slides} | {/if}
+                <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper</a>
+              {/if}
+              {#if exp.directory}
+                {#if exp.slides || (exp.paper && exp.moreUrl)} | {/if}
+                <a href={exp.directory} target="_blank" rel="noopener noreferrer">Data</a>
+              {/if}
             </p>
           {/if}
         </li>
