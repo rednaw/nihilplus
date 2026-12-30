@@ -10,8 +10,6 @@ import {
   allSeminars,
   allWorkshops,
   asPersonRole,
-  asRowKind,
-  asSponsorVariant,
   contactPage,
   experimentItemFromDoc,
   eventIsPast,
@@ -25,9 +23,7 @@ import {
   latestNews,
   newsItemFromDoc,
   newsPage,
-  parseEmbeds,
   parseMailingList,
-  parseWorkshopDays,
   peoplePage,
   publicationsByYear,
   publicationsPage,
@@ -51,11 +47,9 @@ function doc(partial: Partial<CompiledMarkdownDocument> & { data?: Record<string
     titleHtml: partial.titleHtml ?? '',
     headingHtml: partial.headingHtml ?? '',
     nameHtml: partial.nameHtml ?? '',
-    pageTitleHtml: partial.pageTitleHtml ?? '',
     subtitleHtml: partial.subtitleHtml ?? '',
     locationHtml: partial.locationHtml ?? '',
     summaryHtml: partial.summaryHtml ?? '',
-    registrationNoteHtml: partial.registrationNoteHtml ?? '',
     columnsHtml: partial.columnsHtml ?? []
   };
 }
@@ -134,7 +128,7 @@ describe('sample content behaviour', () => {
     expect(workshop.end).toBe('2026-11-15 17:00');
   });
 
-  it('gives a seminar its own page only when it has a schedule or a body', () => {
+  it('gives a seminar its own page only when it has a body', () => {
     const listed = seminarItemFromDoc(
       'seminars/listed.md',
       doc({ data: { date: '2026-01-16 16:00', author: 'Ada', title: 'Listed' }, titleHtml: 'Listed' })
@@ -147,29 +141,14 @@ describe('sample content behaviour', () => {
         bodyHtml: '<p>Abstract.</p>'
       })
     );
-    const withDays = seminarItemFromDoc(
-      'seminars/with-days.md',
-      doc({
-        data: {
-          date: '2026-01-16 16:00',
-          author: 'Ada',
-          title: 'Days',
-          days: [{ label: 'Friday', rows: [{ kind: 'talk', time: '16:00' }] }]
-        },
-        titleHtml: 'Days'
-      })
-    );
 
     expect(listed.hasSubpage).toBe(false);
     expect(listed.moreUrl).toBe('');
     expect(withBody.hasSubpage).toBe(true);
     expect(withBody.moreUrl).toBe(`${SITE_BASE}/seminars/with-body/`);
-    expect(withDays.hasSubpage).toBe(true);
-    expect(withDays.moreUrl).toBe(`${SITE_BASE}/seminars/with-days/`);
-    expect(withDays.days).toHaveLength(1);
   });
 
-  it('gives a workshop its own page only when it has a schedule or a body', () => {
+  it('gives a workshop its own page only when it has a body', () => {
     const listed = workshopItemFromDoc(
       'workshops/listed.md',
       doc({ data: { date: '2026-03-01', title: 'Listed workshop' } })
@@ -178,26 +157,14 @@ describe('sample content behaviour', () => {
       'workshops/with-body.md',
       doc({ data: { date: '2026-03-01', title: 'Body workshop' }, bodyHtml: '<p>Programme.</p>' })
     );
-    const withDays = workshopItemFromDoc(
-      'workshops/with-days.md',
-      doc({
-        data: {
-          date: '2026-03-01',
-          title: 'Days workshop',
-          days: [{ label: 'Day 1', rows: [{ kind: 'talk', time: '10:00' }] }]
-        }
-      })
-    );
 
     expect(listed.hasSubpage).toBe(false);
     expect(listed.moreUrl).toBe('');
     expect(withBody.hasSubpage).toBe(true);
     expect(withBody.moreUrl).toBe(`${SITE_BASE}/workshops/with-body/`);
-    expect(withDays.hasSubpage).toBe(true);
-    expect(withDays.moreUrl).toBe(`${SITE_BASE}/workshops/with-days/`);
   });
 
-  it('gives an experiment its own page when it has a body or embeds', () => {
+  it('gives an experiment its own page only when it has a body', () => {
     const listed = experimentItemFromDoc(
       'experiments/listed.md',
       doc({
@@ -216,26 +183,12 @@ describe('sample content behaviour', () => {
         bodyHtml: '<p>Details.</p>'
       })
     );
-    const withEmbeds = experimentItemFromDoc(
-      'experiments/with-embeds.md',
-      doc({
-        data: {
-          date: '2024-01-01',
-          name: 'Embeds',
-          authors: 'Ada',
-          embeds: [{ title: 'Form', url: 'https://example.org/form' }]
-        }
-      })
-    );
 
     expect(listed.hasSubpage).toBe(false);
     expect(listed.moreUrl).toBe('https://example.org/listed');
     expect(listed.moreIsExternal).toBe(true);
     expect(withBody.hasSubpage).toBe(true);
     expect(withBody.moreUrl).toBe(`${SITE_BASE}/experiments/with-body/`);
-    expect(withEmbeds.hasSubpage).toBe(true);
-    expect(withEmbeds.moreUrl).toBe(`${SITE_BASE}/experiments/with-embeds/`);
-    expect(parseEmbeds([{ url: 'https://example.org/form', height: 200 }])[0]?.height).toBe(200);
   });
 
   it('hides a mailing list when the email is blank and builds mailto links when it is set', () => {
@@ -298,23 +251,6 @@ describe('sample content behaviour', () => {
     ]);
   });
 
-  it('parses a schedule day from sample frontmatter', () => {
-    const days = parseWorkshopDays(
-      [
-        {
-          label: 'Friday',
-          short_label: 'Fri',
-          heading: 'Talks',
-          rows: [{ time: '16:00', kind: 'talk', speaker: 'Ada', title: 'Sample' }]
-        }
-      ],
-      'seminars/sample.md'
-    );
-    expect(days).toHaveLength(1);
-    expect(days[0]?.label).toBe('Friday');
-    expect(days[0]?.rows[0]?.kind).toBe('talk');
-  });
-
   it('marks an event past after its end, or after its start when the end is missing', () => {
     const start = '2026-11-13 16:00';
     const end = '2026-11-13 18:00';
@@ -334,26 +270,14 @@ describe('sample content behaviour', () => {
     expect(eventIsPast('', '', noonOnStartDay)).toBe(false);
   });
 
-  it('rejects unknown role, sponsor, and schedule-row values with the file name', () => {
+  it('rejects unknown role values with the file name', () => {
     expect(asPersonRole('main', 'people/a.md')).toBe('main');
-    expect(asSponsorVariant('', 'exps/a.md')).toBe('none');
-    expect(asSponsorVariant('none', 'exps/a.md')).toBe('none');
-    expect(asRowKind('other', 'workshops/a.md')).toBe('other');
 
     expect(() => asPersonRole('core', 'people/a.md')).toThrow(
       'people/a.md: unknown role "core". Expected main, collaborator, or alumni.'
     );
     expect(() => asPersonRole('', 'people/a.md')).toThrow(
       'people/a.md: unknown role "(missing)". Expected main, collaborator, or alumni.'
-    );
-    expect(() => asSponsorVariant('nwo', 'workshops/a.md')).toThrow(
-      'workshops/a.md: unknown sponsors "nwo". Expected none, research, or workshop.'
-    );
-    expect(() => asRowKind('coffee', 'workshops/a.md')).toThrow(
-      'workshops/a.md: unknown schedule row kind "coffee". Expected talk, break, session, or other.'
-    );
-    expect(() => asRowKind('', 'workshops/a.md')).toThrow(
-      'workshops/a.md: unknown schedule row kind "(missing)". Expected talk, break, session, or other.'
     );
   });
 });
@@ -381,7 +305,7 @@ describe('live content checks', () => {
       if (item.end) {
         assertValidDate(formatDate(item.end, true, SEMINAR_TIME_ZONE).timestamp, `seminar "${item.slug}" end (${item.end})`);
       }
-      expect(item.hasSubpage).toBe(Boolean(item.abstractHtml || item.days.length > 0));
+      expect(item.hasSubpage).toBe(Boolean(item.abstractHtml));
       if (item.hasSubpage) {
         expect(item.moreUrl).toBe(`${SITE_BASE}/seminars/${item.slug}/`);
         expect(getSeminarBySlug(item.slug)).toEqual(item);
@@ -406,7 +330,7 @@ describe('live content checks', () => {
       if (w.end) {
         assertValidDate(formatDate(w.end, true, SEMINAR_TIME_ZONE).timestamp, `workshop "${w.slug}" end (${w.end})`);
       }
-      expect(w.hasSubpage).toBe(Boolean(w.bodyHtml || w.days.length > 0));
+      expect(w.hasSubpage).toBe(Boolean(w.bodyHtml));
       if (w.hasSubpage) {
         expect(w.moreUrl).toBe(`${SITE_BASE}/workshops/${w.slug}/`);
         expect(getWorkshopBySlug(w.slug)).toEqual(w);
@@ -467,11 +391,6 @@ describe('live content checks', () => {
       assertImagesHaveAlt(s.titleHtml, ctx);
       assertImagesHaveAlt(s.locationHtml, ctx);
       assertImagesHaveAlt(s.abstractHtml, ctx);
-      for (const day of s.days) {
-        for (const row of day.rows) {
-          assertLocalAssetExists(row.linkUrl, `${ctx} row "${row.time}"`);
-        }
-      }
     }
     for (const n of allNews) {
       const ctx = `news "${n.date}"`;
@@ -493,18 +412,10 @@ describe('live content checks', () => {
     }
     for (const w of allWorkshops) {
       const ctx = `workshop "${w.slug}"`;
-      assertLocalAssetExists(w.posterUrl, ctx);
       assertHtmlAssetsExist(w.locationHtml, ctx);
-      assertHtmlAssetsExist(w.registrationNoteHtml, ctx);
       assertHtmlAssetsExist(w.bodyHtml, ctx);
       assertImagesHaveAlt(w.locationHtml, ctx);
-      assertImagesHaveAlt(w.registrationNoteHtml, ctx);
       assertImagesHaveAlt(w.bodyHtml, ctx);
-      for (const day of w.days) {
-        for (const row of day.rows) {
-          assertLocalAssetExists(row.linkUrl, `${ctx} row "${row.time}"`);
-        }
-      }
     }
     for (const pub of allPublications) {
       const ctx = `publication "${pub.key}"`;

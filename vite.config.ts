@@ -38,36 +38,7 @@ function adminCmsDevPlugin(): Plugin {
   };
 }
 
-function renderInlineField(value: unknown): string {
-  return typeof value === 'string' && value ? renderInlineMarkdown(value) : '';
-}
-
-function compileDays(raw: unknown): unknown {
-  if (!Array.isArray(raw)) return raw;
-  return raw.map((day) => {
-    if (!day || typeof day !== 'object') return day;
-    const item = day as Record<string, unknown>;
-    const rows = Array.isArray(item.rows)
-      ? item.rows.map((row) => {
-          if (!row || typeof row !== 'object') return row;
-          const entry = row as Record<string, unknown>;
-          return { ...entry, titleHtml: renderInlineField(entry.title) };
-        })
-      : item.rows;
-    return { ...item, headingHtml: renderInlineField(item.heading), rows };
-  });
-}
-
-function compileEmbeds(raw: unknown): unknown {
-  if (!Array.isArray(raw)) return raw;
-  return raw.map((embed) => {
-    if (!embed || typeof embed !== 'object') return embed;
-    const item = embed as Record<string, unknown>;
-    return { ...item, titleHtml: renderInlineField(item.title) };
-  });
-}
-
-/** Turn `src/content/**\/*.md` imports into pre-rendered `{ data, body, bodyHtml, ... }` at build time. */
+/** Turn `src/content/**\/*.md` imports into pre-rendered `{ data, bodyHtml, ... }` at build time. */
 function contentMarkdownPlugin(): Plugin {
   return {
     name: 'content-markdown',
@@ -76,33 +47,18 @@ function contentMarkdownPlugin(): Plugin {
       if (!file.endsWith('.md') || !/[/\\]src[/\\]content[/\\]/.test(file)) return;
       const doc = parseFrontmatter(code, file);
       const compiled = {
-        data: {
-          ...doc.data,
-          days: compileDays(doc.data.days),
-          embeds: compileEmbeds(doc.data.embeds)
-        },
+        data: doc.data,
         bodyHtml: renderMarkdown(doc.body),
         titleHtml: typeof doc.data.title === 'string' ? renderInlineMarkdown(doc.data.title) : '',
         headingHtml:
           typeof doc.data.heading === 'string' ? renderInlineMarkdown(doc.data.heading) : '',
         nameHtml: typeof doc.data.name === 'string' ? renderInlineMarkdown(doc.data.name) : '',
-        pageTitleHtml: renderInlineMarkdown(
-          typeof doc.data.page_title === 'string' && doc.data.page_title
-            ? doc.data.page_title
-            : typeof doc.data.name === 'string'
-              ? doc.data.name
-              : ''
-        ),
         subtitleHtml:
           typeof doc.data.subtitle === 'string' ? renderInlineMarkdown(doc.data.subtitle) : '',
         locationHtml:
           typeof doc.data.location === 'string' ? renderInlineMarkdown(doc.data.location) : '',
         summaryHtml:
           typeof doc.data.summary === 'string' ? renderMarkdown(doc.data.summary) : '',
-        registrationNoteHtml:
-          typeof doc.data.registration_note === 'string'
-            ? renderInlineMarkdown(doc.data.registration_note)
-            : '',
         columnsHtml: Array.isArray(doc.data.columns)
           ? doc.data.columns
               .map((col) => {

@@ -35,9 +35,7 @@ const rawWorkshopDocs = import.meta.glob<CompiledMarkdownDocument>('../content/w
   import: 'default'
 });
 
-export type SponsorVariant = 'none' | 'research' | 'workshop';
 export type PersonRole = 'main' | 'collaborator' | 'alumni';
-export type ScheduleRowKind = 'talk' | 'break' | 'session' | 'other';
 
 export interface PageIntroContent {
   heading: string;
@@ -89,7 +87,6 @@ export interface SeminarItem {
   abstractHtml: string;
   hasSubpage: boolean;
   moreUrl: string;
-  days: WorkshopScheduleDay[];
 }
 
 export interface PersonItem {
@@ -102,13 +99,6 @@ export interface PersonItem {
   url: string;
   email: string;
   role: PersonRole;
-}
-
-export interface EmbedItem {
-  title: string;
-  titleHtml: string;
-  url: string;
-  height: number;
 }
 
 export interface ExperimentItem {
@@ -125,41 +115,13 @@ export interface ExperimentItem {
   moreIsExternal: boolean;
   hasSubpage: boolean;
   nameHtml: string;
-  pageTitle: string;
-  pageTitleHtml: string;
-  contactName: string;
-  contactEmail: string;
-  sponsors: SponsorVariant;
-  embeds: EmbedItem[];
   bodyHtml: string;
-}
-
-export interface WorkshopScheduleRow {
-  time: string;
-  kind: ScheduleRowKind;
-  speaker: string;
-  title: string;
-  titleHtml: string;
-  text: string;
-  linkUrl: string;
-  linkLabel: string;
-}
-
-export interface WorkshopScheduleDay {
-  key: string;
-  label: string;
-  shortLabel: string;
-  heading: string;
-  headingHtml: string;
-  rows: WorkshopScheduleRow[];
 }
 
 export interface WorkshopItem {
   slug: string;
   title: string;
   titleHtml: string;
-  heading: string;
-  headingHtml: string;
   hasSubpage: boolean;
   moreUrl: string;
   date: string;
@@ -167,14 +129,6 @@ export interface WorkshopItem {
   timestamp: number;
   dateLabel: string;
   locationHtml: string;
-  zoomUrl: string;
-  registrationUrl: string;
-  registrationNoteHtml: string;
-  posterUrl: string;
-  contactName: string;
-  contactEmail: string;
-  sponsors: SponsorVariant;
-  days: WorkshopScheduleDay[];
   bodyHtml: string;
 }
 
@@ -218,23 +172,10 @@ function unknownValue(filePath: string, field: string, value: string, allowed: s
   throw new Error(`${filePath}: unknown ${field} "${value}". Expected ${allowed}.`);
 }
 
-export function asSponsorVariant(value: unknown, filePath: string): SponsorVariant {
-  const v = asString(value).toLowerCase();
-  if (!v || v === 'none') return 'none';
-  if (v === 'research' || v === 'workshop') return v;
-  unknownValue(filePath, 'sponsors', asString(value), 'none, research, or workshop');
-}
-
 export function asPersonRole(value: unknown, filePath: string): PersonRole {
   const v = asString(value).toLowerCase();
   if (v === 'main' || v === 'collaborator' || v === 'alumni') return v;
   unknownValue(filePath, 'role', asString(value) || '(missing)', 'main, collaborator, or alumni');
-}
-
-export function asRowKind(value: unknown, filePath: string): ScheduleRowKind {
-  const v = asString(value).toLowerCase();
-  if (v === 'talk' || v === 'break' || v === 'session' || v === 'other') return v;
-  unknownValue(filePath, 'schedule row kind', asString(value) || '(missing)', 'talk, break, session, or other');
 }
 
 export const SEMINAR_TIME_ZONE = 'Europe/Amsterdam';
@@ -358,64 +299,6 @@ function resolveMaybeAsset(raw: string | null | undefined): string {
   if (/^(https?:\/\/|mailto:)/i.test(v)) return v;
   if (/^(?:\.?\/)?assets[/\\]/i.test(v)) return assetPath(v);
   return sitePath(v.endsWith('/') ? v : `/${v.replace(/^\/+/, '')}/`);
-}
-
-export function parseEmbeds(raw: unknown): EmbedItem[] {
-  if (!Array.isArray(raw)) return [];
-  const embeds: EmbedItem[] = [];
-  for (const item of raw) {
-    if (!item || typeof item !== 'object') continue;
-    const obj = item as Record<string, unknown>;
-    const url = asString(obj.url);
-    if (!url) continue;
-    const heightNum = Number(obj.height);
-    const title = asString(obj.title) || 'Embedded content';
-    embeds.push({
-      title,
-      titleHtml: asString(obj.titleHtml) || title,
-      url,
-      height: Number.isFinite(heightNum) && heightNum > 0 ? heightNum : 400
-    });
-  }
-  return embeds;
-}
-
-export function parseWorkshopDays(raw: unknown, filePath: string): WorkshopScheduleDay[] {
-  if (!Array.isArray(raw)) return [];
-  const days: WorkshopScheduleDay[] = [];
-  for (let i = 0; i < raw.length; i++) {
-    const item = raw[i];
-    if (!item || typeof item !== 'object') continue;
-    const obj = item as Record<string, unknown>;
-    const label = asString(obj.label) || `Day ${i + 1}`;
-    const shortLabel = asString(obj.short_label) || label.slice(0, 3).toUpperCase();
-    const heading = asString(obj.heading);
-    const rawRows = Array.isArray(obj.rows) ? obj.rows : [];
-    const rows: WorkshopScheduleRow[] = [];
-    for (const r of rawRows) {
-      if (!r || typeof r !== 'object') continue;
-      const row = r as Record<string, unknown>;
-      rows.push({
-        time: asString(row.time),
-        kind: asRowKind(row.kind, filePath),
-        speaker: asString(row.speaker),
-        title: asString(row.title),
-        titleHtml: asString(row.titleHtml) || asString(row.title),
-        text: asString(row.text),
-        linkUrl: resolveMaybeAsset(asString(row.link_url)),
-        linkLabel: asString(row.link_label)
-      });
-    }
-    days.push({
-      key: `day-${i}-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      label,
-      shortLabel,
-      heading,
-      headingHtml: asString(obj.headingHtml) || heading,
-      rows
-    });
-  }
-  return days;
 }
 
 export function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
@@ -564,8 +447,7 @@ export function seminarItemFromDoc(
 ): SeminarItem {
   const slug = slugFromPath(filePath);
   const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
-  const days = parseWorkshopDays(data.days, filePath);
-  const hasSubpage = Boolean(bodyHtml || days.length > 0);
+  const hasSubpage = Boolean(bodyHtml);
   return {
     slug,
     date: iso,
@@ -579,8 +461,7 @@ export function seminarItemFromDoc(
     slidesUrl: resolveMaybeAsset(asString(data.slides)),
     abstractHtml: bodyHtml,
     hasSubpage,
-    moreUrl: hasSubpage ? sitePath(`/seminars/${slug}/`) : '',
-    days
+    moreUrl: hasSubpage ? sitePath(`/seminars/${slug}/`) : ''
   };
 }
 
@@ -618,13 +499,12 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
 
 export function experimentItemFromDoc(
   filePath: string,
-  { data, bodyHtml, summaryHtml, nameHtml, pageTitleHtml }: CompiledMarkdownDocument
+  { data, bodyHtml, summaryHtml, nameHtml }: CompiledMarkdownDocument
 ): ExperimentItem {
   const slug = slugFromPath(filePath);
   const { timestamp, iso } = formatDate(data.date, false);
   const name = asString(data.name);
-  const embeds = parseEmbeds(data.embeds);
-  const hasSubpage = Boolean(bodyHtml || embeds.length > 0);
+  const hasSubpage = Boolean(bodyHtml);
   const externalMore = asString(data.more_url);
   const moreUrl = hasSubpage ? sitePath(`/experiments/${slug}/`) : resolveMaybeAsset(externalMore);
   const moreIsExternal = !hasSubpage && /^https?:\/\//i.test(externalMore);
@@ -642,12 +522,6 @@ export function experimentItemFromDoc(
     moreIsExternal,
     hasSubpage,
     nameHtml: nameHtml || name,
-    pageTitle: asString(data.page_title) || name,
-    pageTitleHtml: pageTitleHtml || nameHtml || asString(data.page_title) || name,
-    contactName: asString(data.contact_name),
-    contactEmail: asString(data.contact_email),
-    sponsors: asSponsorVariant(data.sponsors, filePath),
-    embeds,
     bodyHtml
   };
 }
@@ -664,35 +538,23 @@ export function getExperimentBySlug(slug: string): ExperimentItem | undefined {
 
 export function workshopItemFromDoc(
   filePath: string,
-  { data, bodyHtml, titleHtml, headingHtml, locationHtml, registrationNoteHtml }: CompiledMarkdownDocument
+  { data, bodyHtml, titleHtml, locationHtml }: CompiledMarkdownDocument
 ): WorkshopItem {
   const slug = slugFromPath(filePath);
   const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
   const title = asString(data.title);
-  const heading = asString(data.heading) || title;
-  const days = parseWorkshopDays(data.days, filePath);
-  const hasSubpage = Boolean(bodyHtml || days.length > 0);
+  const hasSubpage = Boolean(bodyHtml);
   return {
     slug,
     title,
     titleHtml: titleHtml || title,
-    heading,
-    headingHtml: headingHtml || titleHtml || heading,
     hasSubpage,
     moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
     date: iso,
     end,
     timestamp,
-    dateLabel: asString(data.date_label) || formatted,
+    dateLabel: formatted,
     locationHtml,
-    zoomUrl: asString(data.zoom_url),
-    registrationUrl: asString(data.registration_url),
-    registrationNoteHtml,
-    posterUrl: resolveMaybeAsset(asString(data.poster)),
-    contactName: asString(data.contact_name),
-    contactEmail: asString(data.contact_email),
-    sponsors: asSponsorVariant(data.sponsors, filePath),
-    days,
     bodyHtml
   };
 }

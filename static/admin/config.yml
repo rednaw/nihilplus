@@ -113,73 +113,11 @@ collections:
         media_folder: /static/assets/slides
         public_folder: assets/slides
         hint: Upload a PDF or paste an external URL.
-      - name: days
-        label: Schedule Days
-        widget: list
-        required: false
-        hint: 1 day renders a single table; 2+ days renders interactive day tabs.
-        fields:
-          - name: label
-            label: Day Label
-            widget: string
-            required: true
-            hint: e.g. Friday (or Schedule for a single-day seminar)
-          - name: short_label
-            label: Short Mobile Label
-            widget: string
-            required: false
-            hint: e.g. FRI (defaults to first 3 letters of Day Label)
-          - name: heading
-            label: Day Heading
-            widget: string
-            required: false
-            hint: e.g. Friday 13.11.2026
-          - name: rows
-            label: Schedule Rows
-            widget: list
-            required: true
-            fields:
-              - name: time
-                label: Time / Session Label
-                widget: string
-                required: true
-              - name: kind
-                label: Row Style
-                widget: select
-                options:
-                  - { label: Talk, value: talk }
-                  - { label: Break, value: break }
-                  - { label: Session Header, value: session }
-                  - { label: Other, value: other }
-                default: talk
-                required: true
-              - name: speaker
-                label: Speaker
-                widget: string
-                required: false
-              - name: title
-                label: Talk Title
-                widget: string
-                required: false
-              - name: text
-                label: Text / Note
-                widget: string
-                required: false
-              - name: link_url
-                label: Slides / Link URL
-                widget: file
-                required: false
-                media_folder: /static/assets/slides
-                public_folder: assets/slides
-              - name: link_label
-                label: Link Label
-                widget: string
-                required: false
       - name: body
-        label: Abstract
+        label: Abstract & Details
         widget: markdown
         required: false
-        hint: Filling this (or a schedule) creates a page at /seminars/<slug>/. Supports $...$ and $$...$$ LaTeX math.
+        hint: Filling this creates a page at /seminars/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
   - name: experiments
     label: Experiments
@@ -237,54 +175,12 @@ collections:
         label: External "See more" URL
         widget: string
         required: false
-        hint: Used only when no sub-page body or embeds are provided below.
-      - name: page_title
-        label: Sub-page Heading
-        widget: string
-        required: false
-        hint: Defaults to experiment name when a sub-page is generated.
-      - name: contact_name
-        label: Contact Name
-        widget: string
-        required: false
-      - name: contact_email
-        label: Contact Email
-        widget: string
-        required: false
-      - name: sponsors
-        label: Sponsors
-        widget: select
-        options:
-          - { label: None, value: none }
-          - { label: Research (NWO / UvA / ILLC / KNAW), value: research }
-          - { label: Workshop, value: workshop }
-        default: none
-        required: false
-      - name: embeds
-        label: Embedded Frames (Maps / Forms)
-        widget: list
-        required: false
-        hint: Adding embeds or sub-page content creates /experiments/<slug>/.
-        fields:
-          - name: title
-            label: Title
-            widget: string
-            required: true
-          - name: url
-            label: Embed URL
-            widget: string
-            required: true
-          - name: height
-            label: Height (px)
-            widget: number
-            value_type: int
-            default: 400
-            required: false
+        hint: Used only when no sub-page content is provided below.
       - name: body
         label: Sub-page Content
         widget: markdown
         required: false
-        hint: Filling this (or Embeds) creates a sub-page at /experiments/<slug>/.
+        hint: Filling this creates a page at /experiments/<slug>/. Supports Markdown, tables, HTML (e.g. embeds), and LaTeX math.
 
   - name: workshops
     label: Workshops
@@ -304,11 +200,6 @@ collections:
         label: Title
         widget: string
         required: true
-      - name: heading
-        label: Page Heading
-        widget: string
-        required: false
-        hint: Defaults to Title if omitted.
       - name: date
         label: Start Date & Time
         widget: datetime
@@ -327,118 +218,16 @@ collections:
         input_timezone: Europe/Amsterdam
         required: false
         hint: Amsterdam time. Past after this time. When empty, past after the start.
-      - name: date_label
-        label: Display Date(s)
-        widget: string
-        required: true
-        hint: e.g. 31 January - 2 February 2024
       - name: location
         label: Location
         widget: string
-        required: true
+        required: false
         hint: Supports Markdown links.
-      - name: zoom_url
-        label: Zoom URL
-        widget: string
-        required: false
-      - name: registration_url
-        label: Registration URL
-        widget: string
-        required: false
-      - name: registration_note
-        label: Registration Note
-        widget: text
-        required: false
-      - name: poster
-        label: Poster PDF
-        widget: file
-        required: false
-        media_folder: /static/assets/pdfs
-        public_folder: assets/pdfs
-      - name: contact_name
-        label: Contact Name
-        widget: string
-        required: false
-      - name: contact_email
-        label: Contact Email
-        widget: string
-        required: false
-      - name: sponsors
-        label: Sponsors
-        widget: select
-        options:
-          - { label: None, value: none }
-          - { label: Workshop, value: workshop }
-          - { label: Research, value: research }
-        default: none
-        required: false
-      - name: days
-        label: Schedule Days
-        widget: list
-        required: false
-        hint: 1 day renders a single table; 2+ days renders interactive day tabs.
-        fields:
-          - name: label
-            label: Day Label
-            widget: string
-            required: true
-            hint: e.g. Wednesday (or Schedule for single-day workshops)
-          - name: short_label
-            label: Short Mobile Label
-            widget: string
-            required: false
-            hint: e.g. WED (defaults to first 3 letters of Day Label)
-          - name: heading
-            label: Day Heading
-            widget: string
-            required: false
-            hint: e.g. Wednesday 31.01.2024
-          - name: rows
-            label: Schedule Rows
-            widget: list
-            required: true
-            fields:
-              - name: time
-                label: Time / Session Label
-                widget: string
-                required: true
-              - name: kind
-                label: Row Style
-                widget: select
-                options:
-                  - { label: Talk, value: talk }
-                  - { label: Break, value: break }
-                  - { label: Session Header, value: session }
-                  - { label: Other, value: other }
-                default: talk
-                required: true
-              - name: speaker
-                label: Speaker
-                widget: string
-                required: false
-              - name: title
-                label: Talk Title
-                widget: string
-                required: false
-              - name: text
-                label: Text / Note
-                widget: string
-                required: false
-              - name: link_url
-                label: Slides / Link URL
-                widget: file
-                required: false
-                media_folder: /static/assets/slides
-                public_folder: assets/slides
-              - name: link_label
-                label: Link Label
-                widget: string
-                required: false
       - name: body
-        label: Description & Extra Sections
+        label: Page Content
         widget: markdown
         required: false
-        hint: Filling this (or a schedule) creates a page at /workshops/<slug>/.
+        hint: Filling this creates a page at /workshops/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
   - name: people
     label: People

@@ -10,5 +10,5 @@ export const load: PageServerLoad = ({ params }) => {
   if (!workshop) {
     error(404, `Workshop not found: ${params.slug}`);
   }
-  return { workshop, builtAt: Date.now() };
+  return { workshop };
 };

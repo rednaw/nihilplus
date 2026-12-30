@@ -313,6 +313,84 @@ hr {
   display: block;
 }
 
+.prose li {
+  font-size: 20px;
+}
+
+.prose table,
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.05rem;
+}
+
+.prose th,
+.prose td,
+.markdown-body th,
+.markdown-body td {
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.prose thead th,
+.markdown-body thead th {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+}
+
+.prose tbody tr:hover,
+.markdown-body tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+}
+
+@media (max-width: 700px) {
+  .prose table,
+  .markdown-body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.prose iframe,
+.markdown-body iframe {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  display: block;
+  margin: 1rem 0;
+}
+
+.prose details,
+.markdown-body details {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background-color: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.25rem;
+}
+
+.prose details > summary,
+.markdown-body details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.prose details[open] > summary,
+.markdown-body details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.prose blockquote,
+.markdown-body blockquote {
+  margin: 1rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid rgba(0, 0, 0, 0.25);
+}
+
 /* Grids */
 .grid-3 {
   display: grid;
@@ -487,78 +565,6 @@ hr {
   transform: rotate(90deg);
 }
 
-/* Workshop schedule */
-.day-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.btn-day {
-  height: 45px;
-  min-width: 90px;
-  font-size: 1.15rem;
-}
-
-@media (min-width: 550px) {
-  .btn-day {
-    width: 150px;
-  }
-}
-
-.day-short {
-  display: inline;
-}
-
-.day-full {
-  display: none;
-}
-
-@media (min-width: 700px) {
-  .day-short {
-    display: none;
-  }
-
-  .day-full {
-    display: inline;
-  }
-}
-
-.schedule-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #343a40;
-  color: #fff;
-  margin-bottom: 1.5rem;
-}
-
-.schedule-table th,
-.schedule-table td {
-  padding: 0.75rem;
-  vertical-align: top;
-  text-align: left;
-  border-top: 1px solid #454d55;
-}
-
-.schedule-table th {
-  white-space: nowrap;
-  width: 9.5rem;
-}
-
-.schedule-table .talk-tr {
-  background-color: rgb(59, 32, 136);
-}
-
-.schedule-table .break-tr {
-  background-color: rgb(118, 114, 114);
-}
-
-.schedule-table a,
-.schedule-table a:hover {
-  color: inherit;
-}
-
 /* Publications */
 .pub-group {
   margin-bottom: 2rem;
@@ -673,39 +679,4 @@ hr {
 .seminar-list li,
 .workshop-list li {
   margin-bottom: 1.25rem;
-}
-
-.thick-hr {
-  height: 2px;
-  border: 0;
-  background-color: gray;
-}
-
-.sponsors-bar {
-  text-align: center;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-}
-
-.sponsor {
-  padding: 10px;
-  max-height: 150px;
-  max-width: 90%;
-  width: auto;
-  object-fit: contain;
-}
-
-@media (min-width: 550px) {
-  .sponsor {
-    height: 150px;
-    width: auto;
-  }
-}
-
-.embed-frame {
-  width: 100%;
-  border: 0;
 }

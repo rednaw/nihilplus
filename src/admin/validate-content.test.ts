@@ -40,9 +40,10 @@ describe('validateRenderedContent', () => {
     ).toMatch(/Invalid LaTeX math/);
     expect(
       validateRenderedContent('workshops', undefined, {
-        location: 'Ok',
-        registration_note: 'Broken $\\frac{1$'
-      })?.registration_note
+        title: 'Ok',
+        location: 'Broken $\\frac{1$',
+        body: ''
+      })?.location
     ).toMatch(/Invalid LaTeX math/);
     expect(
       validateRenderedContent('pages', 'home', { heading: 'Home', body: 'Broken $\\frac{1$' })?.body

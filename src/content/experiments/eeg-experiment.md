@@ -2,17 +2,6 @@
 name: EEG experiment
 date: 2024-06-10
 authors: Sonia Ramotowska
-page_title: Nihil hersenonderzoek
-contact_name: Sonia Ramotowska
-contact_email: s.ramotowska@uva.nl
-sponsors: research
-embeds:
-  - title: Locatie Bushuis, Amsterdam
-    url: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2435.9770278141564!2d4.895480676183117!3d52.37083654726308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609bf26a5d7a7%3A0xbc2cc49beec099ae!2sBushuis%20-%20Oost-Indisch%20Huis!5e0!3m2!1sen!2snl!4v1714741798451!5m2!1sen!2snl
-    height: 260
-  - title: Meld je aan om mee te doen!
-    url: https://uva.fra1.qualtrics.com/jfe/form/SV_4YoQgy8YQq7Atka
-    height: 800
 ---
 
 ## Doel van het onderzoek
@@ -38,3 +27,17 @@ Het experiment zal ongeveer 3 uur duren (inclusief voorbereiding) en vindt plaat
 Om mee te kunnen doen moet je aan een aantal eisen voldoen, bijvoorbeeld meerderjarig zijn en vloeiend Nederlands spreken (zie het formulier voor een volledige lijst). Als je niet aan al de eisen voldoet kun je helaas niet meedoen aan dit onderzoek, omdat dit de resultaten van de studie kan beïnvloeden.
 
 **Verdere informatie:** Tijdens het onderzoek krijg je een kapje op je hoofd met 64 electroden. Deze electroden meten de electrische activiteit van de hersenen, hier voel je niks van en het is niet schadelijk. Tijdens het experiment wordt er gel in je haar gedaan die na afloop gemakkelijk ter plekke uitgespoeld kan worden.
+
+## Locatie Bushuis, Amsterdam
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2435.9770278141564!2d4.895480676183117!3d52.37083654726308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609bf26a5d7a7%3A0xbc2cc49beec099ae!2sBushuis%20-%20Oost-Indisch%20Huis!5e0!3m2!1sen!2snl!4v1714741798451!5m2!1sen!2snl" title="Locatie Bushuis, Amsterdam" height="260" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+## Meld je aan om mee te doen!
+
+<iframe src="https://uva.fra1.qualtrics.com/jfe/form/SV_4YoQgy8YQq7Atka" title="Meld je aan om mee te doen!" height="800" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+---
+
+## Contact
+
+Sonia Ramotowska: [s.ramotowska@uva.nl](mailto:s.ramotowska@uva.nl)

@@ -11,11 +11,9 @@ export interface CompiledMarkdownDocument {
   titleHtml: string;
   headingHtml: string;
   nameHtml: string;
-  pageTitleHtml: string;
   subtitleHtml: string;
   locationHtml: string;
   summaryHtml: string;
-  registrationNoteHtml: string;
   columnsHtml: string[];
 }
 

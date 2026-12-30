@@ -2,10 +2,6 @@
 name: Acquisition of zero as a number
 date: 2025-04-04
 authors: Sonia Ramotowska, Tomasz Klochowicz and Maria Aloni
-page_title: Nihil taalontwikkeling onderzoek
-contact_name: Sonia Ramotowska
-contact_email: s.ramotowska@uva.nl
-sponsors: research
 ---
 
 ## Doel van het onderzoek
@@ -22,7 +18,7 @@ We zijn op zoek naar kinderen van 4-5 jaar die deel willen nemen aan dit experim
 
 Het onderzoek bestaat uit verschillende speelse taken die de vaardigheden van kinderen testen om te tellen en getallen te ordenen, evenals hun begrip van numerieke uitdrukkingen (minder dan) en disjunctie (of). Eerst maakt de onderzoeker goed contact met een kind. Vervolgens gaat het kind interactie aan met een pop en speelt een spelletje. Het kind krijgt kaarten met fruit afgebeeld en mag daaruit de kaarten kiezen die de pop het leukst vindt. De onderzoeker registreert de antwoorden van het kind in de spreadsheet.
 
-Vindt u dit onderzoek interessant? Bent u ouder of leerkracht? Neem dan contact op voor meer informatie met Sonia Ramotowska: s.ramotowska[at]uva.nl
+Vindt u dit onderzoek interessant? Bent u ouder of leerkracht? Neem dan contact op voor meer informatie met Sonia Ramotowska: [s.ramotowska@uva.nl](mailto:s.ramotowska@uva.nl)
 
 ![Voorbeeld speelkaart met fruit](assets/images/min_applesF.png)
 
