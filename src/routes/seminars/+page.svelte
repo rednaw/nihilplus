@@ -34,21 +34,21 @@
   </section>
 {/if}
 
-<section class="band">
+<section class="band latest-band">
   <h2>Upcoming Meetings</h2>
   <hr />
 </section>
 
 {#if allSeminars.length === 0}
-  <section class="band">
+  <section class="band news-band">
     <p>No seminars yet.</p>
   </section>
 {:else if upcomingSeminars.length === 0}
-  <section class="band">
+  <section class="band news-band">
     <p>Nothing scheduled.</p>
   </section>
 {:else}
-  <section class="band">
+  <section class="band news-band">
     <ul class="seminar-list">
       {#each upcomingSeminars as seminar (seminar.slug)}
         <li>
