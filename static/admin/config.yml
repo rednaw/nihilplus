@@ -20,6 +20,10 @@ slug:
   clean_accents: true
   sanitize_replacement: '-'
 
+field_defaults:
+  richtext:
+    modes: [raw, rich_text]
+
 collections:
   - name: news
     label: News
