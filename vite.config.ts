@@ -152,8 +152,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
-      include: ['src/lib/**/*.ts'],
-      exclude: ['src/lib/**/*.test.ts']
+      include: ['src/lib/**/*.ts', 'src/admin/**/*.ts'],
+      exclude: ['src/lib/**/*.test.ts', 'src/admin/**/*.test.ts']
     }
   }
 });

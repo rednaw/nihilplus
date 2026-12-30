@@ -1,9 +1,15 @@
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { optimizeSiteImages, rewriteImageReferences } from './optimize-site-images.ts';
+
+const tempDirs: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
+});
 
 describe('rewriteImageReferences', () => {
   it('rewrites jpg and png asset paths and leaves the favicon', () => {
@@ -21,6 +27,7 @@ describe('rewriteImageReferences', () => {
 describe('optimizeSiteImages', () => {
   it('converts build images, strips metadata, and rewrites html and hashed js', async () => {
     const siteDir = await mkdtemp(path.join(tmpdir(), 'nihilplus-images-'));
+    tempDirs.push(siteDir);
     const images = path.join(siteDir, 'assets', 'images');
     const chunkDir = path.join(siteDir, '_app', 'immutable', 'chunks');
     await mkdir(images, { recursive: true });
