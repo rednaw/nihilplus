@@ -42,17 +42,6 @@
           {#if item.bodyHtml}
             <div class="markdown-body">{@html item.bodyHtml}</div>
           {/if}
-          {#if item.url}
-            <p>
-              <a
-                href={item.url}
-                target={item.isExternal ? '_blank' : undefined}
-                rel={item.isExternal ? 'noopener noreferrer' : undefined}
-              >
-                More info
-              </a>
-            </p>
-          {/if}
         </article>
       {/each}
     </div>

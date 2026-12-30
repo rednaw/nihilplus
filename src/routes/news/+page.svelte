@@ -31,21 +31,22 @@
 
 {#each allNews as item (item.slug)}
   <article class="band news-band" id={item.slug}>
-    <h2>{@html item.titleHtml}</h2>
-    <p class="latnews-date">{item.formattedDate}</p>
-    {#if item.bodyHtml}
-      <div class="markdown-body">{@html item.bodyHtml}</div>
-    {/if}
-    {#if item.url}
-      <p>
+    <h2>
+      {#if item.url}
         <a
           href={item.url}
           target={item.isExternal ? '_blank' : undefined}
           rel={item.isExternal ? 'noopener noreferrer' : undefined}
         >
-          More info
+          {@html item.titleHtml}
         </a>
-      </p>
+      {:else}
+        {@html item.titleHtml}
+      {/if}
+    </h2>
+    <p class="latnews-date">{item.formattedDate}</p>
+    {#if item.bodyHtml}
+      <div class="markdown-body">{@html item.bodyHtml}</div>
     {/if}
     <hr />
   </article>
