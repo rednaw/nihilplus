@@ -97,7 +97,7 @@ describe('sample content behaviour', () => {
     expect(formatDate('2026-11-13 16:00', true, SEMINAR_TIME_ZONE).timestamp).toBe(winter.timestamp);
   });
 
-  it('formats an optional seminar end and keeps workshop clock times in Europe/Amsterdam', () => {
+  it('keeps workshop clock times and date ranges in Europe/Amsterdam', () => {
     const seminar = seminarItemFromDoc(
       'seminars/sample-range.md',
       doc({
@@ -110,8 +110,8 @@ describe('sample content behaviour', () => {
         titleHtml: 'Range talk'
       })
     );
-    expect(seminar.formattedDate).toBe('13 November 2026 16:00 – 13 November 2026 18:00');
-    expect(seminar.end).toBe('2026-11-13 18:00');
+    expect(seminar.formattedDate).toBe('13 November 2026 16:00');
+    expect(seminar).not.toHaveProperty('end');
 
     const workshop = workshopItemFromDoc(
       'workshops/sample-time.md',
@@ -319,9 +319,6 @@ describe('live content checks', () => {
     }
     for (const item of allSeminars) {
       assertValidDate(item.timestamp, `seminar "${item.slug}" (${item.date})`);
-      if (item.end) {
-        assertValidDate(formatDate(item.end, true, SEMINAR_TIME_ZONE).timestamp, `seminar "${item.slug}" end (${item.end})`);
-      }
       expect(item.locationHtml, `seminar "${item.slug}" location`).toBeTruthy();
       if (item.meetingUrl) {
         expect(item.meetingUrl, `seminar "${item.slug}" meeting link`).toMatch(/^https?:\/\//);
@@ -536,15 +533,19 @@ describe('live content checks', () => {
       assertAmsterdamDatetime(col.fields, col.name);
     }
 
-    for (const name of ['seminars', 'workshops'] as const) {
-      const fields = cfg.collections.find((c) => c.name === name)?.fields;
-      const start = fields?.find((f) => f.name === 'date');
-      const end = fields?.find((f) => f.name === 'end');
-      expect(start?.time_format, `${name} start should include a time`).toBe('HH:mm');
-      expect(end, `${name} should have an optional end`).toBeTruthy();
-      expect(end?.required).not.toBe(true);
-      expect(end?.time_format, `${name} end should include a time`).toBe('HH:mm');
-    }
+    const seminarDate = cfg.collections.find((c) => c.name === 'seminars')?.fields?.find((f) => f.name === 'date');
+    expect(seminarDate?.time_format, 'seminars date should include a time').toBe('HH:mm');
+    expect(cfg.collections.find((c) => c.name === 'seminars')?.fields?.some((f) => f.name === 'end')).toBe(
+      false
+    );
+
+    const workshopFields = cfg.collections.find((c) => c.name === 'workshops')?.fields;
+    const workshopStart = workshopFields?.find((f) => f.name === 'date');
+    const workshopEnd = workshopFields?.find((f) => f.name === 'end');
+    expect(workshopStart?.time_format, 'workshops start should include a time').toBe('HH:mm');
+    expect(workshopEnd, 'workshops should have an optional end').toBeTruthy();
+    expect(workshopEnd?.required).not.toBe(true);
+    expect(workshopEnd?.time_format, 'workshops end should include a time').toBe('HH:mm');
 
     const seminarCmsFields = cfg.collections.find((c) => c.name === 'seminars')?.fields;
     const seminarLocation = seminarCmsFields?.find((f) => f.name === 'location');

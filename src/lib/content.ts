@@ -76,7 +76,6 @@ export interface NewsItem {
 export interface SeminarItem {
   slug: string;
   date: string;
-  end: string;
   timestamp: number;
   formattedDate: string;
   author: string;
@@ -447,12 +446,11 @@ export function seminarItemFromDoc(
   { data, bodyHtml, titleHtml, locationHtml }: CompiledMarkdownDocument
 ): SeminarItem {
   const slug = slugFromPath(filePath);
-  const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
+  const { timestamp, formatted, iso } = formatDate(data.date, true, SEMINAR_TIME_ZONE);
   const hasSubpage = Boolean(bodyHtml);
   return {
     slug,
     date: iso,
-    end,
     timestamp,
     formattedDate: formatted,
     author: asString(data.author),

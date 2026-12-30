@@ -16,7 +16,7 @@
   onMount(() => {
     mountedNow = Date.now();
   });
-  const past = $derived(eventIsPast(seminar.date, seminar.end, now));
+  const past = $derived(eventIsPast(seminar.date, '', now));
 </script>
 
 <SeoHead

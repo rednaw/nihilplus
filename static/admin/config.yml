@@ -78,7 +78,7 @@ collections:
         direction: descending
     fields:
       - name: date
-        label: Start Date & Time
+        label: Date & Time
         widget: datetime
         date_format: YYYY-MM-DD
         time_format: HH:mm
@@ -86,15 +86,6 @@ collections:
         input_timezone: Europe/Amsterdam
         required: true
         hint: Amsterdam time.
-      - name: end
-        label: End Date & Time
-        widget: datetime
-        date_format: YYYY-MM-DD
-        time_format: HH:mm
-        format: YYYY-MM-DD HH:mm
-        input_timezone: Europe/Amsterdam
-        required: false
-        hint: Amsterdam time. Past after this time. When empty, past after the start.
       - name: author
         label: Speaker
         widget: string
