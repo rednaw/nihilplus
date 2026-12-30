@@ -2,7 +2,8 @@
 date: 2025-01-31 16:00
 author: Matilda Häggblom (University of Helsinki)
 title: Inclusion and exclusion in team semantics
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/Matilda_slides.pdf
 ---
 

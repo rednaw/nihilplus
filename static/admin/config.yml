@@ -108,8 +108,13 @@ collections:
       - name: location
         label: Location
         widget: string
+        required: true
+        hint: Room and address (supports Markdown links).
+      - name: meeting_link
+        label: Meeting link
+        widget: string
         required: false
-        hint: Room and/or Zoom link (supports Markdown links).
+        hint: Optional URL for online attendance.
       - name: slides
         label: Slides
         widget: file

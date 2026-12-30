@@ -144,8 +144,25 @@ describe('sample content behaviour', () => {
 
     expect(listed.hasSubpage).toBe(false);
     expect(listed.moreUrl).toBe('');
+    expect(listed.meetingUrl).toBe('');
     expect(withBody.hasSubpage).toBe(true);
     expect(withBody.moreUrl).toBe(`${SITE_BASE}/seminars/with-body/`);
+
+    const hybrid = seminarItemFromDoc(
+      'seminars/hybrid.md',
+      doc({
+        data: {
+          date: '2026-01-16 16:00',
+          author: 'Ada',
+          title: 'Hybrid',
+          location: 'Room F1.15',
+          meeting_link: 'https://example.org/meet'
+        },
+        titleHtml: 'Hybrid',
+        locationHtml: 'Room F1.15'
+      })
+    );
+    expect(hybrid.meetingUrl).toBe('https://example.org/meet');
   });
 
   it('gives a workshop its own page only when it has a body', () => {
@@ -305,6 +322,11 @@ describe('live content checks', () => {
       if (item.end) {
         assertValidDate(formatDate(item.end, true, SEMINAR_TIME_ZONE).timestamp, `seminar "${item.slug}" end (${item.end})`);
       }
+      expect(item.locationHtml, `seminar "${item.slug}" location`).toBeTruthy();
+      if (item.meetingUrl) {
+        expect(item.meetingUrl, `seminar "${item.slug}" meeting link`).toMatch(/^https?:\/\//);
+      }
+      expect(item.locationHtml, `seminar "${item.slug}" location`).not.toMatch(/zoom\.us/i);
       expect(item.hasSubpage).toBe(Boolean(item.abstractHtml));
       if (item.hasSubpage) {
         expect(item.moreUrl).toBe(`${SITE_BASE}/seminars/${item.slug}/`);
@@ -385,6 +407,7 @@ describe('live content checks', () => {
     for (const s of allSeminars) {
       const ctx = `seminar "${s.date} ${s.author}"`;
       assertLocalAssetExists(s.slidesUrl, ctx);
+      if (s.meetingUrl) assertLocalAssetExists(s.meetingUrl, ctx);
       assertHtmlAssetsExist(s.titleHtml, ctx);
       assertHtmlAssetsExist(s.locationHtml, ctx);
       assertHtmlAssetsExist(s.abstractHtml, ctx);
@@ -522,6 +545,13 @@ describe('live content checks', () => {
       expect(end?.required).not.toBe(true);
       expect(end?.time_format, `${name} end should include a time`).toBe('HH:mm');
     }
+
+    const seminarCmsFields = cfg.collections.find((c) => c.name === 'seminars')?.fields;
+    const seminarLocation = seminarCmsFields?.find((f) => f.name === 'location');
+    const seminarMeeting = seminarCmsFields?.find((f) => f.name === 'meeting_link');
+    expect(seminarLocation?.required).toBe(true);
+    expect(seminarMeeting).toBeTruthy();
+    expect(seminarMeeting?.required).not.toBe(true);
 
     const pageFiles = cfg.collections.find((c) => c.name === 'pages')?.files ?? [];
     const seminarFields = pageFiles.find((f) => f.name === 'seminar')?.fields ?? [];

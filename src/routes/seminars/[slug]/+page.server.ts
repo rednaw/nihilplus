@@ -10,5 +10,5 @@ export const load: PageServerLoad = ({ params }) => {
   if (!seminar) {
     error(404, `Seminar not found: ${params.slug}`);
   }
-  return { seminar };
+  return { seminar, builtAt: Date.now() };
 };

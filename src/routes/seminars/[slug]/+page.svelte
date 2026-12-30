@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import { eventIsPast } from '#lib/content.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -8,6 +10,13 @@
 
   let { data }: Props = $props();
   const seminar = $derived(data.seminar);
+
+  let mountedNow = $state<number | undefined>(undefined);
+  const now = $derived(mountedNow ?? data.builtAt);
+  onMount(() => {
+    mountedNow = Date.now();
+  });
+  const past = $derived(eventIsPast(seminar.date, seminar.end, now));
 </script>
 
 <SeoHead
@@ -26,6 +35,11 @@
   <p>{seminar.formattedDate}</p>
   {#if seminar.locationHtml}
     <p>{@html seminar.locationHtml}</p>
+  {/if}
+  {#if seminar.meetingUrl && !past}
+    <p>
+      <a href={seminar.meetingUrl} target="_blank" rel="noopener noreferrer">Meeting link</a>
+    </p>
   {/if}
   {#if seminar.slidesUrl}
     <p>

@@ -83,6 +83,7 @@ export interface SeminarItem {
   title: string;
   titleHtml: string;
   locationHtml: string;
+  meetingUrl: string;
   slidesUrl: string;
   abstractHtml: string;
   hasSubpage: boolean;
@@ -458,6 +459,7 @@ export function seminarItemFromDoc(
     title: asString(data.title),
     titleHtml,
     locationHtml,
+    meetingUrl: resolveMaybeAsset(asString(data.meeting_link)),
     slidesUrl: resolveMaybeAsset(asString(data.slides)),
     abstractHtml: bodyHtml,
     hasSubpage,

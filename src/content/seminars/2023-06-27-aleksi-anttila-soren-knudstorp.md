@@ -2,7 +2,8 @@
 date: 2023-06-27 16:00
 author: Aleksi Anttila & Søren Knudstorp
 title: BSML and Expressive Completeness
-location: 'ILLC seminar room F1.15 in Science Park 107 Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 ---
 
 **Abstract:** Within team semantics, a focal point of study has been that of expressive power (what properties can a given logic express). One such team logic is BSML, a modal team logic designed for modeling free choice inferences and related linguistic phenomena.

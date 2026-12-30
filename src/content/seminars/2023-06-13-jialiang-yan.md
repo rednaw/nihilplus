@@ -2,7 +2,8 @@
 date: 2023-06-13 11:00
 author: Jialiang Yan
 title: Formalizing and reasoning epistemic might in multi-agent scenarios
-location: 'Oude Turfmarkt 147, Faculteitskamer 1.16; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: Oude Turfmarkt 147, Faculteitskamer 1.16
+meeting_link: https://uva-live.zoom.us/j/87618965843
 ---
 
 **Abstract:** The goal of this work is to explore the properties of epistemic might and its interaction with knowledge and belief in multi-agent scenarios. Analogous to the predicate of taste, epistemic might is argued to be sensitive to an agent's perspectives. In a multi-agent setting, the perspective-sensitivity could potentially reshape our conventional understanding of epistemic might. For example, epistemic contradictions may disappear in a dialogue environment, and factive inferences for know-might sentences are valid only under specific constraints. 

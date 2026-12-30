@@ -2,7 +2,8 @@
 date: 2023-11-07 16:00
 author: Karl Nygren (Stockholm University)
 title: Inquisitive logic with modal operators that quantify over alternatives
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/nygren_slides_nihil_seminar_7_nov_2023.pdf
 ---
 

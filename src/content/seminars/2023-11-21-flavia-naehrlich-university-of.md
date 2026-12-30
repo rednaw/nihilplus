@@ -2,7 +2,8 @@
 date: 2023-11-21 16:00
 author: Flavia Naehrlich (University of Groningen)
 title: Homogeneity and non-maximality in default plural predication
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/homogeneity_nihil.pdf
 ---
 

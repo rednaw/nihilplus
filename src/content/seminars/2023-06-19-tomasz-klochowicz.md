@@ -2,7 +2,8 @@
 date: 2023-06-19 16:15
 author: Tomasz Klochowicz
 title: Free Choice Questions
-location: 'Oude Turfmarkt 147, Faculteitskamer 1.16; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: Oude Turfmarkt 147, Faculteitskamer 1.16
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/tomasz-slides-revised.pdf
 ---
 

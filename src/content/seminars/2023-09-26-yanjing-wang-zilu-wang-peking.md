@@ -2,7 +2,8 @@
 date: 2023-09-26 14:00
 author: Yanjing Wang & Zilu Wang (Peking University)
 title: A Bundled Approach to Deontic Logic (joint seminar talk with LIRa)
-location: 'KdVI seminar room F3.20 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: KdVI seminar room F3.20 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/bundled_dl.pdf
 ---
 

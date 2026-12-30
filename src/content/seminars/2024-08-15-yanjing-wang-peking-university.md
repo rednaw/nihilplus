@@ -2,7 +2,8 @@
 date: 2024-08-15 11:00
 author: Yanjing Wang (Peking University)
 title: Point-set Neighborhood Logic (joint seminar talk with LIRa)
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/Yanjing_PSNLSlides.pdf
 ---
 

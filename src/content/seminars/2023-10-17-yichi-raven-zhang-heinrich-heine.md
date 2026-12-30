@@ -2,7 +2,8 @@
 date: 2023-10-17 16:00
 author: Yichi (Raven) Zhang (Heinrich Heine Universität Düsseldorf)
 title: 'Beyond the Empty Set: Discourse (In)consistency in Commitment Space Semantics'
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/Raven_Nihil_Slides.pdf
 ---
 

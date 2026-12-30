@@ -2,7 +2,8 @@
 date: 2023-12-15 16:00
 author: Lorenzo Pinton (Massachusetts Institute of Technology)
 title: Exclusive Disjunction in BSML. Hurford Disjunctions as evidence for split disjunction support and split conjunction rejection
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/Lorenzo_Pinton_Hurford_Disunctions_in_BSML_15_12_23.pdf
 ---
 

@@ -2,7 +2,8 @@
 date: 2024-11-26 16:00
 author: Haoyu Wang (ILLC)
 title: Knowing How to Understand (Generalized) Tensor Disjunction
-location: 'ILLC seminar room F1.15 in Science Park 107; Zoom: <https://uva-live.zoom.us/j/87618965843>'
+location: ILLC seminar room F1.15 in Science Park 107
+meeting_link: https://uva-live.zoom.us/j/87618965843
 slides: assets/slides/Haoyu_slides.pdf
 ---
 

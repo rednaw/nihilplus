@@ -60,10 +60,22 @@
           {#if seminar.locationHtml}
             <p>{@html seminar.locationHtml}</p>
           {/if}
-          {#if seminar.moreUrl}
+          {#if seminar.meetingUrl}
             <p>
-              <a href={seminar.moreUrl}>{@html seminar.titleHtml}</a>
+              <a href={seminar.meetingUrl} target="_blank" rel="noopener noreferrer">Meeting link</a>
             </p>
+          {/if}
+          {#if seminar.slidesUrl}
+            <p>
+              <a href={seminar.slidesUrl} target="_blank" rel="noopener noreferrer">
+                Slides: {@html seminar.titleHtml}
+              </a>
+            </p>
+          {/if}
+          {#if seminar.abstractHtml}
+            <div class="prose">
+              {@html seminar.abstractHtml}
+            </div>
           {/if}
         </li>
       {/each}
@@ -90,16 +102,14 @@
             <p class="description">
               <strong>{seminar.author}</strong>
             </p>
-            <p>{@html seminar.titleHtml}</p>
-            <p>{seminar.formattedDate}</p>
-            {#if seminar.locationHtml}
-              <p>{@html seminar.locationHtml}</p>
-            {/if}
-            {#if seminar.moreUrl}
-              <p>
+            <p>
+              {#if seminar.moreUrl}
                 <a href={seminar.moreUrl}>{@html seminar.titleHtml}</a>
-              </p>
-            {/if}
+              {:else}
+                {@html seminar.titleHtml}
+              {/if}
+            </p>
+            <p>{seminar.formattedDate}</p>
           </li>
         {/each}
       </ul>
