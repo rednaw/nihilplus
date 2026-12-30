@@ -2,6 +2,7 @@ import rawContactDoc from '#content/pages/contact.md';
 import rawExperimentsDoc from '#content/pages/experiments.md';
 import rawWorkshopsDoc from '#content/pages/workshops.md';
 import rawHomeDoc from '#content/pages/home.md';
+import rawNewsPageDoc from '#content/pages/news.md';
 import rawPeopleDoc from '#content/pages/people.md';
 import rawPublicationsDoc from '#content/pages/publications.md';
 import rawSeminarDoc from '#content/pages/seminar.md';
@@ -483,6 +484,12 @@ export const homePage: PageIntroContent = {
   heading: asString(rawHomeDoc.data.heading),
   headingHtml: rawHomeDoc.headingHtml || asString(rawHomeDoc.data.heading),
   bodyHtml: rawHomeDoc.bodyHtml
+};
+
+export const newsPage: PageIntroContent = {
+  heading: asString(rawNewsPageDoc.data.heading),
+  headingHtml: rawNewsPageDoc.headingHtml || asString(rawNewsPageDoc.data.heading),
+  bodyHtml: rawNewsPageDoc.bodyHtml
 };
 
 export const seminarPage: PageIntroContent = {

@@ -7,14 +7,21 @@
   }
 
   let { data }: Props = $props();
+  const newsPage = $derived(data.newsPage);
   const allNews = $derived(data.allNews);
 </script>
 
-<SeoHead title="News" description="News from the NihilPlus project." path="/news/" />
+<SeoHead title="News" description={newsPage.bodyHtml} path="/news/" />
 
 <section class="band title-band">
-  <h1>News</h1>
+  <h1>{@html newsPage.headingHtml}</h1>
 </section>
+
+{#if newsPage.bodyHtml}
+  <section class="band prose">
+    {@html newsPage.bodyHtml}
+  </section>
+{/if}
 
 {#if allNews.length === 0}
   <section class="band">

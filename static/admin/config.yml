@@ -49,7 +49,7 @@ collections:
         required: true
         hint: Supports inline Markdown and $...$ LaTeX math.
       - name: url
-        label: Link (optional)
+        label: Link
         widget: string
         required: false
         hint: External URL (https://...) or internal path (/workshops/<slug>/, /experiments/<slug>/).
@@ -57,7 +57,7 @@ collections:
         label: Body
         widget: markdown
         required: false
-        hint: Optional short description (supports $...$ and $$...$$ LaTeX math).
+        hint: Short description (supports $...$ and $$...$$ LaTeX math).
 
   - name: seminars
     label: Seminars
@@ -90,7 +90,7 @@ collections:
         format: YYYY-MM-DD HH:mm
         input_timezone: Europe/Amsterdam
         required: false
-        hint: Optional. Amsterdam time. Past after this time. When empty, past after the start.
+        hint: Amsterdam time. Past after this time. When empty, past after the start.
       - name: author
         label: Speaker
         widget: string
@@ -326,7 +326,7 @@ collections:
         format: YYYY-MM-DD HH:mm
         input_timezone: Europe/Amsterdam
         required: false
-        hint: Optional. Amsterdam time. Past after this time. When empty, past after the start.
+        hint: Amsterdam time. Past after this time. When empty, past after the start.
       - name: date_label
         label: Display Date(s)
         widget: string
@@ -523,6 +523,18 @@ collections:
             label: Intro Text
             widget: markdown
             required: true
+      - name: news
+        label: News Page
+        file: src/content/pages/news.md
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: body
+            label: Intro Text
+            widget: markdown
+            required: false
       - name: seminar
         label: Seminars Page
         file: src/content/pages/seminar.md

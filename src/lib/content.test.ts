@@ -24,6 +24,7 @@ import {
   homePage,
   latestNews,
   newsItemFromDoc,
+  newsPage,
   parseEmbeds,
   parseMailingList,
   parseWorkshopDays,
@@ -435,6 +436,7 @@ describe('live content checks', () => {
 
   it('resolves every referenced local image, PDF, and slide in static/', () => {
     assertHtmlAssetsExist(homePage.bodyHtml, 'page "home"');
+    assertHtmlAssetsExist(newsPage.bodyHtml, 'page "news"');
     assertHtmlAssetsExist(seminarPage.bodyHtml, 'page "seminar"');
     assertHtmlAssetsExist(peoplePage.bodyHtml, 'page "people"');
     assertHtmlAssetsExist(experimentsPage.bodyHtml, 'page "experiments"');
@@ -442,6 +444,7 @@ describe('live content checks', () => {
     assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
     assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
     assertImagesHaveAlt(homePage.bodyHtml, 'page "home"');
+    assertImagesHaveAlt(newsPage.bodyHtml, 'page "news"');
     assertImagesHaveAlt(seminarPage.bodyHtml, 'page "seminar"');
     assertImagesHaveAlt(peoplePage.bodyHtml, 'page "people"');
     assertImagesHaveAlt(experimentsPage.bodyHtml, 'page "experiments"');
@@ -612,6 +615,9 @@ describe('live content checks', () => {
     const pageFiles = cfg.collections.find((c) => c.name === 'pages')?.files ?? [];
     const seminarFields = pageFiles.find((f) => f.name === 'seminar')?.fields ?? [];
     const contactFields = pageFiles.find((f) => f.name === 'contact')?.fields ?? [];
+    expect(pageFiles.some((f) => f.name === 'news' && f.file === 'src/content/pages/news.md')).toBe(
+      true
+    );
     expect(seminarFields.some((f) => f.name === 'mailing_list_email')).toBe(false);
     expect(contactFields.some((f) => f.name === 'mailing_list_email')).toBe(true);
 
