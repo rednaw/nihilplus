@@ -1,6 +1,5 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import type { ExperimentItem } from '#lib/content.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -11,7 +10,7 @@
   const experimentsPage = $derived(data.experimentsPage);
   const allExperiments = $derived(data.allExperiments);
 
-  function nameHref(exp: ExperimentItem): string {
+  function nameHref(exp: PageData['allExperiments'][number]): string {
     if (exp.moreUrl) return exp.moreUrl;
     return exp.paper;
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderInlineMarkdown, renderMarkdown } from './markdown.ts';
+import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './markdown.ts';
 import { metaDescription, plainText } from './seo.ts';
 
 describe('metaDescription', () => {
@@ -28,13 +28,15 @@ describe('plainText', () => {
     );
   });
 
-  it('turns dollar math and KaTeX HTML into linear Unicode', () => {
-    expect(plainText('On $\\frac{1}{2}$ and $\\emptyset$')).toBe('On 1/2 and ∅');
+  it('turns KaTeX HTML into linear Unicode and preserves escaped angle brackets', () => {
     expect(plainText(renderInlineMarkdown('On $\\frac{1}{2}$ and $\\emptyset$'))).toBe(
       'On 1/2 and ∅'
     );
-    expect(plainText('$x^2$, $a_1$, and $\\sqrt{2}$')).toBe('x², a₁, and √2');
-    expect(plainText('$\\frac{a+b}{c}$')).toBe('(a+b)/c');
+    expect(plainText(renderInlineMarkdown('$x^2$, $a_1$, and $\\sqrt{2}$'))).toBe(
+      'x², a₁, and √2'
+    );
+    expect(plainText(renderInlineMarkdown('$\\frac{a+b}{c}$'))).toBe('(a+b)/c');
+    expect(plainText(renderMathInText('On <BSML> & $\\mathbf{BSML}$'))).toBe('On <BSML> & BSML');
   });
 });
 

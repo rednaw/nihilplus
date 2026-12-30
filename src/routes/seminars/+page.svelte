@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { eventIsPast } from '#lib/content.ts';
+  import { eventIsPast } from '#lib/dates.ts';
   import type { PageData } from './$types';
 
   interface Props {

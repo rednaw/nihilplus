@@ -1,4 +1,4 @@
-import { allWorkshops, workshopsPage } from '#lib/content.ts';
+import { allWorkshops, workshopsPage } from '#lib/server/content.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({

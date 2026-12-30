@@ -1,4 +1,4 @@
-import { allPeople, peoplePage } from '#lib/content.ts';
+import { allPeople, peoplePage } from '#lib/server/content.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({ allPeople, peoplePage });

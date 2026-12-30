@@ -1,5 +1,3 @@
-import { renderInlineMarkdown } from './markdown.ts';
-
 const DEFAULT_DESCRIPTION =
   'NihilPlus studies neglect-zero: cases where everyday reasoning diverges from classical logic.';
 
@@ -224,11 +222,10 @@ function stripTags(source: string): string {
     .trim();
 }
 
-/** Strip tags and turn KaTeX or `$…$` math into linear Unicode. */
+/** Strip HTML tags and turn KaTeX markup into linear Unicode. */
 export function plainText(source: string): string {
   if (!source) return '';
-  const html = /<[A-Za-z/!]/.test(source) ? source : renderInlineMarkdown(source);
-  return stripTags(replaceKatex(html));
+  return stripTags(replaceKatex(source));
 }
 
 /** Turn HTML or plain text into a short meta description. */

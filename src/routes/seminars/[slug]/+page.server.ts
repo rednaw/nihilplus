@@ -1,5 +1,9 @@
 import { error } from '@sveltejs/kit';
-import { getSeminarBySlug, seminarPages } from '#lib/content.ts';
+import {
+  getSeminarBySlug,
+  seminarPages,
+  trimPastSeminarForDetail
+} from '#lib/server/content.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () =>
@@ -10,5 +14,9 @@ export const load: PageServerLoad = ({ params }) => {
   if (!seminar) {
     error(404, `Seminar not found: ${params.slug}`);
   }
-  return { seminar, builtAt: Date.now() };
+  const builtAt = Date.now();
+  return {
+    seminar: trimPastSeminarForDetail(seminar, builtAt),
+    builtAt
+  };
 };

@@ -1,8 +1,11 @@
-import { allSeminars, seminarPage } from '#lib/content.ts';
+import { allSeminars, seminarPage, trimPastSeminarForList } from '#lib/server/content.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => ({
-  allSeminars,
-  seminarPage,
-  builtAt: Date.now()
-});
+export const load: PageServerLoad = () => {
+  const builtAt = Date.now();
+  return {
+    allSeminars: allSeminars.map((seminar) => trimPastSeminarForList(seminar, builtAt)),
+    seminarPage,
+    builtAt
+  };
+};

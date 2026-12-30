@@ -12,7 +12,7 @@
 
 <SeoHead
   title="Contact"
-  description={contactPage.bodyHtml || contactPage.subtitle}
+  description={contactPage.bodyHtml || contactPage.subtitleHtml}
   path="/contact/"
 />
 

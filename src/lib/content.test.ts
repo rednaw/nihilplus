@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
+import { eventIsPast, formatDate, SEMINAR_TIME_ZONE } from './dates.ts';
 import {
   allExperiments,
   allNews,
@@ -12,10 +13,8 @@ import {
   asPersonRole,
   contactPage,
   experimentItemFromDoc,
-  eventIsPast,
   experimentPages,
   experimentsPage,
-  formatDate,
   getExperimentBySlug,
   getSeminarBySlug,
   getWorkshopBySlug,
@@ -27,14 +26,15 @@ import {
   peoplePage,
   publicationsByYear,
   publicationsPage,
-  SEMINAR_TIME_ZONE,
   seminarItemFromDoc,
   seminarPage,
   seminarPages,
+  trimPastSeminarForDetail,
+  trimPastSeminarForList,
   workshopItemFromDoc,
   workshopPages,
   workshopsPage
-} from './content.ts';
+} from './server/content.ts';
 import type { CompiledMarkdownDocument } from './frontmatter.ts';
 import { SITE_BASE } from './site-config.ts';
 
@@ -163,6 +163,41 @@ describe('sample content behaviour', () => {
       })
     );
     expect(hybrid.meetingUrl).toBe('https://example.org/meet');
+  });
+
+  it('strips unused fields for already-past seminars while preserving upcoming ones', () => {
+    const seminar = seminarItemFromDoc(
+      'seminars/sample.md',
+      doc({
+        data: {
+          date: '2026-01-16 16:00',
+          author: 'Ada',
+          title: 'Talk',
+          location: 'Room F1.15',
+          meeting_link: 'https://example.org/meet'
+        },
+        titleHtml: 'Talk',
+        locationHtml: 'Room F1.15',
+        bodyHtml: '<p>Long abstract.</p>'
+      })
+    );
+
+    const before = seminar.timestamp - 1;
+    expect(trimPastSeminarForList(seminar, before)).toBe(seminar);
+    expect(trimPastSeminarForDetail(seminar, before)).toBe(seminar);
+
+    const after = seminar.timestamp;
+    expect(trimPastSeminarForList(seminar, after)).toMatchObject({
+      slug: 'sample',
+      meetingUrl: '',
+      abstractHtml: '',
+      moreUrl: `${SITE_BASE}/seminars/sample/`
+    });
+    expect(trimPastSeminarForDetail(seminar, after)).toMatchObject({
+      slug: 'sample',
+      meetingUrl: '',
+      abstractHtml: '<p>Long abstract.</p>'
+    });
   });
 
   it('gives a workshop its own page only when it has a body', () => {
