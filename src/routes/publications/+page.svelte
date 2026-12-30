@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
   import type { PageData } from './$types';
@@ -12,6 +13,12 @@
   const publicationsByYear = $derived(data.publicationsByYear);
 
   let copiedKey = $state<string | null>(null);
+  let copyFailedKey = $state<string | null>(null);
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+  onDestroy(() => {
+    if (copyTimer) clearTimeout(copyTimer);
+  });
 
   function primaryUrl(entry: PublicationEntry): string {
     return entry.urlPaper || entry.urlLink || entry.doi;
@@ -44,16 +51,26 @@
     return parts.join(', ');
   }
 
+  function copyLabel(key: string): string {
+    if (copiedKey === key) return 'Copied';
+    if (copyFailedKey === key) return 'Copy failed';
+    return 'Copy';
+  }
+
   async function copyBibtex(entry: PublicationEntry) {
+    if (copyTimer) clearTimeout(copyTimer);
     try {
       await navigator.clipboard.writeText(entry.raw);
       copiedKey = entry.key;
-      setTimeout(() => {
-        if (copiedKey === entry.key) copiedKey = null;
-      }, 1500);
+      copyFailedKey = null;
     } catch {
-      // Clipboard unavailable in restricted contexts
+      copiedKey = null;
+      copyFailedKey = entry.key;
     }
+    copyTimer = setTimeout(() => {
+      if (copiedKey === entry.key) copiedKey = null;
+      if (copyFailedKey === entry.key) copyFailedKey = null;
+    }, 1500);
   }
 </script>
 
@@ -127,7 +144,7 @@
               <details class="pub-details">
                 <summary class="pub-pill">BibTeX</summary>
                 <button class="pub-pill" type="button" onclick={() => copyBibtex(entry)}>
-                  {copiedKey === entry.key ? 'Copied' : 'Copy'}
+                  {copyLabel(entry.key)}
                 </button>
                 <pre class="pub-bibtex">{entry.raw}</pre>
               </details>

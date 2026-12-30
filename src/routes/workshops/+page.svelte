@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import PastMeetings from '#lib/components/PastMeetings.svelte';
+  import { createClientNow } from '#lib/client-now.svelte.ts';
   import { eventIsPast } from '#lib/dates.ts';
   import type { PageData } from './$types';
 
@@ -11,18 +12,13 @@
   let { data }: Props = $props();
   const workshopsPage = $derived(data.workshopsPage);
   const allWorkshops = $derived(data.allWorkshops);
-
-  let mountedNow = $state<number | undefined>(undefined);
-  const now = $derived(mountedNow ?? data.builtAt);
-  onMount(() => {
-    mountedNow = Date.now();
-  });
+  const clock = createClientNow(() => data.builtAt);
 
   const upcomingWorkshops = $derived(
-    allWorkshops.filter((workshop) => !eventIsPast(workshop.date, workshop.end, now)).reverse()
+    allWorkshops.filter((workshop) => !eventIsPast(workshop.date, workshop.end, clock.now)).reverse()
   );
   const pastWorkshops = $derived(
-    allWorkshops.filter((workshop) => eventIsPast(workshop.date, workshop.end, now))
+    allWorkshops.filter((workshop) => eventIsPast(workshop.date, workshop.end, clock.now))
   );
 </script>
 
@@ -69,17 +65,7 @@
 </section>
 
 <section class="band">
-  <details class="past-meetings">
-    <summary class="past-toggle">
-      <h2>
-        Past Workshops
-        <svg class="chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path
-            d="M5.5 3.5a.75.75 0 0 1 1.28-.53l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06L9.69 8 5.72 4.03A.75.75 0 0 1 5.5 3.5z"
-          />
-        </svg>
-      </h2>
-    </summary>
+  <PastMeetings title="Past Workshops">
     {#if pastWorkshops.length > 0}
       <ul class="workshop-list">
         {#each pastWorkshops as workshop (workshop.slug)}
@@ -100,6 +86,6 @@
         {/each}
       </ul>
     {/if}
-  </details>
+  </PastMeetings>
   <hr />
 </section>

@@ -10,6 +10,7 @@ import rawPapers from '#content/papers.bib';
 import type { PublicationEntry } from '../bibtex.ts';
 import { eventIsPast, formatDate, formatEventWhen, SEMINAR_TIME_ZONE } from '../dates.ts';
 import type { CompiledMarkdownDocument } from '../frontmatter.ts';
+import type { PersonRole } from '../person.ts';
 import { assetPath, sitePath } from '../site-config.ts';
 
 const rawNewsDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/news/*.md', {
@@ -36,7 +37,7 @@ const rawWorkshopDocs = import.meta.glob<CompiledMarkdownDocument>('../../conten
   import: 'default'
 });
 
-export type PersonRole = 'main' | 'collaborator' | 'alumni';
+export type { PersonRole };
 
 export interface PageIntroContent {
   heading: string;

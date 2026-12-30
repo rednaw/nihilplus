@@ -6,9 +6,10 @@
     title: string;
     description: string;
     path: string;
+    canonical?: boolean;
   }
 
-  let { title, description, path }: Props = $props();
+  let { title, description, path, canonical = true }: Props = $props();
   const plainTitle = $derived(plainText(title) || SITE_TITLE);
   const fullTitle = $derived(plainTitle === SITE_TITLE ? SITE_TITLE : `${plainTitle} — ${SITE_TITLE}`);
   const summary = $derived(metaDescription(description));
@@ -18,7 +19,9 @@
 <svelte:head>
   <title>{fullTitle}</title>
   <meta name="description" content={summary} />
-  <link rel="canonical" href={url} />
+  {#if canonical}
+    <link rel="canonical" href={url} />
+  {/if}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={summary} />
   <meta property="og:type" content="website" />

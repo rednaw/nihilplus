@@ -2,19 +2,39 @@
   import { page } from '$app/state';
   import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
 
+  const NAV_ITEMS: { href: string; label: string; prefix?: boolean }[] = [
+    { href: '/news/', label: 'News' },
+    { href: '/publications/', label: 'Publications' },
+    { href: '/seminars/', label: 'Seminars', prefix: true },
+    { href: '/workshops/', label: 'Workshops', prefix: true },
+    { href: '/experiments/', label: 'Experiments', prefix: true },
+    { href: '/people/', label: 'People' },
+    { href: '/contact/', label: 'Contact' }
+  ];
+
   let menuOpen = $state(false);
 
   function closeMenus() {
     menuOpen = false;
   }
 
+  function withTrailingSlash(path: string): string {
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
   function isActive(route: string, prefix = false): boolean {
-    const current = page.url.pathname;
-    const target = sitePath(route);
+    const current = withTrailingSlash(page.url.pathname);
+    const target = withTrailingSlash(sitePath(route));
     if (prefix) return current === target || current.startsWith(target);
-    return current === target || current === `${target}/`;
+    return current === target;
+  }
+
+  function onKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') closeMenus();
   }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <nav class="navbar" id="mainNav" aria-label="Main navigation">
   <div class="navbar-inner">
@@ -33,69 +53,18 @@
 
     <div class={['navbar-collapse', menuOpen && 'open']} id="navbarResponsive">
       <ul class="navbar-nav">
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/news/') && 'active']}
-            href={sitePath('/news/')}
-            onclick={closeMenus}
-          >
-            News
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/publications/') && 'active']}
-            href={sitePath('/publications/')}
-            onclick={closeMenus}
-          >
-            Publications
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/seminars/', true) && 'active']}
-            href={sitePath('/seminars/')}
-            onclick={closeMenus}
-          >
-            Seminars
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/workshops/', true) && 'active']}
-            href={sitePath('/workshops/')}
-            onclick={closeMenus}
-          >
-            Workshops
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/experiments/', true) && 'active']}
-            href={sitePath('/experiments/')}
-            onclick={closeMenus}
-          >
-            Experiments
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/people/') && 'active']}
-            href={sitePath('/people/')}
-            onclick={closeMenus}
-          >
-            People
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            class={['nav-link', isActive('/contact/') && 'active']}
-            href={sitePath('/contact/')}
-            onclick={closeMenus}
-          >
-            Contact
-          </a>
-        </li>
+        {#each NAV_ITEMS as item (item.href)}
+          <li class="nav-item">
+            <a
+              class={['nav-link', isActive(item.href, item.prefix) && 'active']}
+              href={sitePath(item.href)}
+              aria-current={isActive(item.href, item.prefix) ? 'page' : undefined}
+              onclick={closeMenus}
+            >
+              {item.label}
+            </a>
+          </li>
+        {/each}
       </ul>
     </div>
   </div>

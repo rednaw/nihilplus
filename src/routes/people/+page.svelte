@@ -1,5 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import type { PersonRole } from '#lib/person.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -10,7 +11,7 @@
   const peoplePage = $derived(data.peoplePage);
   const allPeople = $derived(data.allPeople);
 
-  const roleGroups: { role: 'main' | 'collaborator' | 'alumni'; label: string }[] = [
+  const roleGroups: { role: PersonRole; label: string }[] = [
     { role: 'main', label: 'Main' },
     { role: 'collaborator', label: 'Collaborators' },
     { role: 'alumni', label: 'Alumni' }
@@ -50,7 +51,14 @@
     <div class="grid-3">
       {#each group.people as person (person.slug)}
         <article class="person-card">
-          <img src={person.img} alt={person.fullName} class="person-image" loading="lazy" />
+          <img
+            src={person.img}
+            alt={person.fullName}
+            class="person-image"
+            width="160"
+            height="200"
+            loading="lazy"
+          />
           <p>
             {#if person.url}
               <a href={person.url} class="person-link" target="_blank" rel="noopener noreferrer">

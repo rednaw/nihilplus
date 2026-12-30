@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import { createClientNow } from '#lib/client-now.svelte.ts';
   import { eventIsPast } from '#lib/dates.ts';
   import type { PageData } from './$types';
 
@@ -10,13 +10,8 @@
 
   let { data }: Props = $props();
   const seminar = $derived(data.seminar);
-
-  let mountedNow = $state<number | undefined>(undefined);
-  const now = $derived(mountedNow ?? data.builtAt);
-  onMount(() => {
-    mountedNow = Date.now();
-  });
-  const past = $derived(eventIsPast(seminar.date, '', now));
+  const clock = createClientNow(() => data.builtAt);
+  const past = $derived(eventIsPast(seminar.date, '', clock.now));
 </script>
 
 <SeoHead

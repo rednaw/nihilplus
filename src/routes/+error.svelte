@@ -11,7 +11,7 @@
   );
 </script>
 
-<SeoHead {title} description={message} path={stripSiteBase(page.url.pathname)} />
+<SeoHead {title} description={message} path={stripSiteBase(page.url.pathname)} canonical={false} />
 
 <section class="band title-band">
   <h1>{title}</h1>
