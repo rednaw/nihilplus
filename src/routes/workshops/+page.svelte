@@ -41,18 +41,12 @@
 <section class="band">
   <h2>Upcoming Workshops</h2>
   <hr />
-</section>
 
-{#if allWorkshops.length === 0}
-  <section class="band">
+  {#if allWorkshops.length === 0}
     <p>No workshops yet.</p>
-  </section>
-{:else if upcomingWorkshops.length === 0}
-  <section class="band">
+  {:else if upcomingWorkshops.length === 0}
     <p>Nothing scheduled.</p>
-  </section>
-{:else}
-  <section class="band">
+  {:else}
     <ul class="workshop-list">
       {#each upcomingWorkshops as workshop (workshop.slug)}
         <li>
@@ -63,18 +57,18 @@
           {#if workshop.locationHtml}
             <p>{@html workshop.locationHtml}</p>
           {/if}
-          {#if workshop.moreUrl}
-            <p>
-              <a href={workshop.moreUrl}>{@html workshop.titleHtml}</a>
-            </p>
+          {#if workshop.bodyHtml}
+            <div class="prose">
+              {@html workshop.bodyHtml}
+            </div>
           {/if}
         </li>
       {/each}
     </ul>
-  </section>
-{/if}
+  {/if}
+</section>
 
-<section class="band past-band">
+<section class="band">
   <details class="past-meetings">
     <summary class="past-toggle">
       <h2>
