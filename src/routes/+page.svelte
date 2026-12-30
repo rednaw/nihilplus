@@ -1,5 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import LandingLab from '#lib/landing-lab/LandingLab.svelte';
   import { SITE_TITLE } from '#lib/site-config.ts';
   import type { PageData } from './$types';
 
@@ -14,13 +15,19 @@
 
 <SeoHead title={SITE_TITLE} description={homePage.bodyHtml} path="/" />
 
-<section class="band title-band">
-  <h1>{@html homePage.headingHtml}</h1>
-</section>
+{#snippet title()}
+  <section class="band title-band">
+    <h1>{@html homePage.headingHtml}</h1>
+  </section>
+{/snippet}
 
-<section class="band prose">
-  {@html homePage.bodyHtml}
-</section>
+{#snippet intro()}
+  <section class="band prose">
+    {@html homePage.bodyHtml}
+  </section>
+{/snippet}
+
+<LandingLab {title} {intro} />
 
 <section class="band latest-band">
   <h2>Latest news</h2>
