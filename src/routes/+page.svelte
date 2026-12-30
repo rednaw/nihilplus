@@ -1,6 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
+  import { SITE_TITLE } from '#lib/site-config.ts';
   import type { PageData } from './$types';
 
   interface Props {
@@ -35,7 +35,17 @@
       {#each latestNews as item (item.slug)}
         <article class="latnews">
           <h3>
-            <a class="latnews-card-link" href={sitePath(`/news/#${item.slug}`)}>{@html item.titleHtml}</a>
+            {#if item.url}
+              <a
+                href={item.url}
+                target={item.isExternal ? '_blank' : undefined}
+                rel={item.isExternal ? 'noopener noreferrer' : undefined}
+              >
+                {@html item.titleHtml}
+              </a>
+            {:else}
+              {@html item.titleHtml}
+            {/if}
           </h3>
           <p class="latnews-date">{item.formattedDate}</p>
           <hr />
