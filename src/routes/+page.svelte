@@ -9,21 +9,19 @@
   }
 
   let { data }: Props = $props();
-  const homePage = $derived(data.homePage);
-  const latestNews = $derived(data.latestNews);
 </script>
 
-<SeoHead title={SITE_TITLE} description={homePage.bodyHtml} path="/" />
+<SeoHead title={SITE_TITLE} description={data.homePage.bodyHtml} path="/" />
 
 {#snippet title()}
   <section class="band title-band">
-    <h1>{@html homePage.headingHtml}</h1>
+    <h1>{@html data.homePage.headingHtml}</h1>
   </section>
 {/snippet}
 
 {#snippet intro()}
   <section class="band prose">
-    {@html homePage.bodyHtml}
+    {@html data.homePage.bodyHtml}
   </section>
 {/snippet}
 
@@ -35,11 +33,11 @@
 </section>
 
 <section class="band news-band">
-  {#if latestNews.length === 0}
+  {#if data.latestNews.length === 0}
     <p>No news yet.</p>
   {:else}
     <div class="grid-3">
-      {#each latestNews as item (item.slug)}
+      {#each data.latestNews as item (item.slug)}
         <article class="latnews">
           <h3>
             {#if item.url}

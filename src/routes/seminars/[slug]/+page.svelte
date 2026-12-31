@@ -9,41 +9,40 @@
   }
 
   let { data }: Props = $props();
-  const seminar = $derived(data.seminar);
   const clock = createClientNow(() => data.builtAt);
-  const past = $derived(eventIsPast(seminar.date, '', clock.now));
+  const past = $derived(eventIsPast(data.seminar.date, '', clock.now));
 </script>
 
 <SeoHead
-  title={seminar.titleHtml}
-  description={seminar.abstractHtml || seminar.titleHtml}
-  path={`/seminars/${seminar.slug}/`}
+  title={data.seminar.titleHtml}
+  description={data.seminar.abstractHtml || data.seminar.titleHtml}
+  path={`/seminars/${data.seminar.slug}/`}
 />
 
 <section class="band title-band">
-  <h1>{@html seminar.titleHtml}</h1>
+  <h1>{@html data.seminar.titleHtml}</h1>
 </section>
 
 <section class="band prose">
-  <p><strong>{seminar.author}</strong></p>
-  <p>{seminar.formattedDate}</p>
-  {#if seminar.locationHtml}
-    <p>{@html seminar.locationHtml}</p>
+  <p><strong>{data.seminar.author}</strong></p>
+  <p>{data.seminar.formattedDate}</p>
+  {#if data.seminar.locationHtml}
+    <p>{@html data.seminar.locationHtml}</p>
   {/if}
-  {#if seminar.meetingUrl && !past}
+  {#if data.seminar.meetingUrl && !past}
     <p>
-      <a href={seminar.meetingUrl} target="_blank" rel="noopener noreferrer">Meeting link</a>
+      <a href={data.seminar.meetingUrl} target="_blank" rel="noopener noreferrer">Meeting link</a>
     </p>
   {/if}
-  {#if seminar.slidesUrl}
+  {#if data.seminar.slidesUrl}
     <p>
-      <a href={seminar.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a>
+      <a href={data.seminar.slidesUrl} target="_blank" rel="noopener noreferrer">Slides</a>
     </p>
   {/if}
 </section>
 
-{#if seminar.abstractHtml}
+{#if data.seminar.abstractHtml}
   <section class="band prose">
-    {@html seminar.abstractHtml}
+    {@html data.seminar.abstractHtml}
   </section>
 {/if}

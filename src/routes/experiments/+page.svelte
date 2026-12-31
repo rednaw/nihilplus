@@ -7,8 +7,6 @@
   }
 
   let { data }: Props = $props();
-  const experimentsPage = $derived(data.experimentsPage);
-  const allExperiments = $derived(data.allExperiments);
 
   function nameHref(exp: PageData['allExperiments'][number]): string {
     if (exp.moreUrl) return exp.moreUrl;
@@ -16,24 +14,24 @@
   }
 </script>
 
-<SeoHead title="Experiments" description={experimentsPage.bodyHtml} path="/experiments/" />
+<SeoHead title="Experiments" description={data.experimentsPage.bodyHtml} path="/experiments/" />
 
 <section class="band title-band">
-  <h1>{@html experimentsPage.headingHtml}</h1>
+  <h1>{@html data.experimentsPage.headingHtml}</h1>
 </section>
 
-{#if experimentsPage.bodyHtml}
+{#if data.experimentsPage.bodyHtml}
   <section class="band prose">
-    {@html experimentsPage.bodyHtml}
+    {@html data.experimentsPage.bodyHtml}
   </section>
 {/if}
 
 <section class="band">
-  {#if allExperiments.length === 0}
+  {#if data.allExperiments.length === 0}
     <p>No experiments yet.</p>
   {:else}
     <ul class="exp-list">
-      {#each allExperiments as exp (exp.slug)}
+      {#each data.allExperiments as exp (exp.slug)}
         <li>
           <p class="description">
             {#if nameHref(exp)}

@@ -7,50 +7,49 @@
   }
 
   let { data }: Props = $props();
-  const contactPage = $derived(data.contactPage);
 </script>
 
 <SeoHead
   title="Contact"
-  description={contactPage.bodyHtml || contactPage.subtitleHtml}
+  description={data.contactPage.bodyHtml || data.contactPage.subtitleHtml}
   path="/contact/"
 />
 
 <section class="band title-band">
-  <h1>{@html contactPage.headingHtml}</h1>
+  <h1>{@html data.contactPage.headingHtml}</h1>
 </section>
 
-{#if contactPage.subtitle}
+{#if data.contactPage.subtitle}
   <section class="band contact-head-band">
-    <h2>{@html contactPage.subtitleHtml}</h2>
+    <h2>{@html data.contactPage.subtitleHtml}</h2>
   </section>
 {/if}
 
-{#if contactPage.columnsHtml.length > 0}
+{#if data.contactPage.columnsHtml.length > 0}
   <section class="band contact-band">
     <div class="contact-grid">
-      {#each contactPage.columnsHtml as columnHtml, i (i)}
+      {#each data.contactPage.columnsHtml as columnHtml, i (i)}
         <div class="markdown-body">{@html columnHtml}</div>
       {/each}
     </div>
   </section>
 {/if}
 
-{#if contactPage.bodyHtml}
+{#if data.contactPage.bodyHtml}
   <section class="band prose">
-    {@html contactPage.bodyHtml}
+    {@html data.contactPage.bodyHtml}
   </section>
 {/if}
 
-{#if contactPage.mailingList}
+{#if data.contactPage.mailingList}
   <section class="band">
-    <h3>{contactPage.mailingList.heading}</h3>
+    <h3>{data.contactPage.mailingList.heading}</h3>
     <div class="btn-group">
-      <a class="btn-light" href={contactPage.mailingList.subscribeHref}>
-        Subscribe to the {contactPage.mailingList.name} mailing list
+      <a class="btn-light" href={data.contactPage.mailingList.subscribeHref}>
+        Subscribe to the {data.contactPage.mailingList.name} mailing list
       </a>
-      <a class="btn-light" href={contactPage.mailingList.unsubscribeHref}>
-        Unsubscribe from the {contactPage.mailingList.name} mailing list
+      <a class="btn-light" href={data.contactPage.mailingList.unsubscribeHref}>
+        Unsubscribe from the {data.contactPage.mailingList.name} mailing list
       </a>
     </div>
   </section>

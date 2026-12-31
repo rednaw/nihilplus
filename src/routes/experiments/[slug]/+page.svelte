@@ -7,44 +7,43 @@
   }
 
   let { data }: Props = $props();
-  const exp = $derived(data.experiment);
 </script>
 
 <SeoHead
-  title={exp.nameHtml}
-  description={exp.summaryHtml || exp.bodyHtml || exp.nameHtml}
-  path={`/experiments/${exp.slug}/`}
+  title={data.experiment.nameHtml}
+  description={data.experiment.summaryHtml || data.experiment.bodyHtml || data.experiment.nameHtml}
+  path={`/experiments/${data.experiment.slug}/`}
 />
 
 <section class="band title-band">
-  <h1>{@html exp.nameHtml}</h1>
+  <h1>{@html data.experiment.nameHtml}</h1>
 </section>
 
 <section class="band prose">
-  <p><em>{exp.authors}</em></p>
-  <p>{exp.formattedDate}</p>
-  {#if exp.summaryHtml}
-    <div class="markdown-body">{@html exp.summaryHtml}</div>
+  <p><em>{data.experiment.authors}</em></p>
+  <p>{data.experiment.formattedDate}</p>
+  {#if data.experiment.summaryHtml}
+    <div class="markdown-body">{@html data.experiment.summaryHtml}</div>
   {/if}
-  {#if exp.slides}
+  {#if data.experiment.slides}
     <p>
-      <a href={exp.slides} target="_blank" rel="noopener noreferrer">Slides</a>
+      <a href={data.experiment.slides} target="_blank" rel="noopener noreferrer">Slides</a>
     </p>
   {/if}
-  {#if exp.paper}
+  {#if data.experiment.paper}
     <p>
-      <a href={exp.paper} target="_blank" rel="noopener noreferrer">Paper</a>
+      <a href={data.experiment.paper} target="_blank" rel="noopener noreferrer">Paper</a>
     </p>
   {/if}
-  {#if exp.directory}
+  {#if data.experiment.directory}
     <p>
-      <a href={exp.directory} target="_blank" rel="noopener noreferrer">Data</a>
+      <a href={data.experiment.directory} target="_blank" rel="noopener noreferrer">Data</a>
     </p>
   {/if}
 </section>
 
-{#if exp.bodyHtml}
+{#if data.experiment.bodyHtml}
   <section class="band prose">
-    {@html exp.bodyHtml}
+    {@html data.experiment.bodyHtml}
   </section>
 {/if}

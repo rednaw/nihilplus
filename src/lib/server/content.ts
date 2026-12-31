@@ -12,6 +12,7 @@ import { eventIsPast, formatDate, formatEventWhen, SEMINAR_TIME_ZONE } from '../
 import type { CompiledMarkdownDocument } from '../frontmatter.ts';
 import type { PersonRole } from '../person.ts';
 import { SITE_BASE, assetPath, sitePath } from '../site-config.ts';
+import { asString } from '../strings.ts';
 
 const rawNewsDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/news/*.md', {
   eager: true,
@@ -151,10 +152,6 @@ function slugFromPath(filePath: string): string {
   return base.replace(/\.md$/i, '');
 }
 
-function asString(value: unknown): string {
-  return value === undefined || value === null ? '' : String(value).trim();
-}
-
 function unknownValue(filePath: string, field: string, value: string, allowed: string): never {
   throw new Error(`${filePath}: unknown ${field} "${value}". Expected ${allowed}.`);
 }
@@ -209,55 +206,28 @@ export function parseMailingList(data: Record<string, unknown>): MailingListInfo
   };
 }
 
-export const homePage: PageIntroContent = {
-  heading: asString(rawHomeDoc.data.heading),
-  headingHtml: rawHomeDoc.headingHtml || asString(rawHomeDoc.data.heading),
-  bodyHtml: rawHomeDoc.bodyHtml
-};
+function pageIntro(doc: CompiledMarkdownDocument): PageIntroContent {
+  const heading = asString(doc.data.heading);
+  return {
+    heading,
+    headingHtml: doc.headingHtml || heading,
+    bodyHtml: doc.bodyHtml
+  };
+}
 
-export const newsPage: PageIntroContent = {
-  heading: asString(rawNewsPageDoc.data.heading),
-  headingHtml: rawNewsPageDoc.headingHtml || asString(rawNewsPageDoc.data.heading),
-  bodyHtml: rawNewsPageDoc.bodyHtml
-};
-
-export const seminarPage: PageIntroContent = {
-  heading: asString(rawSeminarDoc.data.heading),
-  headingHtml: rawSeminarDoc.headingHtml || asString(rawSeminarDoc.data.heading),
-  bodyHtml: rawSeminarDoc.bodyHtml
-};
-
-export const peoplePage: PageIntroContent = {
-  heading: asString(rawPeopleDoc.data.heading),
-  headingHtml: rawPeopleDoc.headingHtml || asString(rawPeopleDoc.data.heading),
-  bodyHtml: rawPeopleDoc.bodyHtml
-};
-
-export const experimentsPage: PageIntroContent = {
-  heading: asString(rawExperimentsDoc.data.heading),
-  headingHtml: rawExperimentsDoc.headingHtml || asString(rawExperimentsDoc.data.heading),
-  bodyHtml: rawExperimentsDoc.bodyHtml
-};
-
-export const workshopsPage: PageIntroContent = {
-  heading: asString(rawWorkshopsDoc.data.heading),
-  headingHtml: rawWorkshopsDoc.headingHtml || asString(rawWorkshopsDoc.data.heading),
-  bodyHtml: rawWorkshopsDoc.bodyHtml
-};
-
-export const publicationsPage: PageIntroContent = {
-  heading: asString(rawPublicationsDoc.data.heading),
-  headingHtml: rawPublicationsDoc.headingHtml || asString(rawPublicationsDoc.data.heading),
-  bodyHtml: rawPublicationsDoc.bodyHtml
-};
+export const homePage: PageIntroContent = pageIntro(rawHomeDoc);
+export const newsPage: PageIntroContent = pageIntro(rawNewsPageDoc);
+export const seminarPage: PageIntroContent = pageIntro(rawSeminarDoc);
+export const peoplePage: PageIntroContent = pageIntro(rawPeopleDoc);
+export const experimentsPage: PageIntroContent = pageIntro(rawExperimentsDoc);
+export const workshopsPage: PageIntroContent = pageIntro(rawWorkshopsDoc);
+export const publicationsPage: PageIntroContent = pageIntro(rawPublicationsDoc);
 
 export const contactPage: ContactPageContent = {
-  heading: asString(rawContactDoc.data.heading),
-  headingHtml: rawContactDoc.headingHtml || asString(rawContactDoc.data.heading),
+  ...pageIntro(rawContactDoc),
   subtitle: asString(rawContactDoc.data.subtitle),
   subtitleHtml: rawContactDoc.subtitleHtml || asString(rawContactDoc.data.subtitle),
   columnsHtml: rawContactDoc.columnsHtml ?? [],
-  bodyHtml: rawContactDoc.bodyHtml,
   mailingList: parseMailingList(rawContactDoc.data)
 };
 

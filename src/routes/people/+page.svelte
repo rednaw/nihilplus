@@ -8,8 +8,6 @@
   }
 
   let { data }: Props = $props();
-  const peoplePage = $derived(data.peoplePage);
-  const allPeople = $derived(data.allPeople);
 
   const roleGroups: { role: PersonRole; label: string }[] = [
     { role: 'main', label: 'Main' },
@@ -21,25 +19,25 @@
     roleGroups
       .map((group) => ({
         ...group,
-        people: allPeople.filter((person) => person.role === group.role)
+        people: data.allPeople.filter((person) => person.role === group.role)
       }))
       .filter((group) => group.people.length > 0)
   );
 </script>
 
-<SeoHead title="People" description={peoplePage.bodyHtml} path="/people/" />
+<SeoHead title="People" description={data.peoplePage.bodyHtml} path="/people/" />
 
 <section class="band title-band">
-  <h1>{@html peoplePage.headingHtml}</h1>
+  <h1>{@html data.peoplePage.headingHtml}</h1>
 </section>
 
-{#if peoplePage.bodyHtml}
+{#if data.peoplePage.bodyHtml}
   <section class="band prose">
-    {@html peoplePage.bodyHtml}
+    {@html data.peoplePage.bodyHtml}
   </section>
 {/if}
 
-{#if allPeople.length === 0}
+{#if data.allPeople.length === 0}
   <section class="band">
     <p>No people listed yet.</p>
   </section>

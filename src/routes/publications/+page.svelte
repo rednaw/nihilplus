@@ -9,8 +9,6 @@
   }
 
   let { data }: Props = $props();
-  const publicationsPage = $derived(data.publicationsPage);
-  const publicationsByYear = $derived(data.publicationsByYear);
 
   let copiedKey = $state<string | null>(null);
   let copyFailedKey = $state<string | null>(null);
@@ -74,23 +72,23 @@
   }
 </script>
 
-<SeoHead title="Publications" description={publicationsPage.bodyHtml} path="/publications/" />
+<SeoHead title="Publications" description={data.publicationsPage.bodyHtml} path="/publications/" />
 
 <section class="band title-band publications-band">
-  <h1>{@html publicationsPage.headingHtml}</h1>
+  <h1>{@html data.publicationsPage.headingHtml}</h1>
 </section>
 
-{#if publicationsPage.bodyHtml}
+{#if data.publicationsPage.bodyHtml}
   <section class="band prose">
-    {@html publicationsPage.bodyHtml}
+    {@html data.publicationsPage.bodyHtml}
   </section>
 {/if}
 
 <section class="band" aria-label="Publications list">
-  {#if publicationsByYear.length === 0}
+  {#if data.publicationsByYear.length === 0}
     <p>No publications yet.</p>
   {/if}
-  {#each publicationsByYear as group (group.label)}
+  {#each data.publicationsByYear as group (group.label)}
     <div class="pub-group">
       <h2 class="pub-year">{group.label}</h2>
       <ul class="pub-list">

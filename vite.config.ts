@@ -51,6 +51,64 @@ function adminCmsDevPlugin(): Plugin {
   };
 }
 
+function inlineHtml(value: unknown): string {
+  return typeof value === 'string' ? renderInlineMarkdown(value) : '';
+}
+
+function blockHtml(value: unknown): string {
+  return typeof value === 'string' ? renderMarkdown(value) : '';
+}
+
+function compileColumnsHtml(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((col) => {
+      if (typeof col === 'string') return renderMarkdown(col);
+      if (col && typeof col === 'object' && typeof (col as { content?: unknown }).content === 'string') {
+        return renderMarkdown((col as { content: string }).content);
+      }
+      return '';
+    })
+    .filter(Boolean);
+}
+
+function compileMarkdownHtml(
+  collection: string | undefined,
+  file: string | undefined,
+  data: Record<string, unknown>,
+  body: string
+) {
+  const compiled = {
+    data,
+    bodyHtml: '',
+    titleHtml: '',
+    headingHtml: '',
+    nameHtml: '',
+    subtitleHtml: '',
+    locationHtml: '',
+    summaryHtml: '',
+    columnsHtml: [] as string[]
+  };
+  const all = !collection;
+  if (all || collection !== 'people') compiled.bodyHtml = renderMarkdown(body);
+  if (all || collection === 'news' || collection === 'seminars' || collection === 'workshops') {
+    compiled.titleHtml = inlineHtml(data.title);
+  }
+  if (all || collection === 'pages') compiled.headingHtml = inlineHtml(data.heading);
+  if (all || collection === 'experiments') {
+    compiled.nameHtml = inlineHtml(data.name);
+    compiled.summaryHtml = blockHtml(data.summary);
+  }
+  if (all || (collection === 'pages' && file === 'contact')) {
+    compiled.subtitleHtml = inlineHtml(data.subtitle);
+    compiled.columnsHtml = compileColumnsHtml(data.columns);
+  }
+  if (all || collection === 'seminars' || collection === 'workshops') {
+    compiled.locationHtml = inlineHtml(data.location);
+  }
+  return compiled;
+}
+
 /** Turn `src/content/**\/*.md` imports into pre-rendered `{ data, bodyHtml, ... }` at build time. */
 function contentMarkdownPlugin(): Plugin {
   return {
@@ -72,31 +130,7 @@ function contentMarkdownPlugin(): Plugin {
           throw new Error(`Invalid content:\n${details}`);
         }
       }
-      const compiled = {
-        data: doc.data,
-        bodyHtml: renderMarkdown(doc.body),
-        titleHtml: typeof doc.data.title === 'string' ? renderInlineMarkdown(doc.data.title) : '',
-        headingHtml:
-          typeof doc.data.heading === 'string' ? renderInlineMarkdown(doc.data.heading) : '',
-        nameHtml: typeof doc.data.name === 'string' ? renderInlineMarkdown(doc.data.name) : '',
-        subtitleHtml:
-          typeof doc.data.subtitle === 'string' ? renderInlineMarkdown(doc.data.subtitle) : '',
-        locationHtml:
-          typeof doc.data.location === 'string' ? renderInlineMarkdown(doc.data.location) : '',
-        summaryHtml:
-          typeof doc.data.summary === 'string' ? renderMarkdown(doc.data.summary) : '',
-        columnsHtml: Array.isArray(doc.data.columns)
-          ? doc.data.columns
-              .map((col) => {
-                if (typeof col === 'string') return renderMarkdown(col);
-                if (col && typeof col === 'object' && typeof (col as { content?: unknown }).content === 'string') {
-                  return renderMarkdown((col as { content: string }).content);
-                }
-                return '';
-              })
-              .filter(Boolean)
-          : []
-      };
+      const compiled = compileMarkdownHtml(target?.collection, target?.file, doc.data, doc.body);
       return {
         code: `export default ${JSON.stringify(compiled)};`,
         map: { mappings: '' }

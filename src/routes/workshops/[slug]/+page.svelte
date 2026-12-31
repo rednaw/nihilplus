@@ -7,29 +7,28 @@
   }
 
   let { data }: Props = $props();
-  const workshop = $derived(data.workshop);
 </script>
 
 <SeoHead
-  title={workshop.titleHtml}
-  description={workshop.bodyHtml || workshop.titleHtml}
-  path={`/workshops/${workshop.slug}/`}
+  title={data.workshop.titleHtml}
+  description={data.workshop.bodyHtml || data.workshop.titleHtml}
+  path={`/workshops/${data.workshop.slug}/`}
 />
 
 <section class="band title-band">
-  <h1>{@html workshop.titleHtml}</h1>
+  <h1>{@html data.workshop.titleHtml}</h1>
 </section>
 
 <section class="band prose">
   <h2 class="section-heading">When &amp; Where</h2>
-  <p><strong>{workshop.dateLabel}</strong></p>
-  {#if workshop.locationHtml}
-    <p>{@html workshop.locationHtml}</p>
+  <p><strong>{data.workshop.dateLabel}</strong></p>
+  {#if data.workshop.locationHtml}
+    <p>{@html data.workshop.locationHtml}</p>
   {/if}
 </section>
 
-{#if workshop.bodyHtml}
+{#if data.workshop.bodyHtml}
   <section class="band prose">
-    {@html workshop.bodyHtml}
+    {@html data.workshop.bodyHtml}
   </section>
 {/if}

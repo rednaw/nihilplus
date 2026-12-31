@@ -7,29 +7,27 @@
   }
 
   let { data }: Props = $props();
-  const newsPage = $derived(data.newsPage);
-  const allNews = $derived(data.allNews);
 </script>
 
-<SeoHead title="News" description={newsPage.bodyHtml} path="/news/" />
+<SeoHead title="News" description={data.newsPage.bodyHtml} path="/news/" />
 
 <section class="band title-band">
-  <h1>{@html newsPage.headingHtml}</h1>
+  <h1>{@html data.newsPage.headingHtml}</h1>
 </section>
 
-{#if newsPage.bodyHtml}
+{#if data.newsPage.bodyHtml}
   <section class="band prose">
-    {@html newsPage.bodyHtml}
+    {@html data.newsPage.bodyHtml}
   </section>
 {/if}
 
-{#if allNews.length === 0}
+{#if data.allNews.length === 0}
   <section class="band">
     <p>No news yet.</p>
   </section>
 {/if}
 
-{#each allNews as item (item.slug)}
+{#each data.allNews as item (item.slug)}
   <article class="band news-band" id={item.slug}>
     <h2>
       {#if item.url}

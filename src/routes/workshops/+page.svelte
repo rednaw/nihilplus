@@ -10,27 +10,27 @@
   }
 
   let { data }: Props = $props();
-  const workshopsPage = $derived(data.workshopsPage);
-  const allWorkshops = $derived(data.allWorkshops);
   const clock = createClientNow(() => data.builtAt);
 
   const upcomingWorkshops = $derived(
-    allWorkshops.filter((workshop) => !eventIsPast(workshop.date, workshop.end, clock.now)).reverse()
+    data.allWorkshops
+      .filter((workshop) => !eventIsPast(workshop.date, workshop.end, clock.now))
+      .reverse()
   );
   const pastWorkshops = $derived(
-    allWorkshops.filter((workshop) => eventIsPast(workshop.date, workshop.end, clock.now))
+    data.allWorkshops.filter((workshop) => eventIsPast(workshop.date, workshop.end, clock.now))
   );
 </script>
 
-<SeoHead title="Workshops" description={workshopsPage.bodyHtml} path="/workshops/" />
+<SeoHead title="Workshops" description={data.workshopsPage.bodyHtml} path="/workshops/" />
 
 <section class="band title-band">
-  <h1>{@html workshopsPage.headingHtml}</h1>
+  <h1>{@html data.workshopsPage.headingHtml}</h1>
 </section>
 
-{#if workshopsPage.bodyHtml}
+{#if data.workshopsPage.bodyHtml}
   <section class="band prose">
-    {@html workshopsPage.bodyHtml}
+    {@html data.workshopsPage.bodyHtml}
   </section>
 {/if}
 
@@ -38,7 +38,7 @@
   <h2>Upcoming Workshops</h2>
   <hr />
 
-  {#if allWorkshops.length === 0}
+  {#if data.allWorkshops.length === 0}
     <p>No workshops yet.</p>
   {:else if upcomingWorkshops.length === 0}
     <p>Nothing scheduled.</p>

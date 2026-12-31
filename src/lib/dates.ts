@@ -1,3 +1,5 @@
+import { asString } from './strings.ts';
+
 export const SEMINAR_TIME_ZONE = 'Europe/Amsterdam';
 
 const MONTHS = [
@@ -59,10 +61,6 @@ function getCalendarDateFormatter(timeZone: string): Intl.DateTimeFormat {
     calendarDateFormatters.set(timeZone, formatter);
   }
   return formatter;
-}
-
-function asString(value: unknown): string {
-  return value === undefined || value === null ? '' : String(value).trim();
 }
 
 function isLeapYear(year: number): boolean {
