@@ -99,7 +99,7 @@ function compileMarkdownHtml(
     compiled.nameHtml = inlineHtml(data.name);
     compiled.summaryHtml = blockHtml(data.summary);
   }
-  if (all || (collection === 'pages' && (file === 'contact' || file === 'home'))) {
+  if (all || (collection === 'pages' && file === 'contact')) {
     compiled.subtitleHtml = inlineHtml(data.subtitle);
   }
   if (all || (collection === 'pages' && file === 'contact')) {

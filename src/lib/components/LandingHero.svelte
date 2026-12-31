@@ -135,11 +135,6 @@
     font-size: clamp(2.4rem, 5.2vw, 4.25rem);
     margin: 0;
   }
-  .hero-title :global(.hero-subtitle) {
-    color: #fff;
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
-    margin: 0.7rem 0 0;
-  }
 
   .landing-cover {
     position: relative;
