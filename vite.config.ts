@@ -99,8 +99,10 @@ function compileMarkdownHtml(
     compiled.nameHtml = inlineHtml(data.name);
     compiled.summaryHtml = blockHtml(data.summary);
   }
-  if (all || (collection === 'pages' && file === 'contact')) {
+  if (all || (collection === 'pages' && (file === 'contact' || file === 'home'))) {
     compiled.subtitleHtml = inlineHtml(data.subtitle);
+  }
+  if (all || (collection === 'pages' && file === 'contact')) {
     compiled.columnsHtml = compileColumnsHtml(data.columns);
   }
   if (all || collection === 'seminars' || collection === 'workshops') {

@@ -43,6 +43,8 @@ export type { PersonRole };
 export interface PageIntroContent {
   heading: string;
   headingHtml: string;
+  subtitle: string;
+  subtitleHtml: string;
   bodyHtml: string;
 }
 
@@ -208,9 +210,12 @@ export function parseMailingList(data: Record<string, unknown>): MailingListInfo
 
 function pageIntro(doc: CompiledMarkdownDocument): PageIntroContent {
   const heading = asString(doc.data.heading);
+  const subtitle = asString(doc.data.subtitle);
   return {
     heading,
     headingHtml: doc.headingHtml || heading,
+    subtitle,
+    subtitleHtml: doc.subtitleHtml || subtitle,
     bodyHtml: doc.bodyHtml
   };
 }
@@ -225,8 +230,6 @@ export const publicationsPage: PageIntroContent = pageIntro(rawPublicationsDoc);
 
 export const contactPage: ContactPageContent = {
   ...pageIntro(rawContactDoc),
-  subtitle: asString(rawContactDoc.data.subtitle),
-  subtitleHtml: rawContactDoc.subtitleHtml || asString(rawContactDoc.data.subtitle),
   columnsHtml: rawContactDoc.columnsHtml ?? [],
   mailingList: parseMailingList(rawContactDoc.data)
 };

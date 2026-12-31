@@ -303,6 +303,9 @@ collections:
             label: Heading
             widget: string
             required: true
+          - name: subtitle
+            label: Subtitle
+            widget: string
           - name: body
             label: Intro Text
             widget: markdown
