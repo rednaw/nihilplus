@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { formatAuthors, type PublicationEntry } from '#lib/bibtex.ts';
+  import { formatAuthors, type PublicationEntry } from '#lib/publications.ts';
   import type { PageData } from './$types';
 
   interface Props {

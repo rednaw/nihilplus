@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   decodeLatex,
-  formatAuthors,
   parseBibtex,
   parseBibtexWithDiagnostics
 } from './bibtex.ts';
@@ -40,15 +39,6 @@ describe('decodeLatex', () => {
     );
     expect(() => decodeLatex('See \\cite{doe2022}')).toThrow('Unknown LaTeX command "\\cite"');
     expect(() => decodeLatex('Trailing \\')).toThrow('Unknown LaTeX command "\\"');
-  });
-});
-
-describe('formatAuthors', () => {
-  it('formats 1, 2, and 3+ authors', () => {
-    expect(formatAuthors([])).toBe('');
-    expect(formatAuthors(['Alice Doe'])).toBe('Alice Doe');
-    expect(formatAuthors(['Alice Doe', 'Bob Roe'])).toBe('Alice Doe and Bob Roe');
-    expect(formatAuthors(['A', 'B', 'C'])).toBe('A, B, and C');
   });
 });
 

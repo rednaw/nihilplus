@@ -5,7 +5,7 @@ declare module '*.md' {
 }
 
 declare module '*.bib' {
-  import type { PublicationEntry } from '#lib/bibtex.ts';
+  import type { PublicationEntry } from '#lib/publications.ts';
   const entries: PublicationEntry[];
   export default entries;
 }

@@ -164,11 +164,35 @@ function bibtexDataPlugin(): Plugin {
   };
 }
 
+const BUILD_ONLY_MODULE_RE =
+  /\/(?:node_modules\/(?:katex|marked)\/.*\.m?js|src\/lib\/(?:bibtex|markdown)\.ts)$/;
+
+/** Fail the build when a public page would ship KaTeX, marked, or the BibTeX parser. */
+function buildOnlyModulesPlugin(): Plugin {
+  return {
+    name: 'build-only-modules',
+    generateBundle(_options, bundle) {
+      if (this.environment.name !== 'client') return;
+      const leaks = Object.values(bundle).flatMap((chunk) =>
+        chunk.type === 'chunk'
+          ? Object.entries(chunk.modules)
+              .filter(([id, mod]) => mod.renderedLength > 0 && BUILD_ONLY_MODULE_RE.test(id.replaceAll('\\', '/')))
+              .map(([id]) => `- ${id} in ${chunk.fileName}`)
+          : []
+      );
+      if (leaks.length > 0) {
+        this.error(`Build-only modules reached the public site:\n${leaks.join('\n')}`);
+      }
+    }
+  };
+}
+
 export default defineConfig({
   plugins: [
     adminCmsDevPlugin(),
     contentMarkdownPlugin(),
     bibtexDataPlugin(),
+    buildOnlyModulesPlugin(),
     sveltekit({
       compilerOptions: {
         runes: ({ filename }) =>

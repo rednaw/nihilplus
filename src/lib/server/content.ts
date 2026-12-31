@@ -7,10 +7,10 @@ import rawPeopleDoc from '#content/pages/people.md';
 import rawPublicationsDoc from '#content/pages/publications.md';
 import rawSeminarDoc from '#content/pages/seminar.md';
 import rawPapers from '#content/papers.bib';
-import type { PublicationEntry } from '../bibtex.ts';
 import { eventIsPast, formatDate, formatEventWhen, SEMINAR_TIME_ZONE } from '../dates.ts';
 import type { CompiledMarkdownDocument } from '../frontmatter.ts';
 import type { PersonRole } from '../person.ts';
+import type { PublicationEntry } from '../publications.ts';
 import { SITE_BASE, assetPath, sitePath } from '../site-config.ts';
 import { asString } from '../strings.ts';
 
