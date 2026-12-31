@@ -5,9 +5,10 @@
   interface Props {
     title: Snippet;
     intro: Snippet;
+    after?: Snippet;
   }
 
-  let { title, intro }: Props = $props();
+  let { title, intro, after }: Props = $props();
 
   const GAP = 24;
 
@@ -21,6 +22,7 @@
     const sheetTop = sheet.getBoundingClientRect().top;
     const shell = document.querySelector<HTMLElement>('.page-shell');
     shell?.classList.toggle('hero-covered', sheetTop <= navH);
+    shell?.classList.toggle('hero-gone', sheetTop <= 0);
     shell?.style.setProperty('--hero-nav-h', `${navH}px`);
 
     heading.style.transform = '';
@@ -36,7 +38,7 @@
     return () => {
       observer.disconnect();
       const shell = document.querySelector<HTMLElement>('.page-shell');
-      shell?.classList.remove('hero-covered');
+      shell?.classList.remove('hero-covered', 'hero-gone');
       shell?.style.removeProperty('--hero-nav-h');
       const heading = document.querySelector<HTMLElement>('.hero-title');
       if (heading) heading.style.transform = '';
@@ -54,8 +56,13 @@
     </div>
   </div>
 </section>
-<div class="landing-sheet">
-  {@render intro()}
+<div class="landing-cover">
+  <div class="landing-sheet">
+    {@render intro()}
+  </div>
+  {#if after}
+    {@render after()}
+  {/if}
 </div>
 
 <style>
@@ -72,6 +79,13 @@
   }
   :global(.page-shell:has(.hero):not(.hero-covered) .navbar a.nav-link) {
     color: rgba(255, 255, 255, 0.9);
+  }
+  :global(.page-shell:has(.hero)) {
+    overflow-x: clip;
+  }
+  :global(.page-shell.hero-gone .hero img),
+  :global(.page-shell.hero-gone .hero::after) {
+    visibility: hidden;
   }
 
   .hero {
@@ -127,15 +141,18 @@
     margin: 0.7rem 0 0;
   }
 
+  .landing-cover {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
   :global(.landing-sheet) {
     position: relative;
     z-index: 1;
     display: flow-root;
     background: #fff;
-  }
-  :global(main:has(.hero) .landing-sheet:last-child) {
-    min-height: 100vh;
-    min-height: 100dvh;
   }
 
   @media (max-width: 767px) {
