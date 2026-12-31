@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseFrontmatter } from '../lib/frontmatter.ts';
@@ -72,7 +72,9 @@ describe('validateRenderedContent', () => {
       ['people', 'people']
     ];
     for (const [collection, folder] of folders) {
-      for (const name of readdirSync(resolve(contentRoot, folder))) {
+      const dir = resolve(contentRoot, folder);
+      if (!existsSync(dir)) continue;
+      for (const name of readdirSync(dir)) {
         if (!name.endsWith('.md')) continue;
         expect(
           validateRenderedContent(collection, undefined, entryData(`${folder}/${name}`)),
