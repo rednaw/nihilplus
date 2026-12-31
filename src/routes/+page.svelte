@@ -16,6 +16,9 @@
 {#snippet title()}
   <section class="band title-band">
     <h1>{@html data.homePage.headingHtml}</h1>
+    {#if data.homePage.subtitle}
+      <p class="hero-subtitle">{@html data.homePage.subtitleHtml}</p>
+    {/if}
   </section>
 {/snippet}
 

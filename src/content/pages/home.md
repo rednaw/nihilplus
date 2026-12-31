@@ -1,5 +1,6 @@
 ---
-heading: Cognitive biases in reasoning and interpretration
+heading: ∅ NihilPlus
+subtitle: Cognitive biases in reasoning & interpretration
 ---
 
 People often reason in ways which deviate from classical logic. An influential idea introduced by Grice is that these deviations are not logical mistakes but rather consequences of pragmatic enrichments derived as the product of rational interactions between cooperative language users.

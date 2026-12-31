@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { SITE_TITLE, sitePath } from '#lib/site-config.ts';
+  import { sitePath } from '#lib/site-config.ts';
 
   const NAV_ITEMS: { href: string; label: string; prefix?: boolean }[] = [
     { href: '/news/', label: 'News' },
@@ -38,7 +38,7 @@
 
 <nav class="navbar" id="mainNav" aria-label="Main navigation">
   <div class="navbar-inner">
-    <a class="navbar-brand" href={sitePath('/')} onclick={closeMenus}>&#x2205; {SITE_TITLE}</a>
+    <a class="navbar-brand" href={sitePath('/')} onclick={closeMenus}>Home</a>
 
     <button
       class="navbar-toggler"
