@@ -1,5 +1,5 @@
 ---
-heading: ∅ NihilPlus
+heading: NihilPlus
 subtitle: Cognitive biases in reasoning & interpretration
 ---
 
