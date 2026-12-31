@@ -263,10 +263,11 @@ collections:
         label: Role
         widget: select
         options:
-          - { label: Core member, value: main }
+          - { label: PI, value: pi }
+          - { label: PhD, value: phd }
+          - { label: Postdoc, value: postdoc }
           - { label: Collaborator, value: collaborator }
-          - { label: Alumni, value: alumni }
-        default: main
+        default: pi
         required: true
       - name: img
         label: Photo

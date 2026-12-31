@@ -145,9 +145,10 @@ export interface PublicationGroup {
 }
 
 const ROLE_ORDER: Record<PersonRole, number> = {
-  main: 0,
-  collaborator: 1,
-  alumni: 2
+  pi: 0,
+  phd: 1,
+  postdoc: 2,
+  collaborator: 3
 };
 
 function slugFromPath(filePath: string): string {
@@ -161,8 +162,8 @@ function unknownValue(filePath: string, field: string, value: string, allowed: s
 
 export function asPersonRole(value: unknown, filePath: string): PersonRole {
   const v = asString(value).toLowerCase();
-  if (v === 'main' || v === 'collaborator' || v === 'alumni') return v;
-  unknownValue(filePath, 'role', asString(value) || '(missing)', 'main, collaborator, or alumni');
+  if (v === 'pi' || v === 'phd' || v === 'postdoc' || v === 'collaborator') return v;
+  unknownValue(filePath, 'role', asString(value) || '(missing)', 'pi, phd, postdoc, or collaborator');
 }
 
 function splitPathSuffix(value: string): { path: string; suffix: string } {

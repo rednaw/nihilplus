@@ -118,7 +118,10 @@ describe('validateRenderedContent', () => {
     expect(validateRenderedContent('people', undefined, { role: 'core', body: '' })?.role).toMatch(
       /Unknown role/
     );
-    expect(validateRenderedContent('people', undefined, { role: 'alumni', body: '' })).toBeUndefined();
+    expect(validateRenderedContent('people', undefined, { role: 'alumni', body: '' })?.role).toMatch(
+      /Unknown role/
+    );
+    expect(validateRenderedContent('people', undefined, { role: 'phd', body: '' })).toBeUndefined();
   });
 });
 
