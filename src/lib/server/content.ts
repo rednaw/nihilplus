@@ -69,6 +69,7 @@ export interface ContactPageContent {
 export interface NewsItem {
   slug: string;
   date: string;
+  end: string;
   timestamp: number;
   formattedDate: string;
   title: string;
@@ -238,12 +239,13 @@ export function newsItemFromDoc(
   filePath: string,
   { data, titleHtml, bodyHtml }: CompiledMarkdownDocument
 ): NewsItem {
-  const { timestamp, formatted, iso } = formatDate(data.date, false);
+  const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
   const rawUrl = asString(data.url);
   const isExternal = /^https?:\/\//i.test(rawUrl);
   return {
     slug: slugFromPath(filePath),
     date: iso,
+    end,
     timestamp,
     formattedDate: formatted,
     title: asString(data.title),

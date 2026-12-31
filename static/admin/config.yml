@@ -47,6 +47,15 @@ collections:
         format: YYYY-MM-DD
         input_timezone: Europe/Amsterdam
         required: true
+      - name: end
+        label: End Date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        input_timezone: Europe/Amsterdam
+        required: false
+        hint: Optional last day. Leave empty for a single-day item.
       - name: title
         label: Title
         widget: string

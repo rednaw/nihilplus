@@ -79,6 +79,9 @@ describe('live content checks', () => {
   it('validates live dates', () => {
     for (const item of allNews) {
       assertValidDate(item.timestamp, `news "${item.slug}" (${item.date})`);
+      if (item.end) {
+        assertValidDate(formatDate(item.end).timestamp, `news "${item.slug}" end (${item.end})`);
+      }
     }
     for (const item of allSeminars) {
       assertValidDate(item.timestamp, `seminar "${item.slug}" (${item.date})`);

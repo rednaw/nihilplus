@@ -219,8 +219,19 @@ describe('sample content behaviour', () => {
       })
     );
     expect(item.formattedDate).toBe('2 September 2025');
+    expect(item.end).toBe('');
     expect(item.url).toBe(`${SITE_BASE}/assets/pdfs/sample.pdf`);
     expect(item.isExternal).toBe(false);
+
+    const ranged = newsItemFromDoc(
+      'news/range.md',
+      doc({
+        data: { date: '2025-09-02', end: '2025-09-05', title: 'Range news' },
+        titleHtml: 'Range news'
+      })
+    );
+    expect(ranged.formattedDate).toBe('2 September 2025 – 5 September 2025');
+    expect(ranged.end).toBe('2025-09-05');
   });
 
   it('resolves internal links, fragments, queries, and SITE_BASE prefixes', () => {

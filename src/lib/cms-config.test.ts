@@ -73,6 +73,14 @@ describe('repo and CMS config', () => {
       assertAmsterdamDatetime(col.fields, col.name);
     }
 
+    const newsFields = cfg.collections.find((c) => c.name === 'news')?.fields;
+    const newsStart = newsFields?.find((f) => f.name === 'date');
+    const newsEnd = newsFields?.find((f) => f.name === 'end');
+    expect(newsStart?.time_format, 'news date should be date-only').toBe(false);
+    expect(newsEnd, 'news should have an optional end').toBeTruthy();
+    expect(newsEnd?.required).not.toBe(true);
+    expect(newsEnd?.time_format, 'news end should be date-only').toBe(false);
+
     const seminarDate = cfg.collections.find((c) => c.name === 'seminars')?.fields?.find((f) => f.name === 'date');
     expect(seminarDate?.time_format, 'seminars date should include a time').toBe('HH:mm');
     expect(cfg.collections.find((c) => c.name === 'seminars')?.fields?.some((f) => f.name === 'end')).toBe(

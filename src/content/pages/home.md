@@ -1,6 +1,6 @@
 ---
 heading: N∅thing is Logical
-subtitle: Funded by the European Research Council
+subtitle: Cognitive biases in reasoning and interpretration
 ---
 
 People often reason contrary to the prescriptions of classical logic. In this project we study cases of divergence between everyday and logical-mathematical reasoning and, challenging the canonical view, we hypothesise that they are a straightforward consequence of a tendency in human cognition to neglect empty representations (neglect-zero).

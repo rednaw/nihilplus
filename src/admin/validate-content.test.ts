@@ -105,6 +105,14 @@ describe('validateRenderedContent', () => {
       })?.end
     ).toMatch(/Invalid date/);
     expect(
+      validateRenderedContent('news', undefined, {
+        date: '2025-09-02',
+        end: '2025-13-01',
+        title: 'Ok',
+        body: ''
+      })?.end
+    ).toMatch(/Invalid date/);
+    expect(
       validateRenderedContent('experiments', undefined, { date: new Date('2024-01-01'), body: '' })
     ).toBeUndefined();
     expect(validateRenderedContent('people', undefined, { role: 'core', body: '' })?.role).toMatch(

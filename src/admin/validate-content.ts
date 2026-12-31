@@ -76,7 +76,7 @@ export function validateRenderedContent(
   if (DATED_COLLECTIONS.has(collection)) {
     addError(errors, 'date', dateError(data.date, true));
   }
-  if (collection === 'workshops') {
+  if (collection === 'news' || collection === 'workshops') {
     addError(errors, 'end', dateError(data.end, false));
   }
   if (collection === 'people') {
