@@ -194,8 +194,8 @@ export function parseMailingList(data: Record<string, unknown>): MailingListInfo
   if (!email) return null;
   const heading = asString(data.mailing_list_heading) || 'Mailing list:';
   const name = asString(data.mailing_list_name) || 'the seminar';
-  const subBody = `I would like to subscribe to the mailing list of the ${name}.`;
-  const unsubBody = `I would like to unsubscribe from the mailing list of the ${name}.`;
+  const subBody = `I would like to subscribe to the ${name} mailing list.`;
+  const unsubBody = `I would like to unsubscribe from the ${name} mailing list.`;
   return {
     heading,
     email,

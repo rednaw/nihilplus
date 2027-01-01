@@ -69,6 +69,7 @@ describe('live content checks', () => {
     expect(contactPage.mailingList).not.toBeNull();
     expect(contactPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
     expect(contactPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
+    expect(existsSync(resolve(staticRoot, 'assets/site/illc-map.jpg'))).toBe(true);
     expect(footerPage.fundingHtml).toMatch(/European Research Council/);
     expect(footerPage.logos.length).toBeGreaterThan(0);
   });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactMap from '#lib/components/ContactMap.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import type { PageData } from './$types';
 
@@ -40,6 +41,10 @@
     {@html data.contactPage.bodyHtml}
   </section>
 {/if}
+
+<section class="band">
+  <ContactMap />
+</section>
 
 {#if data.contactPage.mailingList}
   <section class="band">

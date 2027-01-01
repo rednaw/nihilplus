@@ -407,11 +407,6 @@ hr {
   gap: 1.5rem;
 }
 
-@media (min-width: 576px) {
-  .contact-grid {
-    grid-template-columns: 2fr 1fr 1fr;
-  }
-}
 
 .news-band h2 {
   font-size: 1.75rem;

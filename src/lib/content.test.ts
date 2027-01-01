@@ -177,7 +177,7 @@ describe('sample content behaviour', () => {
     });
     expect(list?.subscribeHref).toContain('mailto:list@example.org');
     expect(decodeURIComponent(list?.unsubscribeHref ?? '')).toContain(
-      'unsubscribe from the mailing list'
+      'unsubscribe from the NihilPlus Seminar mailing list'
     );
   });
 
