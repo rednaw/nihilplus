@@ -124,6 +124,9 @@ describe('validateRenderedContent', () => {
       /Unknown role/
     );
     expect(validateRenderedContent('people', undefined, { role: 'phd', body: '' })).toBeUndefined();
+    expect(
+      validateRenderedContent('people', undefined, { role: 'project-assistant', body: '' })
+    ).toBeUndefined();
   });
 });
 

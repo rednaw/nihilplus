@@ -266,6 +266,7 @@ collections:
           - { label: PI, value: pi }
           - { label: PhD, value: phd }
           - { label: Postdoc, value: postdoc }
+          - { label: Project Assistant, value: project-assistant }
           - { label: Collaborator, value: collaborator }
         default: pi
         required: true

@@ -11,6 +11,12 @@
 
   const team = $derived(data.allPeople.filter((person) => person.role !== 'collaborator'));
   const collaborators = $derived(data.allPeople.filter((person) => person.role === 'collaborator'));
+
+  function personHeading(person: PageData['allPeople'][number]): string {
+    return person.role === 'collaborator'
+      ? `${person.fullName} (${person.affiliation})`
+      : `${person.fullName} (${PERSON_ROLE_LABEL[person.role]})`;
+  }
 </script>
 
 {#snippet personCard(person: PageData['allPeople'][number])}
@@ -26,13 +32,15 @@
     <p>
       {#if person.url}
         <a href={person.url} class="person-link" target="_blank" rel="noopener noreferrer">
-          <strong>{person.fullName} ({PERSON_ROLE_LABEL[person.role]})</strong>
+          <strong>{personHeading(person)}</strong>
         </a>
       {:else}
-        <strong>{person.fullName} ({PERSON_ROLE_LABEL[person.role]})</strong>
+        <strong>{personHeading(person)}</strong>
       {/if}
     </p>
-    <p>{person.affiliation}</p>
+    {#if person.role !== 'collaborator'}
+      <p>{person.affiliation}</p>
+    {/if}
     {#if person.email}
       <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
     {/if}

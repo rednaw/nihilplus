@@ -5,7 +5,7 @@ import type { PersonRole } from '../lib/person.ts';
 
 type FieldErrors = Record<string, string>;
 
-const PERSON_ROLES: PersonRole[] = ['pi', 'phd', 'postdoc', 'collaborator'];
+const PERSON_ROLES: PersonRole[] = ['pi', 'phd', 'postdoc', 'project-assistant', 'collaborator'];
 const DATED_COLLECTIONS = new Set(['news', 'seminars', 'workshops', 'experiments']);
 
 function asText(value: unknown): string {
@@ -54,7 +54,7 @@ function dateError(value: unknown, required: boolean): string | undefined {
 function roleError(value: unknown): string | undefined {
   const role = asLabel(value).toLowerCase();
   if (PERSON_ROLES.includes(role as PersonRole)) return undefined;
-  return `Unknown role "${asLabel(value)}". Expected pi, phd, postdoc, or collaborator.`;
+  return `Unknown role "${asLabel(value)}". Expected pi, phd, postdoc, project-assistant, or collaborator.`;
 }
 
 function formatDiagnostics(

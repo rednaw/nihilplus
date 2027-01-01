@@ -148,7 +148,8 @@ const ROLE_ORDER: Record<PersonRole, number> = {
   pi: 0,
   phd: 1,
   postdoc: 2,
-  collaborator: 3
+  'project-assistant': 3,
+  collaborator: 4
 };
 
 function slugFromPath(filePath: string): string {
@@ -162,8 +163,15 @@ function unknownValue(filePath: string, field: string, value: string, allowed: s
 
 export function asPersonRole(value: unknown, filePath: string): PersonRole {
   const v = asString(value).toLowerCase();
-  if (v === 'pi' || v === 'phd' || v === 'postdoc' || v === 'collaborator') return v;
-  unknownValue(filePath, 'role', asString(value) || '(missing)', 'pi, phd, postdoc, or collaborator');
+  if (v === 'pi' || v === 'phd' || v === 'postdoc' || v === 'project-assistant' || v === 'collaborator') {
+    return v;
+  }
+  unknownValue(
+    filePath,
+    'role',
+    asString(value) || '(missing)',
+    'pi, phd, postdoc, project-assistant, or collaborator'
+  );
 }
 
 function splitPathSuffix(value: string): { path: string; suffix: string } {

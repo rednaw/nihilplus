@@ -309,12 +309,13 @@ describe('sample content behaviour', () => {
   it('rejects unknown role values with the file name', () => {
     expect(asPersonRole('PI', 'people/a.md')).toBe('pi');
     expect(asPersonRole('phd', 'people/a.md')).toBe('phd');
+    expect(asPersonRole('project-assistant', 'people/a.md')).toBe('project-assistant');
 
     expect(() => asPersonRole('main', 'people/a.md')).toThrow(
-      'people/a.md: unknown role "main". Expected pi, phd, postdoc, or collaborator.'
+      'people/a.md: unknown role "main". Expected pi, phd, postdoc, project-assistant, or collaborator.'
     );
     expect(() => asPersonRole('', 'people/a.md')).toThrow(
-      'people/a.md: unknown role "(missing)". Expected pi, phd, postdoc, or collaborator.'
+      'people/a.md: unknown role "(missing)". Expected pi, phd, postdoc, project-assistant, or collaborator.'
     );
   });
 });
