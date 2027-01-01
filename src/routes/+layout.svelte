@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Footer from '#lib/components/Footer.svelte';
   import Navbar from '#lib/components/Navbar.svelte';
   import { assetPath } from '#lib/site-config.ts';
   import 'computer-modern/cmu-serif.css';
@@ -23,4 +24,5 @@
   <main>
     {@render children()}
   </main>
+  <Footer />
 </div>

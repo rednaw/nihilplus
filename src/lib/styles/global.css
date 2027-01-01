@@ -659,3 +659,55 @@ a.btn-light:hover {
 .event-list li {
   margin-bottom: 1.25rem;
 }
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.25rem 4%;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.site-footer-funding {
+  margin: 0 0 1.25rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.site-footer-logos {
+  --logo-gap: clamp(1.5rem, 6vw, 4rem);
+  --logo-h: 80px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--logo-gap);
+}
+
+.site-footer-logos a {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.site-footer-logos img {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .site-footer-logos {
+    --logo-gap: clamp(1.1rem, 5.5vw, 1.6rem);
+    --logo-h: min(80px, 17vw);
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-left: 20%;
+    padding-right: 20%;
+  }
+}
+
