@@ -3,9 +3,9 @@ heading: NihilPlus
 subtitle: Cognitive biases in reasoning and interpretation
 ---
 
-People often reason in ways which deviate from classical logic. The central question we address in this project is how and why everyday reasoning differs from its logical-mathematical counterpart. An influential idea in formal pragmatics is that these deviations are not logical mistakes but rather consequences of enrichments derived as the product of rational interactions between cooperative language users. Challenging this tradition, the core hypothesis behind the project is that many of the enriched interpretations we observe in everyday conversation are not the product of rational choices, but rather result from biases due to our preference to minimise cognitive effort.
+People often reason in ways which deviate from classical logic. The central question we address in this project is how and why everyday reasoning differs from its logical-mathematical counterpart. On the dominant view in formal pragmatics, these deviations are not logical mistakes but rather consequences of enrichments derived as the product of rational interactions between cooperative language users. Challenging this tradition, the core hypothesis behind the project is that many of the enriched interpretations we observe in everyday conversation are not the product of rational choices, but rather result from biases due to our preference to minimise cognitive effort.
 
-The focus is on three such biases:
+The initial focus of the project will be on three such biases:
 
 - a tendency to avoid emptiness (**neglect-zero**);
 - a negative bias towards the parallel processing of multiple alternatives (**no-split**);
