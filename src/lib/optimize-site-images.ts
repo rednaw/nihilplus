@@ -3,7 +3,7 @@
  * metadata, rewrite references, then drop the original files from the output.
  *
  * Source files under `static/` stay as the author uploaded them. Only `build/`
- * changes. Favicons are left alone so the existing JPEG icon link stays valid.
+ * changes. Favicons are left alone so the existing PNG icon link stays valid.
  */
 
 import { createHash } from 'node:crypto';

@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" type="image/jpeg" href={assetPath('assets/images/favicon.jpg')} />
+  <link rel="icon" type="image/png" href={assetPath('assets/images/favicon.png')} />
 </svelte:head>
 
 <div class="page-shell">

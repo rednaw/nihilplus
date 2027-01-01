@@ -18,13 +18,13 @@ afterEach(async () => {
 describe('rewriteImageReferences', () => {
   it('rewrites jpg and png asset paths and leaves the favicon', () => {
     const input =
-      '<img src="/nihilplus/assets/images/portrait.jpg"><link href="/nihilplus/assets/images/favicon.jpg">';
+      '<img src="/nihilplus/assets/images/portrait.jpg"><link href="/nihilplus/assets/images/favicon.png">';
     const { text, count } = rewriteImageReferences(input, [
       { fromRel: 'assets/images/portrait.jpg', toRel: 'assets/images/portrait.webp' }
     ]);
     expect(count).toBe(1);
     expect(text).toContain('assets/images/portrait.webp');
-    expect(text).toContain('assets/images/favicon.jpg');
+    expect(text).toContain('assets/images/favicon.png');
   });
 
   it('rewrites only bounded asset paths', () => {
@@ -69,10 +69,10 @@ describe('optimizeSiteImages', () => {
       .toBuffer();
 
     await writeFile(path.join(images, 'portrait.jpg'), jpeg);
-    await writeFile(path.join(images, 'favicon.jpg'), jpeg);
+    await writeFile(path.join(images, 'favicon.png'), jpeg);
     await writeFile(
       path.join(siteDir, 'index.html'),
-      '<img src="/site/assets/images/portrait.jpg"><link href="/site/assets/images/favicon.jpg"><script src="/site/_app/immutable/chunks/abc12345.js"></script>'
+      '<img src="/site/assets/images/portrait.jpg"><link href="/site/assets/images/favicon.png"><script src="/site/_app/immutable/chunks/abc12345.js"></script>'
     );
     await writeFile(
       path.join(chunkDir, 'abc12345.js'),
@@ -91,11 +91,11 @@ describe('optimizeSiteImages', () => {
     expect(meta.orientation).toBeUndefined();
 
     await expect(readFile(path.join(images, 'portrait.jpg'))).rejects.toThrow();
-    await expect(readFile(path.join(images, 'favicon.jpg'))).resolves.toBeTruthy();
+    await expect(readFile(path.join(images, 'favicon.png'))).resolves.toBeTruthy();
 
     const html = await readFile(path.join(siteDir, 'index.html'), 'utf8');
     expect(html).toContain('assets/images/portrait.webp');
-    expect(html).toContain('assets/images/favicon.jpg');
+    expect(html).toContain('assets/images/favicon.png');
     expect(html).not.toContain('abc12345.js');
 
     const chunks = await readFile(
