@@ -13,7 +13,7 @@ import sharp from 'sharp';
 
 const SOURCE_SUFFIXES = new Set(['.jpg', '.jpeg', '.png']);
 const REWRITE_SUFFIXES = new Set(['.html', '.js', '.css', '.json', '.xml', '.svg']);
-const SKIP_BASENAMES = new Set(['favicon.jpg', 'favicon.jpeg', 'favicon.png']);
+const SKIP_BASENAMES = new Set(['favicon.jpg', 'favicon.jpeg', 'favicon.png', 'favicon-dark.png']);
 const TOKEN_EDGE = '[A-Za-z0-9._-]';
 const PATH_EDGE = '[A-Za-z0-9._-]';
 
