@@ -14,18 +14,7 @@
 </script>
 
 <svelte:head>
-  <link
-    rel="icon"
-    type="image/png"
-    href={assetPath('assets/images/favicon.png')}
-    media="(prefers-color-scheme: light)"
-  />
-  <link
-    rel="icon"
-    type="image/png"
-    href={assetPath('assets/images/favicon-dark.png')}
-    media="(prefers-color-scheme: dark)"
-  />
+  <link rel="icon" type="image/png" href={assetPath('assets/images/favicon.png')} />
   <link rel="icon" type="image/svg+xml" href={assetPath('assets/images/favicon.svg')} />
 </svelte:head>
 
