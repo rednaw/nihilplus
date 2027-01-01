@@ -5,4 +5,4 @@ title: 'Open position: postdoc Language and Cognition'
 url: https://werkenbij.uva.nl/en/vacancies/postdoctoral-researcher-in-language-and-cognition-netherlands-15745
 ---
 
-We have a vacancy for a postdoc position in Logic and Language. Click [here](https://werkenbij.uva.nl/en/vacancies/postdoctoral-researcher-in-language-and-cognition-netherlands-15745) for more information and instructions on how to apply. The deadline for applying for this vacancy is 31 January 2027.
+We have a vacancy for a postdoc position in Logic and Language. Click [here](https://werkenbij.uva.nl/en/vacancies/postdoctoral-researcher-in-language-and-cognition-netherlands-15745) for more information and instructions on how to apply. The deadline for applying for this vacancy is **31 January 2027**.
