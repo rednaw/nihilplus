@@ -160,4 +160,13 @@
       margin: 0 4%;
     }
   }
+
+  @media (max-height: 800px) {
+    .hero img {
+      object-position: 35% 28%;
+    }
+    .hero-title {
+      top: max(10%, calc(var(--hero-nav-h, 3.5rem) + 0.75rem));
+    }
+  }
 </style>
