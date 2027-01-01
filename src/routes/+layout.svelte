@@ -5,13 +5,15 @@
   import 'computer-modern/cmu-serif.css';
   import 'katex/dist/katex.min.css';
   import '#lib/styles/global.css';
+  import type { LayoutData } from './$types';
   import type { Snippet } from 'svelte';
 
   interface Props {
     children: Snippet;
+    data: LayoutData;
   }
 
-  let { children }: Props = $props();
+  let { children, data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -24,5 +26,5 @@
   <main>
     {@render children()}
   </main>
-  <Footer />
+  <Footer footer={data.footerPage} />
 </div>

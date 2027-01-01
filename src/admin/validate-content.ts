@@ -96,6 +96,9 @@ export function validateRenderedContent(
   if (collection !== 'publications') {
     addError(errors, 'body', renderError(renderMarkdown, asText(data.body)));
   }
+  if (collection === 'pages' && file === 'footer') {
+    addError(errors, 'funding', renderError(renderMarkdown, asText(data.funding)));
+  }
   if (collection === 'pages' && file === 'contact' && Array.isArray(data.columns)) {
     data.columns.forEach((column, index) => {
       const content =

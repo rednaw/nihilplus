@@ -412,3 +412,33 @@ collections:
             widget: string
             required: false
             hint: Used in the Subscribe / Unsubscribe email body.
+      - name: footer
+        label: Footer
+        file: src/content/pages/footer.md
+        fields:
+          - name: funding
+            label: Funding Sentence
+            widget: markdown
+            required: true
+            hint: Shown above the logos. Supports Markdown links.
+          - name: logos
+            label: Logos
+            widget: list
+            required: false
+            summary: '{{fields.alt}}'
+            fields:
+              - name: image
+                label: Image
+                widget: image
+                required: true
+                media_folder: /static/assets/logos
+                public_folder: assets/logos
+              - name: alt
+                label: Alt Text
+                widget: string
+                required: true
+              - name: url
+                label: Link
+                widget: string
+                required: true
+                hint: External URL (https://...).

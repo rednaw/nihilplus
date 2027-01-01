@@ -1,5 +1,6 @@
 import rawContactDoc from '#content/pages/contact.md';
 import rawEventsDoc from '#content/pages/events.md';
+import rawFooterDoc from '#content/pages/footer.md';
 import rawHomeDoc from '#content/pages/home.md';
 import rawNewsPageDoc from '#content/pages/news.md';
 import rawPeopleDoc from '#content/pages/people.md';
@@ -46,6 +47,17 @@ export interface MailingListInfo {
   name: string;
   subscribeHref: string;
   unsubscribeHref: string;
+}
+
+export interface FooterLogo {
+  src: string;
+  alt: string;
+  href: string;
+}
+
+export interface FooterContent {
+  fundingHtml: string;
+  logos: FooterLogo[];
 }
 
 export interface ContactPageContent {
@@ -216,6 +228,23 @@ export const contactPage: ContactPageContent = {
   ...pageIntro(rawContactDoc),
   columnsHtml: rawContactDoc.columnsHtml ?? [],
   mailingList: parseMailingList(rawContactDoc.data)
+};
+
+function footerLogos(value: unknown): FooterLogo[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== 'object') return [];
+    const logo = item as { image?: unknown; alt?: unknown; url?: unknown };
+    const src = resolveMaybeAsset(asString(logo.image));
+    const href = asString(logo.url);
+    if (!src || !href) return [];
+    return [{ src, alt: asString(logo.alt), href }];
+  });
+}
+
+export const footerPage: FooterContent = {
+  fundingHtml: rawFooterDoc.fundingHtml,
+  logos: footerLogos(rawFooterDoc.data.logos)
 };
 
 export function newsItemFromDoc(

@@ -10,6 +10,7 @@ import {
   allEvents,
   compareNewestFirst,
   contactPage,
+  footerPage,
   getSeminarBySlug,
   getEventBySlug,
   homePage,
@@ -68,6 +69,8 @@ describe('live content checks', () => {
     expect(contactPage.mailingList).not.toBeNull();
     expect(contactPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
     expect(contactPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
+    expect(footerPage.fundingHtml).toMatch(/European Research Council/);
+    expect(footerPage.logos.length).toBeGreaterThan(0);
   });
 
   it('validates live dates', () => {
@@ -136,6 +139,10 @@ describe('live content checks', () => {
     assertHtmlAssetsExist(eventsPage.bodyHtml, 'page "events"');
     assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
     assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
+    assertHtmlAssetsExist(footerPage.fundingHtml, 'page "footer"');
+    for (const logo of footerPage.logos) {
+      assertLocalAssetExists(logo.src, `footer logo "${logo.alt}"`);
+    }
     assertImagesHaveAlt(homePage.bodyHtml, 'page "home"');
     assertImagesHaveAlt(newsPage.bodyHtml, 'page "news"');
     assertImagesHaveAlt(seminarPage.bodyHtml, 'page "seminar"');

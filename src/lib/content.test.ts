@@ -24,7 +24,8 @@ function doc(partial: Partial<CompiledMarkdownDocument> & { data?: Record<string
     subtitleHtml: partial.subtitleHtml ?? '',
     locationHtml: partial.locationHtml ?? '',
     summaryHtml: partial.summaryHtml ?? '',
-    columnsHtml: partial.columnsHtml ?? []
+    columnsHtml: partial.columnsHtml ?? [],
+    fundingHtml: partial.fundingHtml ?? ''
   };
 }
 

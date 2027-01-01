@@ -129,6 +129,9 @@ describe('repo and CMS config', () => {
     );
     expect(seminarFields.some((f) => f.name === 'mailing_list_email')).toBe(false);
     expect(contactFields.some((f) => f.name === 'mailing_list_email')).toBe(true);
+    expect(pageFiles.some((f) => f.name === 'footer' && f.file === 'src/content/pages/footer.md')).toBe(
+      true
+    );
 
     const collectionNames = cfg.collections.map((c) => c.name);
     expect(collectionNames).toEqual(

@@ -87,7 +87,8 @@ function compileMarkdownHtml(
     subtitleHtml: '',
     locationHtml: '',
     summaryHtml: '',
-    columnsHtml: [] as string[]
+    columnsHtml: [] as string[],
+    fundingHtml: ''
   };
   const all = !collection;
   if (all || collection !== 'people') compiled.bodyHtml = renderMarkdown(body);
@@ -100,6 +101,9 @@ function compileMarkdownHtml(
   }
   if (all || (collection === 'pages' && file === 'contact')) {
     compiled.columnsHtml = compileColumnsHtml(data.columns);
+  }
+  if (all || (collection === 'pages' && file === 'footer')) {
+    compiled.fundingHtml = blockHtml(data.funding);
   }
   if (all || collection === 'seminars' || collection === 'events') {
     compiled.locationHtml = inlineHtml(data.location);
