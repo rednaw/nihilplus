@@ -14,3 +14,5 @@ The focus is on three such biases:
 We define logics that isolate the effect of these biases in deductions and interpretation; provide linguistic analyses detailing their impact in natural language, and conduct experiments probing their role in cognition.
 
 [Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
+
+The project is hosted by the [Institute for Logic, Language and Computation](https://www.illc.uva.nl) at the [University of Amsterdam](https://www.uva.nl/en).
