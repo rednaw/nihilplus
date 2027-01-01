@@ -22,4 +22,4 @@ The NihilPlus project builds on the foundational research on neglect-zero conduc
 The project is based at the [Institute for Logic, Language and Computation](https://www.illc.uva.nl) and the [Department of Philosophy](https://www.uva.nl/en/discipline/philosophy) at the [University of Amsterdam](https://www.uva.nl/en).
 
  
- ![](/assets/images/illc_text.jpg) ![](/assets/images/uva.png)
+ ![](/assets/images/illc_text.jpg)  ![](/assets/images/uvalogo_regular_compact_p_en.jpg)
