@@ -13,6 +13,8 @@ The initial focus of the project will be on three such biases:
 
 We define logics that isolate the effect of these biases in deductions and interpretation; provide linguistic analyses detailing their impact in natural language, and conduct experiments probing their role in cognition.
 
+The NihilPlus project substantially expands initial research on the neglect-zero bias conducted within the NWO funded project [Nothing is Logical (Nihil)](https://projects.illc.uva.nl/nihil/).
+
 The project is based at the [Institute for Logic, Language and Computation](https://www.illc.uva.nl) and the [Department of Philosophy](https://www.uva.nl/en/discipline/philosophy) at the [University of Amsterdam](https://www.uva.nl/en).
 
 [Detailed Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
