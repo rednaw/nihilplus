@@ -14,6 +14,7 @@ describe('repo and CMS config', () => {
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
       backend: { name: string; repo: string; branch: string; base_url: string };
       media_folder: string;
+      public_folder?: string;
       media_libraries?: { default?: { config?: { slugify_filename?: boolean } } };
       asset_collections?: Array<{
         name: string;
@@ -47,6 +48,7 @@ describe('repo and CMS config', () => {
     expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
     expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
     expect(cfg.media_libraries?.default?.config?.slugify_filename).toBe(true);
+    expect(cfg.public_folder?.startsWith('/')).toBe(true);
     expect(cfg.asset_collections?.map((c) => c.name)).toEqual([
       'people',
       'logos',
@@ -157,10 +159,15 @@ describe('repo and CMS config', () => {
       if (!Array.isArray(fields)) return;
       for (const f of fields) {
         if (!f || typeof f !== 'object') continue;
-        const field = f as { media_folder?: string; fields?: unknown[] };
+        const field = f as { media_folder?: string; public_folder?: string; fields?: unknown[] };
         if (field.media_folder) {
           const rel = field.media_folder.replace(/^\/+/, '');
           expect(existsSync(resolve(repoRoot, rel)), `Missing media_folder "${rel}"`).toBe(true);
+        }
+        if (field.public_folder) {
+          expect(field.public_folder.startsWith('/'), `public_folder "${field.public_folder}"`).toBe(
+            true
+          );
         }
         checkMediaFolders(field.fields);
       }
@@ -178,6 +185,7 @@ describe('repo and CMS config', () => {
             existsSync(resolve(repoRoot, fileEntry.file)),
             `Missing file "${fileEntry.file}"`
           ).toBe(true);
+          checkMediaFolders(fileEntry.fields);
         }
       }
       checkMediaFolders(col.fields);

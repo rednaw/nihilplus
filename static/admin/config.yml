@@ -8,7 +8,7 @@ site_url: https://rednaw.github.io/nihilplus/
 display_url: https://rednaw.github.io/nihilplus/
 
 media_folder: static/assets
-public_folder: assets
+public_folder: /assets
 
 media_libraries:
   default:
@@ -144,7 +144,7 @@ collections:
         widget: file
         required: false
         media_folder: /static/assets/slides
-        public_folder: assets/slides
+        public_folder: /assets/slides
         hint: Upload a PDF or paste an external URL.
       - name: body
         label: Abstract & Details
@@ -245,7 +245,7 @@ collections:
         widget: image
         required: false
         media_folder: /static/assets/people
-        public_folder: assets/people
+        public_folder: /assets/people
         hint: Defaults to $\emptyset$ if omitted.
       - name: url
         label: Homepage URL
@@ -432,7 +432,7 @@ collections:
                 widget: image
                 required: true
                 media_folder: /static/assets/logos
-                public_folder: assets/logos
+                public_folder: /assets/logos
               - name: alt
                 label: Alt Text
                 widget: string
