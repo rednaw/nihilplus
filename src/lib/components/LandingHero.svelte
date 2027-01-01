@@ -49,7 +49,7 @@
 <svelte:window onscroll={sync} onresize={sync} />
 
 <section class="hero">
-  <img src={assetPath('assets/images/landing.jpg')} alt="" />
+  <img src={assetPath('assets/site/landing.jpg')} alt="" />
   <div class="hero-title-clip">
     <div class="hero-title">
       {@render title()}

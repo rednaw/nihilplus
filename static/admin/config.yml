@@ -7,8 +7,8 @@ backend:
 site_url: https://rednaw.github.io/nihilplus/
 display_url: https://rednaw.github.io/nihilplus/
 
-media_folder: static/assets/images
-public_folder: assets/images
+media_folder: static/assets/site
+public_folder: assets/site
 
 media_libraries:
   default:
@@ -216,8 +216,8 @@ collections:
         label: Photo
         widget: image
         required: false
-        media_folder: /static/assets/images
-        public_folder: assets/images
+        media_folder: /static/assets/people
+        public_folder: assets/people
         hint: Defaults to emptyset.png if omitted.
       - name: url
         label: Homepage URL

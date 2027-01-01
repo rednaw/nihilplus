@@ -296,7 +296,7 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
   .map(([filePath, { data }]) => {
     const name = asString(data.name);
     const lastname = asString(data.lastname);
-    const img = asString(data.img) || 'assets/images/emptyset.png';
+    const img = asString(data.img) || 'assets/site/emptyset.png';
     return {
       slug: slugFromPath(filePath),
       name,
