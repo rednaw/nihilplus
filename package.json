@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && vite build --config vite.admin.config.ts && node --experimental-strip-types scripts/optimize-site-images.ts build",
+    "build": "vite build && vite build --config vite.admin.config.ts && node --experimental-strip-types scripts/prune-unused-assets.ts build && node --experimental-strip-types scripts/optimize-site-images.ts build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
