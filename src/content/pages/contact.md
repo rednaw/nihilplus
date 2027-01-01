@@ -1,5 +1,5 @@
 ---
-heading: Nøthing is Logical
+heading: Contact
 subtitle: 'For further information please consult:'
 columns:
   - label: Maria Aloni
