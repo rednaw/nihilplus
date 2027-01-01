@@ -22,8 +22,8 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.2",
-    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/adapter-static": "^4.0.3",
+    "@sveltejs/kit": "^3.7.1",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@sveltia/cms": "^5.27.1",
     "@types/node": "^26.6.12",
@@ -32,7 +32,7 @@
     "katex": "^0.19.4",
     "marked": "^18.4.5",
     "sharp": "^0.35.6",
-    "svelte": "^5.63.0",
+    "svelte": "^5.64.0",
     "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
