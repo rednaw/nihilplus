@@ -6,8 +6,7 @@
     { href: '/news/', label: 'News' },
     { href: '/publications/', label: 'Publications' },
     { href: '/seminars/', label: 'Seminars', prefix: true },
-    { href: '/workshops/', label: 'Workshops', prefix: true },
-    { href: '/experiments/', label: 'Experiments', prefix: true },
+    { href: '/events/', label: 'Events', prefix: true },
     { href: '/people/', label: 'People' },
     { href: '/contact/', label: 'Contact' }
   ];

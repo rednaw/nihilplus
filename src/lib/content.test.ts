@@ -3,14 +3,13 @@ import { eventIsPast, formatDate, SEMINAR_TIME_ZONE } from './dates.ts';
 import {
   asPersonRole,
   compareNewestFirst,
-  experimentItemFromDoc,
   newsItemFromDoc,
   parseMailingList,
   resolveMaybeAsset,
   seminarItemFromDoc,
   trimPastSeminarForDetail,
   trimPastSeminarForList,
-  workshopItemFromDoc
+  eventItemFromDoc
 } from './server/content.ts';
 import type { CompiledMarkdownDocument } from './frontmatter.ts';
 import { SITE_BASE } from './site-config.ts';
@@ -47,7 +46,7 @@ describe('sample content behaviour', () => {
     expect(formatDate('2026-11-13 16:00', true, SEMINAR_TIME_ZONE).timestamp).toBe(winter.timestamp);
   });
 
-  it('keeps workshop clock times and date ranges in Europe/Amsterdam', () => {
+  it('keeps event clock times and date ranges in Europe/Amsterdam', () => {
     const seminar = seminarItemFromDoc(
       'seminars/sample-range.md',
       doc({
@@ -63,19 +62,19 @@ describe('sample content behaviour', () => {
     expect(seminar.formattedDate).toBe('13 November 2026 16:00');
     expect(seminar).not.toHaveProperty('end');
 
-    const workshop = workshopItemFromDoc(
-      'workshops/sample-time.md',
+    const event = eventItemFromDoc(
+      'events/sample-time.md',
       doc({
         data: {
           date: '2026-11-13 10:00',
           end: '2026-11-15 17:00',
-          title: 'Timed workshop'
+          title: 'Timed event'
         }
       })
     );
-    expect(workshop.timestamp).toBe(Date.UTC(2026, 10, 13, 9, 0));
-    expect(workshop.dateLabel).toBe('13 November 2026 10:00 – 15 November 2026 17:00');
-    expect(workshop.end).toBe('2026-11-15 17:00');
+    expect(event.timestamp).toBe(Date.UTC(2026, 10, 13, 9, 0));
+    expect(event.dateLabel).toBe('13 November 2026 10:00 – 15 November 2026 17:00');
+    expect(event.end).toBe('2026-11-15 17:00');
   });
 
   it('gives a seminar its own page only when it has a body', () => {
@@ -150,48 +149,20 @@ describe('sample content behaviour', () => {
     });
   });
 
-  it('gives a workshop its own page only when it has a body', () => {
-    const listed = workshopItemFromDoc(
-      'workshops/listed.md',
-      doc({ data: { date: '2026-03-01', title: 'Listed workshop' } })
+  it('gives an event its own page only when it has a body', () => {
+    const listed = eventItemFromDoc(
+      'events/listed.md',
+      doc({ data: { date: '2026-03-01', title: 'Listed event' } })
     );
-    const withBody = workshopItemFromDoc(
-      'workshops/with-body.md',
-      doc({ data: { date: '2026-03-01', title: 'Body workshop' }, bodyHtml: '<p>Programme.</p>' })
+    const withBody = eventItemFromDoc(
+      'events/with-body.md',
+      doc({ data: { date: '2026-03-01', title: 'Body event' }, bodyHtml: '<p>Programme.</p>' })
     );
 
     expect(listed.hasSubpage).toBe(false);
     expect(listed.moreUrl).toBe('');
     expect(withBody.hasSubpage).toBe(true);
-    expect(withBody.moreUrl).toBe(`${SITE_BASE}/workshops/with-body/`);
-  });
-
-  it('gives an experiment its own page only when it has a body', () => {
-    const listed = experimentItemFromDoc(
-      'experiments/listed.md',
-      doc({
-        data: {
-          date: '2024-01-01',
-          name: 'Listed',
-          authors: 'Ada',
-          paper: 'https://example.org/listed'
-        }
-      })
-    );
-    const withBody = experimentItemFromDoc(
-      'experiments/with-body.md',
-      doc({
-        data: { date: '2024-01-01', name: 'Body', authors: 'Ada' },
-        bodyHtml: '<p>Details.</p>'
-      })
-    );
-
-    expect(listed.hasSubpage).toBe(false);
-    expect(listed.moreUrl).toBe('');
-    expect(listed.paper).toBe('https://example.org/listed');
-    expect(listed.formattedDate).toBe('1 January 2024');
-    expect(withBody.hasSubpage).toBe(true);
-    expect(withBody.moreUrl).toBe(`${SITE_BASE}/experiments/with-body/`);
+    expect(withBody.moreUrl).toBe(`${SITE_BASE}/events/with-body/`);
   });
 
   it('hides a mailing list when the email is blank and builds mailto links when it is set', () => {
@@ -235,9 +206,9 @@ describe('sample content behaviour', () => {
   });
 
   it('resolves internal links, fragments, queries, and SITE_BASE prefixes', () => {
-    expect(resolveMaybeAsset('/workshops/meets-ai')).toBe(`${SITE_BASE}/workshops/meets-ai/`);
-    expect(resolveMaybeAsset(`${SITE_BASE}/workshops/meets-ai/`)).toBe(
-      `${SITE_BASE}/workshops/meets-ai/`
+    expect(resolveMaybeAsset('/events/meets-ai')).toBe(`${SITE_BASE}/events/meets-ai/`);
+    expect(resolveMaybeAsset(`${SITE_BASE}/events/meets-ai/`)).toBe(
+      `${SITE_BASE}/events/meets-ai/`
     );
     expect(resolveMaybeAsset('news/#sample')).toBe(`${SITE_BASE}/news/#sample`);
     expect(resolveMaybeAsset('/seminars/sample/?from=news')).toBe(

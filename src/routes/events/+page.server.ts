@@ -1,8 +1,8 @@
-import { allWorkshops, workshopsPage } from '#lib/server/content.ts';
+import { allEvents, eventsPage } from '#lib/server/content.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({
-  allWorkshops,
-  workshopsPage,
+  allEvents,
+  eventsPage,
   builtAt: Date.now()
 });

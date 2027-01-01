@@ -40,13 +40,13 @@ describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
   });
 
   it('prefixes root-relative links and does not double-prefix', () => {
-    expect(renderMarkdown('[Workshop](/workshops/nihil/)', '/nihilplus')).toContain(
-      'href="/nihilplus/workshops/nihil/"'
+    expect(renderMarkdown('[Event](/events/nihil/)', '/nihilplus')).toContain(
+      'href="/nihilplus/events/nihil/"'
     );
-    expect(renderMarkdown('[Workshop](/nihilplus/workshops/nihil/)', '/nihilplus')).toContain(
-      'href="/nihilplus/workshops/nihil/"'
+    expect(renderMarkdown('[Event](/nihilplus/events/nihil/)', '/nihilplus')).toContain(
+      'href="/nihilplus/events/nihil/"'
     );
-    expect(renderMarkdown('[Workshop](/nihilplus/workshops/nihil/)', '/nihilplus')).not.toContain(
+    expect(renderMarkdown('[Event](/nihilplus/events/nihil/)', '/nihilplus')).not.toContain(
       '/nihilplus/nihilplus/'
     );
     expect(renderInlineMarkdown('<a href="/people/">People</a>', '/nihilplus')).toContain(

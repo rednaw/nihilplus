@@ -3,19 +3,15 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { formatDate, SEMINAR_TIME_ZONE } from './dates.ts';
 import {
-  allExperiments,
   allNews,
   allPeople,
   allPublications,
   allSeminars,
-  allWorkshops,
+  allEvents,
   compareNewestFirst,
   contactPage,
-  experimentPages,
-  experimentsPage,
-  getExperimentBySlug,
   getSeminarBySlug,
-  getWorkshopBySlug,
+  getEventBySlug,
   homePage,
   latestNews,
   newsPage,
@@ -24,8 +20,8 @@ import {
   publicationsPage,
   seminarPage,
   seminarPages,
-  workshopPages,
-  workshopsPage
+  eventPages,
+  eventsPage
 } from './server/content.ts';
 import { SITE_BASE } from './site-config.ts';
 
@@ -61,16 +57,14 @@ describe('live content checks', () => {
     expect(Array.isArray(allNews)).toBe(true);
     expect(Array.isArray(allSeminars)).toBe(true);
     expect(Array.isArray(allPeople)).toBe(true);
-    expect(Array.isArray(allExperiments)).toBe(true);
-    expect(Array.isArray(allWorkshops)).toBe(true);
+    expect(Array.isArray(allEvents)).toBe(true);
     expect(Array.isArray(allPublications)).toBe(true);
     expect(latestNews).toEqual(allNews.slice(0, 3));
-    for (const collection of [allNews, allSeminars, allExperiments, allWorkshops]) {
+    for (const collection of [allNews, allSeminars, allEvents]) {
       expect([...collection].sort(compareNewestFirst)).toEqual(collection);
     }
     expect(getSeminarBySlug('non-existent-slug')).toBeUndefined();
-    expect(getExperimentBySlug('non-existent-slug')).toBeUndefined();
-    expect(getWorkshopBySlug('non-existent-slug')).toBeUndefined();
+    expect(getEventBySlug('non-existent-slug')).toBeUndefined();
     expect(contactPage.mailingList).not.toBeNull();
     expect(contactPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
     expect(contactPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
@@ -101,33 +95,21 @@ describe('live content checks', () => {
     }
     expect(seminarPages).toEqual(allSeminars.filter((seminar) => seminar.hasSubpage));
 
-    for (const exp of allExperiments) {
-      assertValidDate(exp.timestamp, `experiment "${exp.slug}" (${exp.date})`);
-      if (exp.hasSubpage) {
-        expect(exp.moreUrl).toBe(`${SITE_BASE}/experiments/${exp.slug}/`);
-        expect(getExperimentBySlug(exp.slug)).toEqual(exp);
+    for (const event of allEvents) {
+      assertValidDate(event.timestamp, `event "${event.slug}" (${event.date})`);
+      if (event.end) {
+        assertValidDate(formatDate(event.end, true, SEMINAR_TIME_ZONE).timestamp, `event "${event.slug}" end (${event.end})`);
+      }
+      expect(event.hasSubpage).toBe(Boolean(event.bodyHtml));
+      if (event.hasSubpage) {
+        expect(event.moreUrl).toBe(`${SITE_BASE}/events/${event.slug}/`);
+        expect(getEventBySlug(event.slug)).toEqual(event);
       } else {
-        expect(exp.moreUrl).toBe('');
-        expect(getExperimentBySlug(exp.slug)).toBeUndefined();
+        expect(event.moreUrl).toBe('');
+        expect(getEventBySlug(event.slug)).toBeUndefined();
       }
     }
-    expect(experimentPages).toEqual(allExperiments.filter((exp) => exp.hasSubpage));
-
-    for (const w of allWorkshops) {
-      assertValidDate(w.timestamp, `workshop "${w.slug}" (${w.date})`);
-      if (w.end) {
-        assertValidDate(formatDate(w.end, true, SEMINAR_TIME_ZONE).timestamp, `workshop "${w.slug}" end (${w.end})`);
-      }
-      expect(w.hasSubpage).toBe(Boolean(w.bodyHtml));
-      if (w.hasSubpage) {
-        expect(w.moreUrl).toBe(`${SITE_BASE}/workshops/${w.slug}/`);
-        expect(getWorkshopBySlug(w.slug)).toEqual(w);
-      } else {
-        expect(w.moreUrl).toBe('');
-        expect(getWorkshopBySlug(w.slug)).toBeUndefined();
-      }
-    }
-    expect(workshopPages).toEqual(allWorkshops.filter((workshop) => workshop.hasSubpage));
+    expect(eventPages).toEqual(allEvents.filter((event) => event.hasSubpage));
 
     const keys = new Set<string>();
     for (const pub of allPublications) {
@@ -151,16 +133,14 @@ describe('live content checks', () => {
     assertHtmlAssetsExist(newsPage.bodyHtml, 'page "news"');
     assertHtmlAssetsExist(seminarPage.bodyHtml, 'page "seminar"');
     assertHtmlAssetsExist(peoplePage.bodyHtml, 'page "people"');
-    assertHtmlAssetsExist(experimentsPage.bodyHtml, 'page "experiments"');
-    assertHtmlAssetsExist(workshopsPage.bodyHtml, 'page "workshops"');
+    assertHtmlAssetsExist(eventsPage.bodyHtml, 'page "events"');
     assertHtmlAssetsExist(publicationsPage.bodyHtml, 'page "publications"');
     assertHtmlAssetsExist(contactPage.bodyHtml, 'page "contact"');
     assertImagesHaveAlt(homePage.bodyHtml, 'page "home"');
     assertImagesHaveAlt(newsPage.bodyHtml, 'page "news"');
     assertImagesHaveAlt(seminarPage.bodyHtml, 'page "seminar"');
     assertImagesHaveAlt(peoplePage.bodyHtml, 'page "people"');
-    assertImagesHaveAlt(experimentsPage.bodyHtml, 'page "experiments"');
-    assertImagesHaveAlt(workshopsPage.bodyHtml, 'page "workshops"');
+    assertImagesHaveAlt(eventsPage.bodyHtml, 'page "events"');
     assertImagesHaveAlt(publicationsPage.bodyHtml, 'page "publications"');
     assertImagesHaveAlt(contactPage.bodyHtml, 'page "contact"');
     for (const colHtml of contactPage.columnsHtml) {
@@ -188,23 +168,12 @@ describe('live content checks', () => {
       assertHtmlAssetsExist(n.bodyHtml, ctx);
       assertImagesHaveAlt(n.bodyHtml, ctx);
     }
-    for (const e of allExperiments) {
-      const ctx = `experiment "${e.name}"`;
-      assertLocalAssetExists(e.slides, ctx);
-      assertLocalAssetExists(e.paper, ctx);
-      assertLocalAssetExists(e.directory, ctx);
-      assertLocalAssetExists(e.moreUrl, ctx);
-      assertHtmlAssetsExist(e.summaryHtml, ctx);
-      assertHtmlAssetsExist(e.bodyHtml, ctx);
-      assertImagesHaveAlt(e.summaryHtml, ctx);
-      assertImagesHaveAlt(e.bodyHtml, ctx);
-    }
-    for (const w of allWorkshops) {
-      const ctx = `workshop "${w.slug}"`;
-      assertHtmlAssetsExist(w.locationHtml, ctx);
-      assertHtmlAssetsExist(w.bodyHtml, ctx);
-      assertImagesHaveAlt(w.locationHtml, ctx);
-      assertImagesHaveAlt(w.bodyHtml, ctx);
+    for (const event of allEvents) {
+      const ctx = `event "${event.slug}"`;
+      assertHtmlAssetsExist(event.locationHtml, ctx);
+      assertHtmlAssetsExist(event.bodyHtml, ctx);
+      assertImagesHaveAlt(event.locationHtml, ctx);
+      assertImagesHaveAlt(event.bodyHtml, ctx);
     }
     for (const pub of allPublications) {
       const ctx = `publication "${pub.key}"`;

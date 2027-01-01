@@ -6,7 +6,7 @@ import type { PersonRole } from '../lib/person.ts';
 type FieldErrors = Record<string, string>;
 
 const PERSON_ROLES: PersonRole[] = ['pi', 'phd', 'postdoc', 'project-assistant', 'collaborator'];
-const DATED_COLLECTIONS = new Set(['news', 'seminars', 'workshops', 'experiments']);
+const DATED_COLLECTIONS = new Set(['news', 'seminars', 'events']);
 
 function asText(value: unknown): string {
   return typeof value === 'string' ? value : '';
@@ -76,25 +76,21 @@ export function validateRenderedContent(
   if (DATED_COLLECTIONS.has(collection)) {
     addError(errors, 'date', dateError(data.date, true));
   }
-  if (collection === 'news' || collection === 'workshops') {
+  if (collection === 'news' || collection === 'events') {
     addError(errors, 'end', dateError(data.end, false));
   }
   if (collection === 'people') {
     addError(errors, 'role', roleError(data.role));
   }
 
-  if (collection === 'news' || collection === 'seminars' || collection === 'workshops') {
+  if (collection === 'news' || collection === 'seminars' || collection === 'events') {
     addError(errors, 'title', renderError(renderInlineMarkdown, asText(data.title)));
-  }
-  if (collection === 'experiments') {
-    addError(errors, 'name', renderError(renderInlineMarkdown, asText(data.name)));
-    addError(errors, 'summary', renderError(renderMarkdown, asText(data.summary)));
   }
   if (collection === 'pages') {
     addError(errors, 'heading', renderError(renderInlineMarkdown, asText(data.heading)));
     addError(errors, 'subtitle', renderError(renderInlineMarkdown, asText(data.subtitle)));
   }
-  if (collection === 'seminars' || collection === 'workshops') {
+  if (collection === 'seminars' || collection === 'events') {
     addError(errors, 'location', renderError(renderInlineMarkdown, asText(data.location)));
   }
   if (collection !== 'publications') {

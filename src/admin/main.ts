@@ -16,7 +16,7 @@ img {
 
 CMS.registerPreviewStyle(PREVIEW_CSS, { raw: true });
 
-for (const collection of ['news', 'seminars', 'experiments', 'workshops', 'people', 'pages']) {
+for (const collection of ['news', 'seminars', 'events', 'people', 'pages']) {
   CMS.registerValidator({
     collection,
     validate: ({ data, collection, file }) => validateRenderedContent(collection, file, data)

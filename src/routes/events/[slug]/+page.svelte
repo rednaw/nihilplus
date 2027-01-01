@@ -10,25 +10,25 @@
 </script>
 
 <SeoHead
-  title={data.workshop.titleHtml}
-  description={data.workshop.bodyHtml || data.workshop.titleHtml}
-  path={`/workshops/${data.workshop.slug}/`}
+  title={data.event.titleHtml}
+  description={data.event.bodyHtml || data.event.titleHtml}
+  path={`/events/${data.event.slug}/`}
 />
 
 <section class="band title-band">
-  <h1>{@html data.workshop.titleHtml}</h1>
+  <h1>{@html data.event.titleHtml}</h1>
 </section>
 
 <section class="band prose">
   <h2 class="section-heading">When &amp; Where</h2>
-  <p><strong>{data.workshop.dateLabel}</strong></p>
-  {#if data.workshop.locationHtml}
-    <p>{@html data.workshop.locationHtml}</p>
+  <p><strong>{data.event.dateLabel}</strong></p>
+  {#if data.event.locationHtml}
+    <p>{@html data.event.locationHtml}</p>
   {/if}
 </section>
 
-{#if data.workshop.bodyHtml}
+{#if data.event.bodyHtml}
   <section class="band prose">
-    {@html data.workshop.bodyHtml}
+    {@html data.event.bodyHtml}
   </section>
 {/if}

@@ -65,7 +65,7 @@ collections:
         label: Link
         widget: string
         required: false
-        hint: External URL (https://...) or internal path (/workshops/<slug>/, /experiments/<slug>/).
+        hint: External URL (https://...) or internal path (/events/<slug>/).
       - name: body
         label: Body
         widget: markdown
@@ -128,68 +128,10 @@ collections:
         required: false
         hint: Filling this creates a page at /seminars/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
-  - name: experiments
-    label: Experiments
-    label_singular: Experiment
-    folder: src/content/experiments
-    create: true
-    delete: true
-    slug: '{{fields.name}}'
-    summary: '{{date}} — {{name}}'
-    sortable_fields:
-      fields: ['date', 'name']
-      default:
-        field: date
-        direction: descending
-    fields:
-      - name: name
-        label: Name
-        widget: string
-        required: true
-      - name: date
-        label: Date
-        widget: datetime
-        date_format: YYYY-MM-DD
-        time_format: false
-        format: YYYY-MM-DD
-        input_timezone: Europe/Amsterdam
-        required: true
-      - name: authors
-        label: Authors
-        widget: string
-        required: true
-      - name: summary
-        label: Summary / Citation
-        widget: text
-        required: false
-        hint: Shown on the /experiments/ list and on the experiment page (supports Markdown).
-      - name: slides
-        label: Slides
-        widget: file
-        required: false
-        media_folder: /static/assets/slides
-        public_folder: assets/slides
-      - name: paper
-        label: Paper
-        widget: file
-        required: false
-        media_folder: /static/assets/pdfs
-        public_folder: assets/pdfs
-        hint: Upload a PDF or paste a DOI/URL.
-      - name: directory
-        label: Data & Analysis URL
-        widget: string
-        required: false
-      - name: body
-        label: Sub-page Content
-        widget: markdown
-        required: false
-        hint: Filling this creates a page at /experiments/<slug>/. Supports Markdown, tables, HTML (e.g. embeds), and LaTeX math.
-
-  - name: workshops
-    label: Workshops
-    label_singular: Workshop
-    folder: src/content/workshops
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
     create: true
     delete: true
     slug: '{{fields.title}}'
@@ -212,7 +154,7 @@ collections:
         format: YYYY-MM-DD HH:mm
         input_timezone: Europe/Amsterdam
         required: true
-        hint: Amsterdam time. Used to sort workshops newest first. Past after this time when End is empty.
+        hint: Amsterdam time. Used to sort events newest first. Past after this time when End is empty.
       - name: end
         label: End Date & Time
         widget: datetime
@@ -231,7 +173,7 @@ collections:
         label: Page Content
         widget: markdown
         required: false
-        hint: Filling this creates a page at /workshops/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
+        hint: Filling this creates a page at /events/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
   - name: people
     label: People
@@ -357,21 +299,9 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
-      - name: experiments
-        label: Experiments Page
-        file: src/content/pages/experiments.md
-        fields:
-          - name: heading
-            label: Heading
-            widget: string
-            required: true
-          - name: body
-            label: Intro Text
-            widget: markdown
-            required: false
-      - name: workshops
-        label: Workshops Page
-        file: src/content/pages/workshops.md
+      - name: events
+        label: Events Page
+        file: src/content/pages/events.md
         fields:
           - name: heading
             label: Heading

@@ -33,20 +33,13 @@ describe('validateRenderedContent', () => {
     ).toBeUndefined();
   });
 
-  it('rejects invalid math in news, experiment, workshop, and page fields', () => {
+  it('rejects invalid math in news, event, and page fields', () => {
     expect(
       validateRenderedContent('news', undefined, { date: '2025-09-02', title: 'Ok', body: 'Broken $\\frac{1$' })
         ?.body
     ).toMatch(/Invalid LaTeX math/);
     expect(
-      validateRenderedContent('experiments', undefined, {
-        date: '2024-01-01',
-        summary: 'Broken $\\frac{1$',
-        body: ''
-      })?.summary
-    ).toMatch(/Invalid LaTeX math/);
-    expect(
-      validateRenderedContent('workshops', undefined, {
+      validateRenderedContent('events', undefined, {
         date: '2025-02-06',
         title: 'Ok',
         location: 'Broken $\\frac{1$',
@@ -67,8 +60,7 @@ describe('validateRenderedContent', () => {
     const folders: Array<[string, string]> = [
       ['news', 'news'],
       ['seminars', 'seminars'],
-      ['experiments', 'experiments'],
-      ['workshops', 'workshops'],
+      ['events', 'events'],
       ['people', 'people']
     ];
     for (const [collection, folder] of folders) {
@@ -99,7 +91,7 @@ describe('validateRenderedContent', () => {
       validateRenderedContent('seminars', undefined, { date: '2026-02-31', title: 'Ok', body: '' })?.date
     ).toMatch(/Invalid date/);
     expect(
-      validateRenderedContent('workshops', undefined, {
+      validateRenderedContent('events', undefined, {
         date: '2025-02-06',
         end: '2025-13-01',
         title: 'Ok',
@@ -114,9 +106,6 @@ describe('validateRenderedContent', () => {
         body: ''
       })?.end
     ).toMatch(/Invalid date/);
-    expect(
-      validateRenderedContent('experiments', undefined, { date: new Date('2024-01-01'), body: '' })
-    ).toBeUndefined();
     expect(validateRenderedContent('people', undefined, { role: 'core', body: '' })?.role).toMatch(
       /Unknown role/
     );

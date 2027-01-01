@@ -1,6 +1,5 @@
 import rawContactDoc from '#content/pages/contact.md';
-import rawExperimentsDoc from '#content/pages/experiments.md';
-import rawWorkshopsDoc from '#content/pages/workshops.md';
+import rawEventsDoc from '#content/pages/events.md';
 import rawHomeDoc from '#content/pages/home.md';
 import rawNewsPageDoc from '#content/pages/news.md';
 import rawPeopleDoc from '#content/pages/people.md';
@@ -26,14 +25,7 @@ const rawPeopleDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/
   eager: true,
   import: 'default'
 });
-const rawExperimentDocs = import.meta.glob<CompiledMarkdownDocument>(
-  '../../content/experiments/*.md',
-  {
-    eager: true,
-    import: 'default'
-  }
-);
-const rawWorkshopDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/workshops/*.md', {
+const rawEventDocs = import.meta.glob<CompiledMarkdownDocument>('../../content/events/*.md', {
   eager: true,
   import: 'default'
 });
@@ -107,24 +99,7 @@ export interface PersonItem {
   role: PersonRole;
 }
 
-export interface ExperimentItem {
-  slug: string;
-  name: string;
-  date: string;
-  formattedDate: string;
-  timestamp: number;
-  authors: string;
-  slides: string;
-  paper: string;
-  directory: string;
-  summaryHtml: string;
-  moreUrl: string;
-  hasSubpage: boolean;
-  nameHtml: string;
-  bodyHtml: string;
-}
-
-export interface WorkshopItem {
+export interface EventItem {
   slug: string;
   title: string;
   titleHtml: string;
@@ -234,8 +209,7 @@ export const homePage: PageIntroContent = pageIntro(rawHomeDoc);
 export const newsPage: PageIntroContent = pageIntro(rawNewsPageDoc);
 export const seminarPage: PageIntroContent = pageIntro(rawSeminarDoc);
 export const peoplePage: PageIntroContent = pageIntro(rawPeopleDoc);
-export const experimentsPage: PageIntroContent = pageIntro(rawExperimentsDoc);
-export const workshopsPage: PageIntroContent = pageIntro(rawWorkshopsDoc);
+export const eventsPage: PageIntroContent = pageIntro(rawEventsDoc);
 export const publicationsPage: PageIntroContent = pageIntro(rawPublicationsDoc);
 
 export const contactPage: ContactPageContent = {
@@ -337,46 +311,10 @@ export const allPeople: PersonItem[] = Object.entries(rawPeopleDocs)
   })
   .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || byLastName(a, b));
 
-export function experimentItemFromDoc(
-  filePath: string,
-  { data, bodyHtml, summaryHtml, nameHtml }: CompiledMarkdownDocument
-): ExperimentItem {
-  const slug = slugFromPath(filePath);
-  const { timestamp, formatted, iso } = formatDate(data.date, false);
-  const name = asString(data.name);
-  const hasSubpage = Boolean(bodyHtml);
-  return {
-    slug,
-    name,
-    date: iso,
-    formattedDate: formatted,
-    timestamp,
-    authors: asString(data.authors),
-    slides: resolveMaybeAsset(asString(data.slides)),
-    paper: resolveMaybeAsset(asString(data.paper)),
-    directory: resolveMaybeAsset(asString(data.directory)),
-    summaryHtml,
-    moreUrl: hasSubpage ? sitePath(`/experiments/${slug}/`) : '',
-    hasSubpage,
-    nameHtml: nameHtml || name,
-    bodyHtml
-  };
-}
-
-export const allExperiments: ExperimentItem[] = Object.entries(rawExperimentDocs)
-  .map(([filePath, doc]) => experimentItemFromDoc(filePath, doc))
-  .sort(compareNewestFirst);
-
-export const experimentPages: ExperimentItem[] = allExperiments.filter((exp) => exp.hasSubpage);
-
-export function getExperimentBySlug(slug: string): ExperimentItem | undefined {
-  return experimentPages.find((exp) => exp.slug === slug);
-}
-
-export function workshopItemFromDoc(
+export function eventItemFromDoc(
   filePath: string,
   { data, bodyHtml, titleHtml, locationHtml }: CompiledMarkdownDocument
-): WorkshopItem {
+): EventItem {
   const slug = slugFromPath(filePath);
   const { timestamp, formatted, iso, end } = formatEventWhen(data.date, data.end);
   const title = asString(data.title);
@@ -386,7 +324,7 @@ export function workshopItemFromDoc(
     title,
     titleHtml: titleHtml || title,
     hasSubpage,
-    moreUrl: hasSubpage ? sitePath(`/workshops/${slug}/`) : '',
+    moreUrl: hasSubpage ? sitePath(`/events/${slug}/`) : '',
     date: iso,
     end,
     timestamp,
@@ -396,14 +334,14 @@ export function workshopItemFromDoc(
   };
 }
 
-export const allWorkshops: WorkshopItem[] = Object.entries(rawWorkshopDocs)
-  .map(([filePath, doc]) => workshopItemFromDoc(filePath, doc))
+export const allEvents: EventItem[] = Object.entries(rawEventDocs)
+  .map(([filePath, doc]) => eventItemFromDoc(filePath, doc))
   .sort(compareNewestFirst);
 
-export const workshopPages: WorkshopItem[] = allWorkshops.filter((workshop) => workshop.hasSubpage);
+export const eventPages: EventItem[] = allEvents.filter((event) => event.hasSubpage);
 
-export function getWorkshopBySlug(slug: string): WorkshopItem | undefined {
-  return workshopPages.find((w) => w.slug === slug);
+export function getEventBySlug(slug: string): EventItem | undefined {
+  return eventPages.find((event) => event.slug === slug);
 }
 
 export const allPublications: PublicationEntry[] = rawPapers;

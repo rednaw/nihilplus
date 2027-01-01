@@ -16,7 +16,7 @@ function contentTarget(file: string): { collection: string; file?: string } | un
   if (!match) return undefined;
   const [, folder, name] = match;
   if (folder === 'pages') return { collection: 'pages', file: name.replace(/\.md$/i, '') };
-  if (folder === 'news' || folder === 'seminars' || folder === 'workshops' || folder === 'experiments' || folder === 'people') {
+  if (folder === 'news' || folder === 'seminars' || folder === 'events' || folder === 'people') {
     return { collection: folder };
   }
   return undefined;
@@ -91,21 +91,17 @@ function compileMarkdownHtml(
   };
   const all = !collection;
   if (all || collection !== 'people') compiled.bodyHtml = renderMarkdown(body);
-  if (all || collection === 'news' || collection === 'seminars' || collection === 'workshops') {
+  if (all || collection === 'news' || collection === 'seminars' || collection === 'events') {
     compiled.titleHtml = inlineHtml(data.title);
   }
   if (all || collection === 'pages') compiled.headingHtml = inlineHtml(data.heading);
-  if (all || collection === 'experiments') {
-    compiled.nameHtml = inlineHtml(data.name);
-    compiled.summaryHtml = blockHtml(data.summary);
-  }
   if (all || (collection === 'pages' && (file === 'contact' || file === 'home'))) {
     compiled.subtitleHtml = inlineHtml(data.subtitle);
   }
   if (all || (collection === 'pages' && file === 'contact')) {
     compiled.columnsHtml = compileColumnsHtml(data.columns);
   }
-  if (all || collection === 'seminars' || collection === 'workshops') {
+  if (all || collection === 'seminars' || collection === 'events') {
     compiled.locationHtml = inlineHtml(data.location);
   }
   return compiled;
@@ -212,7 +208,7 @@ export default defineConfig({
         entries: ['*'],
         handleHttpError: 'warn',
         handleUnseenRoutes: ({ routes }) => {
-          const allowed = new Set(['/experiments/[slug]', '/seminars/[slug]', '/workshops/[slug]']);
+          const allowed = new Set(['/seminars/[slug]', '/events/[slug]']);
           const unexpected = routes.filter((route) => !allowed.has(route));
           if (unexpected.length > 0) {
             throw new Error(

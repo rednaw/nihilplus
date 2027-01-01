@@ -87,13 +87,13 @@ describe('repo and CMS config', () => {
       false
     );
 
-    const workshopFields = cfg.collections.find((c) => c.name === 'workshops')?.fields;
-    const workshopStart = workshopFields?.find((f) => f.name === 'date');
-    const workshopEnd = workshopFields?.find((f) => f.name === 'end');
-    expect(workshopStart?.time_format, 'workshops start should include a time').toBe('HH:mm');
-    expect(workshopEnd, 'workshops should have an optional end').toBeTruthy();
-    expect(workshopEnd?.required).not.toBe(true);
-    expect(workshopEnd?.time_format, 'workshops end should include a time').toBe('HH:mm');
+    const eventFields = cfg.collections.find((c) => c.name === 'events')?.fields;
+    const eventStart = eventFields?.find((f) => f.name === 'date');
+    const eventEnd = eventFields?.find((f) => f.name === 'end');
+    expect(eventStart?.time_format, 'events start should include a time').toBe('HH:mm');
+    expect(eventEnd, 'events should have an optional end').toBeTruthy();
+    expect(eventEnd?.required).not.toBe(true);
+    expect(eventEnd?.time_format, 'events end should include a time').toBe('HH:mm');
 
     const seminarCmsFields = cfg.collections.find((c) => c.name === 'seminars')?.fields;
     const seminarLocation = seminarCmsFields?.find((f) => f.name === 'location');
@@ -118,8 +118,7 @@ describe('repo and CMS config', () => {
       expect.arrayContaining([
         'news',
         'seminars',
-        'experiments',
-        'workshops',
+        'events',
         'people',
         'publications',
         'pages'
