@@ -1,14 +1,11 @@
 ---
 heading: Contact
-subtitle: 'For further information please consult:'
+subtitle: 'If you are interested in collaborating with us or simply want to know more about it, please get in touch with [Maria Aloni](mailto:m.d.aloni@uva.nl).'
 columns:
   - label: Contact
     content: |-
-      Maria Aloni\
-      Associate Professor Logic and Language\
+      Institute for Logic, Language and Computation\
       University of Amsterdam\
-      *Email:* M.D.Aloni[at]uva[dot]nl
-
       Science Park 107\
       1098 XG Amsterdam\
       The Netherlands

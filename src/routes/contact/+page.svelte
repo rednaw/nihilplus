@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ContactMap from '#lib/components/ContactMap.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import type { PageData } from './$types';
 
@@ -8,6 +7,10 @@
   }
 
   let { data }: Props = $props();
+
+  const osmHref =
+    'https://www.openstreetmap.org/?mlat=52.3553655&mlon=4.9501644#map=16/52.3553655/4.9501644';
+  const googleHref = 'https://maps.app.goo.gl/CWZe7UFjFeSzXaHg7';
 </script>
 
 <SeoHead
@@ -30,7 +33,19 @@
   <section class="band contact-band">
     <div class="contact-grid">
       {#each data.contactPage.columnsHtml as columnHtml, i (i)}
-        <div class="markdown-body">{@html columnHtml}</div>
+        <div class="markdown-body">
+          {@html columnHtml}
+          {#if i === data.contactPage.columnsHtml.length - 1}
+            <div class="btn-group contact-maps">
+              <a class="btn-light" href={osmHref} target="_blank" rel="noopener noreferrer">
+                Open in OpenStreetMap
+              </a>
+              <a class="btn-light" href={googleHref} target="_blank" rel="noopener noreferrer">
+                Open in Google maps
+              </a>
+            </div>
+          {/if}
+        </div>
       {/each}
     </div>
   </section>
@@ -41,10 +56,6 @@
     {@html data.contactPage.bodyHtml}
   </section>
 {/if}
-
-<section class="band">
-  <ContactMap />
-</section>
 
 {#if data.contactPage.mailingList}
   <section class="band">
@@ -59,3 +70,9 @@
     </div>
   </section>
 {/if}
+
+<style>
+  .contact-maps {
+    margin-top: 1rem;
+  }
+</style>
