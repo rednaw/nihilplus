@@ -246,7 +246,7 @@ collections:
         required: false
         media_folder: /static/assets/people
         public_folder: assets/people
-        hint: Defaults to emptyset.png if omitted.
+        hint: Defaults to $\emptyset$ if omitted.
       - name: url
         label: Homepage URL
         widget: string

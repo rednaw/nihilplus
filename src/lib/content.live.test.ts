@@ -148,7 +148,7 @@ describe('live content checks', () => {
       assertImagesHaveAlt(colHtml, 'page "contact" column');
     }
     for (const p of allPeople) {
-      assertLocalAssetExists(p.img, `person "${p.fullName}"`);
+      if (p.img) assertLocalAssetExists(p.img, `person "${p.fullName}"`);
     }
     for (const s of allSeminars) {
       const ctx = `seminar "${s.date} ${s.author}"`;
