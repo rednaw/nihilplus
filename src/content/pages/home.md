@@ -3,12 +3,10 @@ heading: NihilPlus
 subtitle: Cognitive biases in reasoning & interpretration
 ---
 
-People often reason in ways which deviate from classical logic. An influential idea introduced by Grice is that these deviations are not logical mistakes but rather consequences of pragmatic enrichments derived as the product of rational interactions between cooperative language users.
-Challenging the Gricean tradition, the core hypothesis behind this project is that many of the enriched interpretations we observe in everyday conversation are not derived by Gricean reasoning, but rather result from biases due to our [human] preference to minimise cognitive effort.
+People often reason in ways which deviate from classical logic. The central question we address in this project is how and why everyday reasoning differs from its logical-
+mathematical counterpart. An influential idea introduced by the philosopher Paul Grice is that these deviations are not logical mistakes but rather consequences of pragmatic enrichments derived as the product of rational interactions between cooperative language users. Challenging this tradition, the core hypothesis behind the NihilPlus  project is that many of the enriched interpretations we observe in everyday conversation are not the product of rational choices, but rather result from biases due to our preference to minimise cognitive effort.
 
-The main goal of the project is to arrive at a unified theory of such bias-driven interpretations and a principled explanation of how they relate to canonical pragmatic and semantic inferences in the context of a comprehensive account of human reasoning.
-
-We will study three biases that on our hypothesis affect both reasoning and interpretation:
+We study three such biases that on our hypothesis affect both reasoning and interpretation:
 
 - a tendency to avoid emptiness (neglect-zero);
 - a negative bias towards the parallel processing of multiple alternatives (no-split);
