@@ -12,3 +12,5 @@ The focus is on three such biases:
 - a tendency to assume that what is not known to be true is false (**min-mod**).
 
 We define logics that isolate the effect of these biases in deductions and interpretation; provide linguistic analyses detailing their impact in natural language, and conduct experiments probing their role in cognition.
+
+[Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
