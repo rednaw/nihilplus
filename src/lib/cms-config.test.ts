@@ -15,6 +15,11 @@ describe('repo and CMS config', () => {
       backend: { name: string; repo: string; branch: string; base_url: string };
       media_folder: string;
       media_libraries?: { default?: { config?: { slugify_filename?: boolean } } };
+      asset_collections?: Array<{
+        name: string;
+        media_folder: string;
+        public_folder?: string;
+      }>;
       collections: Array<{
         name: string;
         folder?: string;
@@ -42,6 +47,18 @@ describe('repo and CMS config', () => {
     expect(cfg.backend.base_url).toBe('https://auth.rednaw.nl');
     expect(existsSync(resolve(repoRoot, cfg.media_folder))).toBe(true);
     expect(cfg.media_libraries?.default?.config?.slugify_filename).toBe(true);
+    expect(cfg.asset_collections?.map((c) => c.name)).toEqual([
+      'people',
+      'logos',
+      'site',
+      'slides'
+    ]);
+    for (const assetCollection of cfg.asset_collections ?? []) {
+      const rel = assetCollection.media_folder.replace(/^\/+/, '');
+      expect(existsSync(resolve(repoRoot, rel)), `Missing asset collection folder "${rel}"`).toBe(
+        true
+      );
+    }
 
     function assertAmsterdamDatetime(fields: unknown, context: string) {
       if (!Array.isArray(fields)) return;

@@ -7,13 +7,35 @@ backend:
 site_url: https://rednaw.github.io/nihilplus/
 display_url: https://rednaw.github.io/nihilplus/
 
-media_folder: static/assets/site
-public_folder: assets/site
+media_folder: static/assets
+public_folder: assets
 
 media_libraries:
   default:
     config:
       slugify_filename: true
+
+asset_collections:
+  - name: people
+    label: People
+    icon: group
+    media_folder: /static/assets/people
+    public_folder: /assets/people
+  - name: logos
+    label: Logos
+    icon: brand_family
+    media_folder: /static/assets/logos
+    public_folder: /assets/logos
+  - name: site
+    label: Site
+    icon: web
+    media_folder: /static/assets/site
+    public_folder: /assets/site
+  - name: slides
+    label: Slides
+    icon: slideshow
+    media_folder: /static/assets/slides
+    public_folder: /assets/slides
 
 slug:
   encoding: ascii
@@ -70,6 +92,8 @@ collections:
         label: Body
         widget: markdown
         required: false
+        media_folder: /static/assets/site
+        public_folder: /assets/site
         hint: Short description (supports $...$ and $$...$$ LaTeX math).
 
   - name: seminars
@@ -126,6 +150,8 @@ collections:
         label: Abstract & Details
         widget: markdown
         required: false
+        media_folder: /static/assets/site
+        public_folder: /assets/site
         hint: Filling this creates a page at /seminars/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
   - name: events
@@ -173,6 +199,8 @@ collections:
         label: Page Content
         widget: markdown
         required: false
+        media_folder: /static/assets/site
+        public_folder: /assets/site
         hint: Filling this creates a page at /events/<slug>/. Supports Markdown, tables, HTML, and $...$ / $$...$$ LaTeX math.
 
   - name: people
@@ -263,6 +291,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: true
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: news
         label: News Page
         file: src/content/pages/news.md
@@ -275,6 +305,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: seminar
         label: Seminars Page
         file: src/content/pages/seminar.md
@@ -287,6 +319,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: people
         label: People Page
         file: src/content/pages/people.md
@@ -299,6 +333,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: events
         label: Events Page
         file: src/content/pages/events.md
@@ -311,6 +347,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: publications
         label: Publications Page
         file: src/content/pages/publications.md
@@ -323,6 +361,8 @@ collections:
             label: Intro Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
       - name: contact
         label: Contact Page
         file: src/content/pages/contact.md
@@ -349,10 +389,14 @@ collections:
                 label: Content
                 widget: markdown
                 required: true
+                media_folder: /static/assets/site
+                public_folder: /assets/site
           - name: body
             label: Additional Text
             widget: markdown
             required: false
+            media_folder: /static/assets/site
+            public_folder: /assets/site
           - name: mailing_list_heading
             label: Mailing List Heading
             widget: string
