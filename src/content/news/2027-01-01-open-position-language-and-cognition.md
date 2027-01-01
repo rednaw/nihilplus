@@ -1,7 +1,7 @@
 ---
 date: 2027-01-01
 end: 2027-01-31
-title: 'Open position: Language and Cognition'
+title: 'Open position: postdoc Language and Cognition'
 url: https://werkenbij.uva.nl/en/vacancies/postdoctoral-researcher-in-language-and-cognition-netherlands-15745
 ---
 
