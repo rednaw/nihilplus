@@ -1,6 +1,5 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { renderInlineMarkdown } from '#lib/markdown.ts';
   import { PERSON_ROLE_LABEL } from '#lib/person.ts';
   import type { PageData } from './$types';
 
@@ -19,7 +18,6 @@
       : `${person.fullName} (${PERSON_ROLE_LABEL[person.role]})`;
   }
 
-  const emptysetHtml = renderInlineMarkdown('$\\emptyset$');
 </script>
 
 {#snippet personCard(person: PageData['allPeople'][number])}
@@ -35,7 +33,7 @@
       />
     {:else}
       <div class="person-image person-image-fallback" aria-hidden="true">
-        {@html emptysetHtml}
+        {@html data.emptysetHtml}
       </div>
     {/if}
     <p>
