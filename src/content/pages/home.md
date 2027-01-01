@@ -19,4 +19,5 @@ The project is based at the [Institute for Logic, Language and Computation](http
 
 [Detailed Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
 
-![](/assets/images/illclogo.jpg)
+![](/assets/images/he-logo.png)
+ ![](/assets/images/illc_text.jpg) ![](/assets/images/uva.png)
