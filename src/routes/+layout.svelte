@@ -14,8 +14,8 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" type="image/png" href={assetPath('assets/site/favicon.png')} />
-  <link rel="icon" type="image/svg+xml" href={assetPath('assets/site/favicon.svg')} />
+  <link rel="icon" type="image/png" sizes="192x192" href={assetPath('assets/site/favicon.png')} />
+  <link rel="icon" type="image/svg+xml" sizes="any" href={assetPath('assets/site/favicon.svg')} />
 </svelte:head>
 
 <div class="page-shell">
