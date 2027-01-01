@@ -74,11 +74,8 @@
     left: 0;
     right: 0;
   }
-  :global(.page-shell:has(.hero):not(.hero-covered) .navbar) {
+  :global(.page-shell:has(.hero):not(.hero-covered) .navbar:not(.menu-open)) {
     background: transparent;
-  }
-  :global(.page-shell:has(.hero):not(.hero-covered) .navbar a.nav-link) {
-    color: rgba(255, 255, 255, 0.9);
   }
   :global(.page-shell:has(.hero)) {
     overflow-x: clip;

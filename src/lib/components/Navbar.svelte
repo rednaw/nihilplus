@@ -13,6 +13,7 @@
   ];
 
   let menuOpen = $state(false);
+  let navH = $state(56);
 
   function closeMenus() {
     menuOpen = false;
@@ -32,11 +33,33 @@
   function onKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') closeMenus();
   }
+
+  function onResize() {
+    if (window.matchMedia('(min-width: 1160px)').matches) closeMenus();
+  }
+
+  $effect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  });
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onresize={onResize} />
 
-<nav class="navbar" id="mainNav" aria-label="Main navigation">
+<nav
+  class={['navbar', menuOpen && 'menu-open']}
+  id="mainNav"
+  aria-label="Main navigation"
+  bind:clientHeight={navH}
+  style:--navbar-bar-h="{navH}px"
+>
+  {#if menuOpen}
+    <button class="navbar-backdrop" type="button" aria-label="Close menu" onclick={closeMenus}
+    ></button>
+  {/if}
+
   <div class="navbar-inner">
     <a class="navbar-brand" href={sitePath('/')} onclick={closeMenus}>Home</a>
 

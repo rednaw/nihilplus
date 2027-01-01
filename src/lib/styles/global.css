@@ -1,12 +1,12 @@
 :root {
   --color-text: #000;
   --color-bg: #fff;
-  --color-link: #0056b3;
-  --color-nav-bg: #343a40;
+  --color-link: #0d2750;
+  --color-nav-bg: #0d2750;
   --color-nav-fg: #fff;
-  --color-nav-muted: rgba(255, 255, 255, 0.65);
-  --color-nav-toggler: rgba(255, 255, 255, 0.85);
-  --color-nav-toggler-border: rgba(255, 255, 255, 0.2);
+  --color-nav-muted: #fff;
+  --color-nav-toggler: #fff;
+  --color-nav-toggler-border: rgba(255, 255, 255, 0.7);
   --color-border: rgba(0, 0, 0, 0.15);
   --color-border-strong: rgba(0, 0, 0, 0.25);
   --color-border-year: rgba(0, 0, 0, 0.18);
@@ -126,12 +126,10 @@ hr {
   z-index: 1020;
   background-color: var(--color-nav-bg);
   color: var(--color-nav-fg);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 4%;
 }
 
 .navbar-inner {
-  max-width: 1140px;
-  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -161,21 +159,64 @@ hr {
   cursor: pointer;
 }
 
-.navbar-collapse {
-  width: 100%;
+.navbar-backdrop {
   display: none;
 }
 
-.navbar-collapse.open {
-  display: block;
+.navbar-collapse {
+  display: none;
 }
 
 .navbar-nav {
   list-style: none;
-  margin: 0.5rem 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
+}
+
+@media (max-width: 1159px) {
+  .navbar.menu-open {
+    background-color: var(--color-nav-bg);
+  }
+
+  .navbar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+
+  .navbar-inner {
+    position: relative;
+    z-index: 3;
+  }
+
+  .navbar-collapse.open {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: min(18rem, calc(100vw - 3.25rem));
+    padding: calc(var(--navbar-bar-h, 3.5rem) + 0.5rem) 1.25rem 1.25rem;
+    background-color: var(--color-nav-bg);
+    overflow-y: auto;
+  }
+
+  .navbar.menu-open .navbar-collapse.open a.nav-link {
+    display: flex;
+    width: 100%;
+    padding: 0.7rem 0;
+    color: var(--color-nav-fg);
+    font-size: 1.15rem;
+  }
 }
 
 .nav-item {
@@ -206,8 +247,9 @@ hr {
   outline-color: var(--color-nav-fg);
 }
 
-@media (min-width: 992px) {
-  .navbar-toggler {
+@media (min-width: 1160px) {
+  .navbar-toggler,
+  .navbar-backdrop {
     display: none;
   }
 
@@ -217,8 +259,12 @@ hr {
 
   .navbar-collapse {
     display: flex;
+    position: static;
     width: auto;
     flex: 1 1 auto;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
   }
 
   .navbar-nav {
@@ -251,6 +297,11 @@ hr {
 }
 
 @media (min-width: 768px) {
+  .navbar {
+    padding-left: 20%;
+    padding-right: 20%;
+  }
+
   .band {
     margin: 5% 20% 2% 20%;
   }
