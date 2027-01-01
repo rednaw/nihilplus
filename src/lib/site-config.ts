@@ -8,6 +8,9 @@ export const SITE_TITLE = 'NihilPlus';
 
 export const SITE_ORIGIN = 'https://rednaw.github.io';
 
+/** Source path of the landing photo; the build rewrites the published file to WebP. */
+export const LANDING_IMAGE = 'assets/site/landing.jpg';
+
 /** Absolute URL for a site path, used in canonical and social tags. */
 export function canonicalUrl(path: string, origin = SITE_ORIGIN, base = SITE_BASE): string {
   return `${origin}${sitePath(path, base)}`;
@@ -38,4 +41,13 @@ export function assetPath(path: string, base = SITE_BASE): string {
   if (/^(https?:\/\/|mailto:)/i.test(path)) return path;
   const normalized = path.replaceAll('\\', '/').replace(/^\.?\/+/, '');
   return `${base}/${normalized}`;
+}
+
+/** Absolute URL for a static asset, used in Open Graph tags and the sitemap. */
+export function absoluteAssetUrl(
+  path: string,
+  origin = SITE_ORIGIN,
+  base = SITE_BASE
+): string {
+  return `${origin}${assetPath(path, base)}`;
 }
