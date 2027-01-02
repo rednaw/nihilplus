@@ -23,6 +23,6 @@ The NihilPlus project is funded by the European Research Council (grant agreemen
            alt="European Research Council" 
            style="display: block; margin-left: auto; margin-right: auto;"></p>
 
-**Related projects**  The NihilPlus project builds on the foundational research on neglect-zero conducted within the NWO funded project [Nothing is Logical (Nihil)](https://projects.illc.uva.nl/nihil/).
+**Related projects**  NihilPlus  builds on the foundational research on neglect-zero conducted within the NWO funded project [Nothing is Logical (Nihil)](https://projects.illc.uva.nl/nihil/).
 
 [Detailed Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
