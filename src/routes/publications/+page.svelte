@@ -13,6 +13,8 @@
   let copiedKey = $state<string | null>(null);
   let copyFailedKey = $state<string | null>(null);
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  let openAbstractKey = $state<string | null>(null);
+  let openBibtexKey = $state<string | null>(null);
 
   onDestroy(() => {
     if (copyTimer) clearTimeout(copyTimer);
@@ -47,6 +49,14 @@
     else if (entry.year) parts.push(String(entry.year));
     if (entry.note) parts.push(entry.note);
     return parts.join(', ');
+  }
+
+  function toggleAbstract(key: string) {
+    openAbstractKey = openAbstractKey === key ? null : key;
+  }
+
+  function toggleBibtex(key: string) {
+    openBibtexKey = openBibtexKey === key ? null : key;
   }
 
   function copyLabel(key: string): string {
@@ -114,39 +124,35 @@
 
             <div class="pub-actions">
               {#if entry.urlPaper}
-                <a class="pub-pill" href={entry.urlPaper} target="_blank" rel="noopener noreferrer">
-                  Paper: {@html entry.titleHtml}
-                </a>
+                <a href={entry.urlPaper} target="_blank" rel="noopener noreferrer">[pdf]</a>
               {/if}
               {#if entry.urlLink}
-                <a class="pub-pill" href={entry.urlLink} target="_blank" rel="noopener noreferrer">
-                  Link: {@html entry.titleHtml}
-                </a>
+                <a href={entry.urlLink} target="_blank" rel="noopener noreferrer">[link]</a>
               {/if}
               {#if entry.urlSlides}
-                <a class="pub-pill" href={entry.urlSlides} target="_blank" rel="noopener noreferrer">
-                  Slides: {@html entry.titleHtml}
-                </a>
+                <a href={entry.urlSlides} target="_blank" rel="noopener noreferrer">[slides]</a>
               {/if}
               {#if entry.doi}
-                <a class="pub-pill" href={entry.doi} target="_blank" rel="noopener noreferrer">
-                  DOI: {@html entry.titleHtml}
-                </a>
+                <a href={entry.doi} target="_blank" rel="noopener noreferrer">[doi]</a>
               {/if}
               {#if entry.abstract}
-                <details class="pub-details">
-                  <summary class="pub-pill">Abstract</summary>
-                  <div class="pub-abstract markdown-body">{@html entry.abstractHtml}</div>
-                </details>
-              {/if}
-              <details class="pub-details">
-                <summary class="pub-pill">BibTeX</summary>
-                <button class="pub-pill" type="button" onclick={() => copyBibtex(entry)}>
-                  {copyLabel(entry.key)}
+                <button class="pub-action" type="button" onclick={() => toggleAbstract(entry.key)}>
+                  [abstract]
                 </button>
-                <pre class="pub-bibtex">{entry.raw}</pre>
-              </details>
+              {/if}
+              <button class="pub-action" type="button" onclick={() => toggleBibtex(entry.key)}>
+                [BibTex]
+              </button>
             </div>
+            {#if entry.abstract && openAbstractKey === entry.key}
+              <div class="pub-abstract markdown-body">{@html entry.abstractHtml}</div>
+            {/if}
+            {#if openBibtexKey === entry.key}
+              <button class="pub-action" type="button" onclick={() => copyBibtex(entry)}>
+                [{copyLabel(entry.key)}]
+              </button>
+              <pre class="pub-bibtex">{entry.raw}</pre>
+            {/if}
           </li>
         {/each}
       </ul>
