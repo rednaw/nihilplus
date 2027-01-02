@@ -287,6 +287,14 @@ collections:
           - name: subtitle
             label: Subtitle
             widget: string
+          - name: description_heading
+            label: Project description heading
+            widget: string
+            required: true
+          - name: news_heading
+            label: Latest news heading
+            widget: string
+            required: true
           - name: body
             label: Intro Text
             widget: markdown

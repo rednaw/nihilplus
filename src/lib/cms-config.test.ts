@@ -126,6 +126,8 @@ describe('repo and CMS config', () => {
     const seminarFields = pageFiles.find((f) => f.name === 'seminar')?.fields ?? [];
     const contactFields = pageFiles.find((f) => f.name === 'contact')?.fields ?? [];
     expect(homeFields.some((f) => f.name === 'subtitle')).toBe(true);
+    expect(homeFields.some((f) => f.name === 'description_heading')).toBe(true);
+    expect(homeFields.some((f) => f.name === 'news_heading')).toBe(true);
     expect(pageFiles.some((f) => f.name === 'news' && f.file === 'src/content/pages/news.md')).toBe(
       true
     );

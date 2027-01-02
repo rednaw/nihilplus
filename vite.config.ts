@@ -85,6 +85,8 @@ function compileMarkdownHtml(
     headingHtml: '',
     nameHtml: '',
     subtitleHtml: '',
+    descriptionHeadingHtml: '',
+    newsHeadingHtml: '',
     locationHtml: '',
     summaryHtml: '',
     columnsHtml: [] as string[],
@@ -98,6 +100,10 @@ function compileMarkdownHtml(
   if (all || collection === 'pages') compiled.headingHtml = inlineHtml(data.heading);
   if (all || (collection === 'pages' && (file === 'contact' || file === 'home'))) {
     compiled.subtitleHtml = inlineHtml(data.subtitle);
+  }
+  if (all || (collection === 'pages' && file === 'home')) {
+    compiled.descriptionHeadingHtml = inlineHtml(data.description_heading);
+    compiled.newsHeadingHtml = inlineHtml(data.news_heading);
   }
   if (all || (collection === 'pages' && file === 'contact')) {
     compiled.columnsHtml = compileColumnsHtml(data.columns);

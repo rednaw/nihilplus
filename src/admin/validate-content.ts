@@ -90,6 +90,14 @@ export function validateRenderedContent(
     addError(errors, 'heading', renderError(renderInlineMarkdown, asText(data.heading)));
     addError(errors, 'subtitle', renderError(renderInlineMarkdown, asText(data.subtitle)));
   }
+  if (collection === 'pages' && file === 'home') {
+    addError(
+      errors,
+      'description_heading',
+      renderError(renderInlineMarkdown, asText(data.description_heading))
+    );
+    addError(errors, 'news_heading', renderError(renderInlineMarkdown, asText(data.news_heading)));
+  }
   if (collection === 'seminars' || collection === 'events') {
     addError(errors, 'location', renderError(renderInlineMarkdown, asText(data.location)));
   }

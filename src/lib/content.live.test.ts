@@ -132,7 +132,11 @@ describe('live content checks', () => {
   });
 
   it('resolves every referenced local image, PDF, and slide in static/', () => {
+    expect(homePage.descriptionHeading).toBeTruthy();
+    expect(homePage.newsHeading).toBeTruthy();
     assertHtmlAssetsExist(homePage.bodyHtml, 'page "home"');
+    assertHtmlAssetsExist(homePage.descriptionHeadingHtml, 'page "home" description heading');
+    assertHtmlAssetsExist(homePage.newsHeadingHtml, 'page "home" news heading');
     assertHtmlAssetsExist(newsPage.bodyHtml, 'page "news"');
     assertHtmlAssetsExist(seminarPage.bodyHtml, 'page "seminar"');
     assertHtmlAssetsExist(peoplePage.bodyHtml, 'page "people"');

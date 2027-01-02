@@ -22,6 +22,8 @@ function doc(partial: Partial<CompiledMarkdownDocument> & { data?: Record<string
     headingHtml: partial.headingHtml ?? '',
     nameHtml: partial.nameHtml ?? '',
     subtitleHtml: partial.subtitleHtml ?? '',
+    descriptionHeadingHtml: partial.descriptionHeadingHtml ?? '',
+    newsHeadingHtml: partial.newsHeadingHtml ?? '',
     locationHtml: partial.locationHtml ?? '',
     summaryHtml: partial.summaryHtml ?? '',
     columnsHtml: partial.columnsHtml ?? [],

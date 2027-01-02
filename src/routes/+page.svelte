@@ -24,7 +24,7 @@
 
 {#snippet intro()}
   <section class="band sheet-heading">
-    <h2>Project description</h2>
+    <h2>{@html data.homePage.descriptionHeadingHtml}</h2>
     <hr />
   </section>
   <section class="band prose">
@@ -34,7 +34,7 @@
 
 {#snippet after()}
   <section class="band sheet-heading">
-    <h2>Latest news</h2>
+    <h2>{@html data.homePage.newsHeadingHtml}</h2>
     <hr />
   </section>
 

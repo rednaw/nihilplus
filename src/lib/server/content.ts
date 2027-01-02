@@ -41,6 +41,13 @@ export interface PageIntroContent {
   bodyHtml: string;
 }
 
+export interface HomePageContent extends PageIntroContent {
+  descriptionHeading: string;
+  descriptionHeadingHtml: string;
+  newsHeading: string;
+  newsHeadingHtml: string;
+}
+
 export interface MailingListInfo {
   heading: string;
   email: string;
@@ -217,7 +224,14 @@ function pageIntro(doc: CompiledMarkdownDocument): PageIntroContent {
   };
 }
 
-export const homePage: PageIntroContent = pageIntro(rawHomeDoc);
+export const homePage: HomePageContent = {
+  ...pageIntro(rawHomeDoc),
+  descriptionHeading: asString(rawHomeDoc.data.description_heading),
+  descriptionHeadingHtml:
+    rawHomeDoc.descriptionHeadingHtml || asString(rawHomeDoc.data.description_heading),
+  newsHeading: asString(rawHomeDoc.data.news_heading),
+  newsHeadingHtml: rawHomeDoc.newsHeadingHtml || asString(rawHomeDoc.data.news_heading)
+};
 export const newsPage: PageIntroContent = pageIntro(rawNewsPageDoc);
 export const seminarPage: PageIntroContent = pageIntro(rawSeminarDoc);
 export const peoplePage: PageIntroContent = pageIntro(rawPeopleDoc);
