@@ -10,6 +10,9 @@ describe('repo and CMS config', () => {
     expect(existsSync(configPath)).toBe(true);
     const adminHtml = readFileSync(resolve(repoRoot, 'static/admin/index.html'), 'utf8');
     expect(adminHtml).toContain('src="./cms.js"');
+    expect(adminHtml).toContain('http-equiv="Content-Security-Policy"');
+    expect(adminHtml).toMatch(/script-src 'self' https:\/\/unpkg\.com/);
+    expect(adminHtml).not.toMatch(/script-src[^;]*unsafe-inline/);
 
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
       backend: { name: string; repo: string; branch: string; base_url: string };

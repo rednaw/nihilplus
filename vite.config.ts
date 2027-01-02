@@ -226,6 +226,27 @@ export default defineConfig({
             );
           }
         }
+      },
+      // GitHub Pages cannot set headers. Hash mode emits a meta CSP and hashes
+      // SvelteKit's inline scripts and styles. /admin/ is static HTML with its own policy.
+      csp: {
+        mode: 'hash',
+        directives: {
+          'default-src': ['none'],
+          'base-uri': ['self'],
+          'form-action': ['self'],
+          'script-src': ['self'],
+          'style-src': ['self'],
+          'style-src-attr': ['unsafe-inline'],
+          'img-src': ['self'],
+          'font-src': ['self'],
+          'connect-src': ['self'],
+          'media-src': ['self'],
+          'frame-src': ['none'],
+          'object-src': ['none'],
+          'worker-src': ['none'],
+          'manifest-src': ['self']
+        }
       }
     })
   ],
