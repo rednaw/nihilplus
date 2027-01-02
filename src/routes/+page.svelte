@@ -45,7 +45,7 @@
       <div class="grid-3">
         {#each data.latestNews as item (item.slug)}
           <article class="latnews">
-            <p class="latnews-date">{item.formattedDate}</p>
+            <p class="date latnews-date">{item.formattedDate}</p>
             <h3>
               <a href={sitePath(`/news/#${item.slug}`)}>{@html item.titleHtml}</a>
             </h3>

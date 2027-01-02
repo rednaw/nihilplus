@@ -49,7 +49,7 @@
           <p class="description">
             <strong>{@html event.titleHtml}</strong>
           </p>
-          <p>{event.dateLabel}</p>
+          <p class="date">{event.dateLabel}</p>
           {#if event.locationHtml}
             <p>{@html event.locationHtml}</p>
           {/if}
@@ -73,7 +73,7 @@
             <p class="description">
               <strong>{@html event.titleHtml}</strong>
             </p>
-            <p>{event.dateLabel}</p>
+            <p class="date">{event.dateLabel}</p>
             {#if event.locationHtml}
               <p>{@html event.locationHtml}</p>
             {/if}

@@ -441,6 +441,10 @@ hr {
   font-size: 1.35rem;
 }
 
+.date {
+  font-weight: 700;
+}
+
 .latnews-date {
   margin-bottom: 0.5rem;
 }

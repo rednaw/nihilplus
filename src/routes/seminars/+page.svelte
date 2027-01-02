@@ -59,7 +59,7 @@
             <strong>{seminar.author}</strong>
           </p>
           <p>{@html seminar.titleHtml}</p>
-          <p>{seminar.formattedDate}</p>
+          <p class="date">{seminar.formattedDate}</p>
           {#if seminar.locationHtml}
             <p>{@html seminar.locationHtml}</p>
           {/if}
@@ -102,7 +102,7 @@
                 {@html seminar.titleHtml}
               {/if}
             </p>
-            <p>{seminar.formattedDate}</p>
+            <p class="date">{seminar.formattedDate}</p>
           </li>
         {/each}
       </ul>

@@ -42,7 +42,7 @@
         {@html item.titleHtml}
       {/if}
     </h2>
-    <p class="latnews-date">{item.formattedDate}</p>
+    <p class="date latnews-date">{item.formattedDate}</p>
     {#if item.bodyHtml}
       <div class="markdown-body">{@html item.bodyHtml}</div>
     {/if}

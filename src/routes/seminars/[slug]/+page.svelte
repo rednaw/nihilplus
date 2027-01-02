@@ -25,7 +25,7 @@
 
 <section class="band prose">
   <p><strong>{data.seminar.author}</strong></p>
-  <p>{data.seminar.formattedDate}</p>
+  <p class="date">{data.seminar.formattedDate}</p>
   {#if data.seminar.locationHtml}
     <p>{@html data.seminar.locationHtml}</p>
   {/if}

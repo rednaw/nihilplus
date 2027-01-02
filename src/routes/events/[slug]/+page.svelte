@@ -21,7 +21,7 @@
 
 <section class="band prose">
   <h2 class="section-heading">When &amp; Where</h2>
-  <p><strong>{data.event.dateLabel}</strong></p>
+  <p class="date">{data.event.dateLabel}</p>
   {#if data.event.locationHtml}
     <p>{@html data.event.locationHtml}</p>
   {/if}
