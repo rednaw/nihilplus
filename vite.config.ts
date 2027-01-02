@@ -7,6 +7,7 @@ import { parseBibtexWithDiagnostics } from './src/lib/bibtex.ts';
 import { parseFrontmatter } from './src/lib/frontmatter.ts';
 import { renderInlineMarkdown, renderMarkdown, renderMathInText } from './src/lib/markdown.ts';
 import { SITE_BASE } from './src/lib/site-config.ts';
+import { siteImagesPlugin } from './src/lib/site-images-plugin.ts';
 
 const ADMIN_CMS_PATH = `${SITE_BASE}/admin/cms.js`;
 
@@ -201,6 +202,7 @@ export default defineConfig({
     contentMarkdownPlugin(),
     bibtexDataPlugin(),
     buildOnlyModulesPlugin(),
+    siteImagesPlugin(),
     sveltekit({
       compilerOptions: {
         runes: ({ filename }) =>

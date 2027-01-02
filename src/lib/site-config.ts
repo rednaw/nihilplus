@@ -1,3 +1,5 @@
+import { publishedRasterRel } from './published-images.ts';
+
 /**
  * GitHub Pages project base path (`https://rednaw.github.io/nihilplus/`).
  * Set to `''` if served from a custom domain root.
@@ -8,7 +10,7 @@ export const SITE_TITLE = 'NihilPlus';
 
 export const SITE_ORIGIN = 'https://rednaw.github.io';
 
-/** Source path of the landing photo; the build rewrites the published file to WebP. */
+/** Source path of the landing photo; published URLs use the WebP file. */
 export const LANDING_IMAGE = 'assets/site/landing.jpg';
 
 /** Absolute URL for a site path, used in canonical and social tags. */
@@ -39,7 +41,7 @@ export function sitePath(path: string, base = SITE_BASE): string {
 export function assetPath(path: string, base = SITE_BASE): string {
   if (!path) return '';
   if (/^(https?:\/\/|mailto:)/i.test(path)) return path;
-  const normalized = path.replaceAll('\\', '/').replace(/^\.?\/+/, '');
+  const normalized = publishedRasterRel(path.replaceAll('\\', '/').replace(/^\.?\/+/, ''));
   return `${base}/${normalized}`;
 }
 

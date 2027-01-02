@@ -24,17 +24,27 @@ import {
   eventPages,
   eventsPage
 } from './server/content.ts';
+import { isConvertibleRaster, sourceRasterCandidates } from './published-images.ts';
 import { SITE_BASE } from './site-config.ts';
 
 const staticRoot = resolve(import.meta.dirname, '../../static');
 
+function publishedAssetRel(url: string): string {
+  const path = url.split(/[?#]/)[0] ?? url;
+  return path.slice(SITE_BASE.length + 1);
+}
+
 function assertLocalAssetExists(url: string, context: string) {
   if (!url.startsWith(`${SITE_BASE}/assets/`)) return;
-  const rel = url.slice(SITE_BASE.length + 1);
+  const rel = publishedAssetRel(url);
   expect(
-    existsSync(resolve(staticRoot, rel)),
-    `Missing static asset "${rel}" referenced by ${context}`
-  ).toBe(true);
+    isConvertibleRaster(rel),
+    `${context} still publishes convertible raster "${rel}"`
+  ).toBe(false);
+  const found = sourceRasterCandidates(rel).some((candidate) =>
+    existsSync(resolve(staticRoot, candidate))
+  );
+  expect(found, `Missing static asset "${rel}" referenced by ${context}`).toBe(true);
 }
 
 function assertHtmlAssetsExist(html: string, context: string) {

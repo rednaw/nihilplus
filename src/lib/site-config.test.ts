@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { absoluteAssetUrl, canonicalUrl, LANDING_IMAGE, stripSiteBase } from './site-config.ts';
+import {
+  absoluteAssetUrl,
+  assetPath,
+  canonicalUrl,
+  LANDING_IMAGE,
+  stripSiteBase
+} from './site-config.ts';
 
 describe('canonicalUrl', () => {
   it('builds an absolute GitHub Pages URL', () => {
@@ -11,11 +17,12 @@ describe('canonicalUrl', () => {
 describe('absoluteAssetUrl', () => {
   it('builds an absolute landing-image URL from origin and base', () => {
     expect(absoluteAssetUrl(LANDING_IMAGE)).toBe(
-      'https://rednaw.github.io/nihilplus/assets/site/landing.jpg'
+      'https://rednaw.github.io/nihilplus/assets/site/landing.webp'
     );
     expect(absoluteAssetUrl(LANDING_IMAGE, 'https://nihilplus.example', '')).toBe(
-      'https://nihilplus.example/assets/site/landing.jpg'
+      'https://nihilplus.example/assets/site/landing.webp'
     );
+    expect(assetPath('assets/site/favicon.png')).toBe('/nihilplus/assets/site/favicon.png');
   });
 });
 

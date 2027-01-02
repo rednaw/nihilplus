@@ -35,7 +35,13 @@ describe('renderMarkdown and renderInlineMarkdown with KaTeX', () => {
       'href="/base/assets/slides/talk.pdf"'
     );
     expect(renderInlineMarkdown('<img src="assets/images/pic.jpg">', '/base')).toContain(
-      'src="/base/assets/images/pic.jpg"'
+      'src="/base/assets/images/pic.webp"'
+    );
+    expect(renderMarkdown('![Logo](/assets/logos/uva.png)', '/nihilplus')).toContain(
+      'src="/nihilplus/assets/logos/uva.webp"'
+    );
+    expect(renderMarkdown('![Icon](/assets/site/favicon.png)', '/nihilplus')).toContain(
+      'src="/nihilplus/assets/site/favicon.png"'
     );
   });
 

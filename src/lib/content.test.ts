@@ -220,6 +220,7 @@ describe('sample content behaviour', () => {
     expect(resolveMaybeAsset('assets/pdfs/sample.pdf#page=2')).toBe(
       `${SITE_BASE}/assets/pdfs/sample.pdf#page=2`
     );
+    expect(resolveMaybeAsset('/assets/people/ada.jpg')).toBe(`${SITE_BASE}/assets/people/ada.webp`);
     expect(resolveMaybeAsset('https://example.org/x')).toBe('https://example.org/x');
   });
 

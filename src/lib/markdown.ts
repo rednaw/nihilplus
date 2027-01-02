@@ -1,5 +1,6 @@
 import katex from 'katex';
 import { Marked, type TokenizerAndRendererExtension } from 'marked';
+import { publishedRasterRel } from './published-images.ts';
 import { SITE_BASE } from './site-config.ts';
 
 function renderKatex(expr: string, displayMode: boolean): string {
@@ -106,11 +107,22 @@ const md = new Marked({
   extensions: [blockMathExtension, inlineDisplayMathExtension, inlineMathExtension]
 });
 
+function splitUrlSuffix(value: string): { path: string; suffix: string } {
+  const index = value.search(/[?#]/);
+  if (index === -1) return { path: value, suffix: '' };
+  return { path: value.slice(0, index), suffix: value.slice(index) };
+}
+
+function publishedUrlPath(path: string): string {
+  const { path: bare, suffix } = splitUrlSuffix(path);
+  return `${publishedRasterRel(bare)}${suffix}`;
+}
+
 function rewriteAssetUrls(html: string, base: string): string {
   return html.replace(
     /\b(href|src)=(["'])(?:\.?\/)?(assets\/[^"']+)\2/g,
     (_m, attr: string, quote: string, rel: string) => {
-      const cleanRel = rel.replaceAll('\\', '/');
+      const cleanRel = publishedUrlPath(rel.replaceAll('\\', '/'));
       return `${attr}=${quote}${base}/${cleanRel}${quote}`;
     }
   );
@@ -118,14 +130,14 @@ function rewriteAssetUrls(html: string, base: string): string {
 
 /** Prefix root-relative `href`/`src` with `base`. Leaves already-prefixed, protocol, and `//` URLs alone. */
 function rewriteRootRelativeUrls(html: string, base: string): string {
-  if (!base) return html;
   return html.replace(
     /\b(href|src)=(["'])(\/(?!\/)[^"']*)\2/g,
     (_m, attr: string, quote: string, path: string) => {
-      if (path === base || path.startsWith(`${base}/`)) {
-        return `${attr}=${quote}${path}${quote}`;
+      const published = publishedUrlPath(path);
+      if (!base || published === base || published.startsWith(`${base}/`)) {
+        return `${attr}=${quote}${published}${quote}`;
       }
-      return `${attr}=${quote}${base}${path}${quote}`;
+      return `${attr}=${quote}${base}${published}${quote}`;
     }
   );
 }

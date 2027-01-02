@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Optimize built site images for deploy: resize, WebP, rewrite references.
+ * Convert built site images to WebP, then fail if published links still point
+ * at a convertible JPEG/PNG or at a missing WebP file.
  *
- * Source files under static/ keep the names authors uploaded. Only build
- * output is changed. `vite preview` reads `.svelte-kit/output`, so that tree
- * reuses the WebP files from `build/` and is rewritten without a second Sharp pass.
+ * Source files under static/ keep the names authors uploaded. Published HTML
+ * already uses `.webp` paths. `vite preview` reads `.svelte-kit/output/client`,
+ * so that tree is converted the same way when the target is `build`.
  *
  * Usage:
  *   node --experimental-strip-types scripts/optimize-site-images.ts [build]
@@ -15,20 +16,14 @@
  */
 
 import { existsSync } from 'node:fs';
-import {
-  mirrorOptimizedImages,
-  optimizeSiteImages,
-  rewriteAndRehashSite,
-  rewriteBuiltReferences
-} from '../src/lib/optimize-site-images.ts';
+import { assertPublishedImages } from '../src/lib/check-published-images.ts';
+import { optimizeSiteImages } from '../src/lib/optimize-site-images.ts';
 
 const siteDir = process.argv[2] ?? 'build';
 
 try {
   const result = await optimizeSiteImages({ siteDir });
-  console.log(
-    `optimize-site-images: converted=${result.converted} rewritten=${result.rewrittenFiles} replacements=${result.replacements} rehashed=${result.rehashedFiles}`
-  );
+  console.log(`optimize-site-images: converted=${result.converted}`);
   console.log(
     `optimize-site-images: image payload ${(result.bytesBefore / 1048576).toFixed(2)} MiB -> ${(result.bytesAfter / 1048576).toFixed(2)} MiB`
   );
@@ -36,13 +31,15 @@ try {
   const previewClient = '.svelte-kit/output/client';
   const previewPages = '.svelte-kit/output/prerendered';
   if (siteDir === 'build' && existsSync(`${previewClient}/assets`)) {
-    await mirrorOptimizedImages(siteDir, previewClient, result.conversions);
-    const preview = await rewriteAndRehashSite(previewClient, result.conversions);
-    const pages = await rewriteBuiltReferences(previewPages, result.conversions, preview.renames);
-    console.log(
-      `optimize-site-images: preview client converted=${result.converted} prerendered rewritten=${pages}`
-    );
+    const preview = await optimizeSiteImages({ siteDir: previewClient });
+    console.log(`optimize-site-images: preview converted=${preview.converted}`);
+    await assertPublishedImages(previewClient, {
+      extraScanDirs: existsSync(previewPages) ? [previewPages] : []
+    });
   }
+
+  await assertPublishedImages(siteDir);
+  console.log('optimize-site-images: published image coverage ok');
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   console.error(`error: ${message}`);
