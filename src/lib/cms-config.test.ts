@@ -13,6 +13,7 @@ describe('repo and CMS config', () => {
     expect(adminHtml).toContain('http-equiv="Content-Security-Policy"');
     expect(adminHtml).toMatch(/script-src 'self' https:\/\/unpkg\.com/);
     expect(adminHtml).not.toMatch(/script-src[^;]*unsafe-inline/);
+    expect(adminHtml).toMatch(/style-src[^;]*\bblob:/);
 
     const cfg = parseYaml(readFileSync(configPath, 'utf8')) as {
       backend: { name: string; repo: string; branch: string; base_url: string };
