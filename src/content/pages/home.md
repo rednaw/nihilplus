@@ -16,13 +16,13 @@ The project will focus on three such biases:
 We define logics that isolate the effect of these biases in deductions and interpretation; provide linguistic analyses detailing their impact in natural language, and conduct experiments probing their role in cognition.
 
 The NihilPlus project is funded by the European Research Council (grant agreement number 
-101266801)
+101266801).
 
 <p>
   <img src="/assets/logos/logo_erc-flag_eu-no-text.png" 
            alt="European Research Council" 
            style="display: block; margin-left: auto; margin-right: auto;"></p>
 
-**Related projects**  NihilPlus  builds on the foundational research on neglect-zero conducted within the NWO funded project [Nothing is Logical (Nihil)](https://projects.illc.uva.nl/nihil/).
+**Related projects:**  NihilPlus  builds on the foundational research on neglect-zero conducted within the NWO funded project [Nothing is Logical (Nihil)](https://projects.illc.uva.nl/nihil/).
 
 [Detailed Project Description](https://www.marialoni.org/resources/ERC2025_B1_Aloni_short.pdf)
