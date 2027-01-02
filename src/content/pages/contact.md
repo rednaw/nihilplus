@@ -10,7 +10,4 @@ columns:
       Science Park 107\
       1098 XG Amsterdam\
       The Netherlands
-mailing_list_heading: 'Mailing list:'
-mailing_list_email: m.d.aloni@uva.nl
-mailing_list_name: NihilPlus
 ---

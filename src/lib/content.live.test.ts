@@ -76,9 +76,9 @@ describe('live content checks', () => {
     }
     expect(getSeminarBySlug('non-existent-slug')).toBeUndefined();
     expect(getEventBySlug('non-existent-slug')).toBeUndefined();
-    expect(contactPage.mailingList).not.toBeNull();
-    expect(contactPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
-    expect(contactPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
+    expect(seminarPage.mailingList).not.toBeNull();
+    expect(seminarPage.mailingList?.subscribeHref).toMatch(/^mailto:/);
+    expect(seminarPage.mailingList?.unsubscribeHref).toMatch(/^mailto:/);
     expect(footerPage.fundingHtml).toMatch(/European Research Council/);
     expect(footerPage.logos.length).toBeGreaterThan(0);
   });

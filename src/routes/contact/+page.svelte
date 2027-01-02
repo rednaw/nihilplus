@@ -57,20 +57,6 @@
   </section>
 {/if}
 
-{#if data.contactPage.mailingList}
-  <section class="band">
-    <h3>{data.contactPage.mailingList.heading}</h3>
-    <div class="btn-group">
-      <a class="btn-light" href={data.contactPage.mailingList.subscribeHref}>
-        Subscribe to the {data.contactPage.mailingList.name} mailing list
-      </a>
-      <a class="btn-light" href={data.contactPage.mailingList.unsubscribeHref}>
-        Unsubscribe from the {data.contactPage.mailingList.name} mailing list
-      </a>
-    </div>
-  </section>
-{/if}
-
 <style>
   .contact-maps {
     margin-top: 1rem;

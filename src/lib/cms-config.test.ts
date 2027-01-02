@@ -135,8 +135,8 @@ describe('repo and CMS config', () => {
     expect(pageFiles.some((f) => f.name === 'news' && f.file === 'src/content/pages/news.md')).toBe(
       true
     );
-    expect(seminarFields.some((f) => f.name === 'mailing_list_email')).toBe(false);
-    expect(contactFields.some((f) => f.name === 'mailing_list_email')).toBe(true);
+    expect(seminarFields.some((f) => f.name === 'mailing_list_email')).toBe(true);
+    expect(contactFields.some((f) => f.name === 'mailing_list_email')).toBe(false);
     expect(pageFiles.some((f) => f.name === 'footer' && f.file === 'src/content/pages/footer.md')).toBe(
       true
     );

@@ -25,8 +25,21 @@
 </section>
 
 {#if data.seminarPage.bodyHtml}
-  <section class="band prose">
+  <section class="band prose seminar-intro-band">
     {@html data.seminarPage.bodyHtml}
+  </section>
+{/if}
+
+{#if data.seminarPage.mailingList}
+  <section class="band seminar-mailing-band">
+    <div class="btn-group">
+      <a class="btn-light" href={data.seminarPage.mailingList.subscribeHref}>
+        Subscribe to the {data.seminarPage.mailingList.name} mailing list
+      </a>
+      <a class="btn-light" href={data.seminarPage.mailingList.unsubscribeHref}>
+        Unsubscribe from the {data.seminarPage.mailingList.name} mailing list
+      </a>
+    </div>
   </section>
 {/if}
 

@@ -318,6 +318,14 @@ hr {
   }
 }
 
+.seminar-intro-band {
+  margin-bottom: 0;
+}
+
+.seminar-mailing-band {
+  margin-top: 1%;
+}
+
 .description,
 .prose p {
   font-size: 20px;
@@ -433,6 +441,11 @@ hr {
 }
 
 .contact-head-band h2 {
+  font-size: 1.25rem;
+}
+
+.contact-band .markdown-body,
+.contact-band .markdown-body p {
   font-size: 1.25rem;
 }
 

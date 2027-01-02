@@ -49,7 +49,6 @@ export interface HomePageContent extends PageIntroContent {
 }
 
 export interface MailingListInfo {
-  heading: string;
   email: string;
   name: string;
   subscribeHref: string;
@@ -74,6 +73,9 @@ export interface ContactPageContent {
   subtitleHtml: string;
   columnsHtml: string[];
   bodyHtml: string;
+}
+
+export interface SeminarPageContent extends PageIntroContent {
   mailingList: MailingListInfo | null;
 }
 
@@ -199,12 +201,10 @@ export function compareNewestFirst<T extends { timestamp: number; slug: string }
 export function parseMailingList(data: Record<string, unknown>): MailingListInfo | null {
   const email = asString(data.mailing_list_email);
   if (!email) return null;
-  const heading = asString(data.mailing_list_heading) || 'Mailing list:';
   const name = asString(data.mailing_list_name) || 'the seminar';
   const subBody = `I would like to subscribe to the ${name} mailing list.`;
   const unsubBody = `I would like to unsubscribe from the ${name} mailing list.`;
   return {
-    heading,
     email,
     name,
     subscribeHref: `mailto:${email}?subject=${encodeURIComponent('Subscribe to the mailing list.')}&body=${encodeURIComponent(subBody)}`,
@@ -233,15 +233,17 @@ export const homePage: HomePageContent = {
   newsHeadingHtml: rawHomeDoc.newsHeadingHtml || asString(rawHomeDoc.data.news_heading)
 };
 export const newsPage: PageIntroContent = pageIntro(rawNewsPageDoc);
-export const seminarPage: PageIntroContent = pageIntro(rawSeminarDoc);
+export const seminarPage: SeminarPageContent = {
+  ...pageIntro(rawSeminarDoc),
+  mailingList: parseMailingList(rawSeminarDoc.data)
+};
 export const peoplePage: PageIntroContent = pageIntro(rawPeopleDoc);
 export const eventsPage: PageIntroContent = pageIntro(rawEventsDoc);
 export const publicationsPage: PageIntroContent = pageIntro(rawPublicationsDoc);
 
 export const contactPage: ContactPageContent = {
   ...pageIntro(rawContactDoc),
-  columnsHtml: rawContactDoc.columnsHtml ?? [],
-  mailingList: parseMailingList(rawContactDoc.data)
+  columnsHtml: rawContactDoc.columnsHtml ?? []
 };
 
 function footerLogos(value: unknown): FooterLogo[] {

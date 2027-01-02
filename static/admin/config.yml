@@ -329,6 +329,16 @@ collections:
             required: false
             media_folder: /static/assets/site
             public_folder: /assets/site
+          - name: mailing_list_email
+            label: Mailing List Email
+            widget: string
+            required: false
+            hint: Leave blank to hide the Subscribe / Unsubscribe buttons.
+          - name: mailing_list_name
+            label: Mailing List Name
+            widget: string
+            required: false
+            hint: Used in the Subscribe / Unsubscribe email body.
       - name: people
         label: People Page
         file: src/content/pages/people.md
@@ -405,21 +415,6 @@ collections:
             required: false
             media_folder: /static/assets/site
             public_folder: /assets/site
-          - name: mailing_list_heading
-            label: Mailing List Heading
-            widget: string
-            default: 'Mailing list:'
-            required: false
-          - name: mailing_list_email
-            label: Mailing List Email
-            widget: string
-            required: false
-            hint: Leave blank to hide the Subscribe / Unsubscribe buttons.
-          - name: mailing_list_name
-            label: Mailing List Name
-            widget: string
-            required: false
-            hint: Used in the Subscribe / Unsubscribe email body.
       - name: footer
         label: Footer
         file: src/content/pages/footer.md
