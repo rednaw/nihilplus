@@ -23,35 +23,37 @@
 {/snippet}
 
 {#snippet intro()}
+  <section class="band sheet-heading">
+    <h2>Project description</h2>
+    <hr />
+  </section>
   <section class="band prose">
     {@html data.homePage.bodyHtml}
   </section>
 {/snippet}
 
 {#snippet after()}
-  <div class="landing-sheet">
-    <section class="band latest-band">
-      <h2>Latest news</h2>
-      <hr />
-    </section>
+  <section class="band sheet-heading">
+    <h2>Latest news</h2>
+    <hr />
+  </section>
 
-    <section class="band news-band">
-      {#if data.latestNews.length === 0}
-        <p>No news yet.</p>
-      {:else}
-        <div class="grid-3">
-          {#each data.latestNews as item (item.slug)}
-            <article class="latnews">
-              <p class="latnews-date">{item.formattedDate}</p>
-              <h3>
-                <a href={sitePath(`/news/#${item.slug}`)}>{@html item.titleHtml}</a>
-              </h3>
-            </article>
-          {/each}
-        </div>
-      {/if}
-    </section>
-  </div>
+  <section class="band news-band">
+    {#if data.latestNews.length === 0}
+      <p>No news yet.</p>
+    {:else}
+      <div class="grid-3">
+        {#each data.latestNews as item (item.slug)}
+          <article class="latnews">
+            <p class="latnews-date">{item.formattedDate}</p>
+            <h3>
+              <a href={sitePath(`/news/#${item.slug}`)}>{@html item.titleHtml}</a>
+            </h3>
+          </article>
+        {/each}
+      </div>
+    {/if}
+  </section>
 {/snippet}
 
 <LandingHero {title} {intro} {after} />
